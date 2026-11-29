@@ -268,6 +268,7 @@ import { Cloth } from '../components/Cloth'
 import { Rope } from '../components/Rope'
 import { DLA } from '../components/DLA'
 import { FallingSand } from '../components/FallingSand'
+import { Ferrofluid } from '../components/Ferrofluid'
 import { Kaleidoscope } from '../components/Kaleidoscope'
 import { Contour } from '../components/Contour'
 import { Halftone } from '../components/Halftone'
@@ -10151,6 +10152,49 @@ export default function Playground() {
                 grain sliding the whole row in one tick. Only the occupied cells are painted over a cleared background, so
                 an empty field costs almost nothing. One canvas, one loop, DPR-capped; reduced motion settles the scene in
                 one bounded pass and holds it still.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH FERROFLUID — the family's magnetic liquid, spiking to the pointer */}
+        <Reveal>
+          <div id="ferrofluid" data-experiment="Ferrofluid" className="mt-12 scroll-mt-32">
+            <div className="relative h-[460px] overflow-hidden rounded-3xl border border-white/10 bg-[#060606]">
+              <Ferrofluid className="h-full w-full" />
+              <div className="pointer-events-none absolute inset-x-0 top-8 z-10 text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Field</span>
+                <p className="mx-auto mt-3 max-w-md px-6 text-lg font-medium text-white/90 sm:text-xl">
+                  Your pointer is the magnet. Move it over the pool to raise spikes &mdash; press to pull them higher.
+                </p>
+              </div>
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Ferrofluid</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                Real ferrofluid &mdash; a colloid of nanoscale magnetite suspended in oil &mdash; does something that
+                looks like a trick and is not: bring a magnet near and its flat surface breaks into a lattice of sharp,
+                self-organising peaks, the <em>Rosensweig</em> or normal-field instability. Hold the magnet closer and
+                the spikes grow taller and finer; slide it across and the whole crop leans and follows. This recreates
+                that behaviour as a field you drive, where the pointer plays the magnet. It is built in the same gooey
+                idiom as the <span className="font-semibold text-white/70">MetaBalls</span> field a few cards up, but
+                bent to a different physics. A row of fat overlapping circles makes one continuous puddle along the rest
+                line; above each of a dozen fixed roots sits a short chain of shrinking circles that, at rest, collapses
+                down into the pool and shows nothing. As the magnet nears a root the chain extends upward toward it, each
+                circle smaller and higher than the last &mdash; a tapering cone &mdash; and the filter&rsquo;s blur
+                followed by a crushed-alpha matrix welds the chain back into one hard-edged liquid body, so a spike necks
+                up out of the surface exactly the way the real fluid does rather than reading as a stack of discs. Its
+                height is the field made visible: a horizontal Gaussian sets how far the magnet&rsquo;s reach spreads, and
+                a clamped vertical term stands in for the one-over-distance pull, strongest when the magnet hovers just
+                above the pool and easing off as it is lifted away; a press ramps the whole field up so a tap visibly
+                hauls the crop higher. Rising is quick and eager, falling slow and syrupy &mdash; fluid, not springy
+                &mdash; and a tall spike keeps a faint tremble so a held peak never freezes. A single user-space vertical
+                gradient fills the whole mass, so a circle&rsquo;s colour follows its height: the pool stays black while
+                only a spike that reaches high enough tips into the house lime, the sheen of the real stuff catching the
+                light. Everything is written straight to circle attributes inside one requestAnimationFrame loop, with no
+                per-circle React state on the hot path; until the pointer takes over, the magnet roams on a slow Lissajous
+                so the pool is always spiking before you touch it. Reduced motion paints one still crop of a few gentle
+                peaks and holds it, with no loop and no listeners.
               </p>
             </div>
           </div>
