@@ -130,6 +130,7 @@ const EXPLORE: FlowingItem[] = [
   { label: 'From Berlin', to: '/berlin', hint: 'Where the work is made' },
   { label: 'Status', to: '/status', hint: 'The live state of things' },
   { label: 'Playground', to: '/playground', hint: 'Live motion' },
+  { label: 'The arcade', to: '/arcade', hint: 'Games, by hand' },
   { label: 'Collections', to: '/collections', hint: 'Favourites, curated' },
   { label: 'Studio', to: '/studio', hint: 'Make a poster' },
   { label: 'On motion', to: '/craft', hint: 'Craft, playable' },
