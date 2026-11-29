@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A ferrofluid that spikes toward your pointer',
+    summary:
+      "Ferrofluid — a new pointer field beside MetaBalls. Your pointer is the magnet: move it over the pool and the surface breaks into sharp liquid peaks, the real Rosensweig instability, pressing pulls them higher. Gooey-filter metaballs weld each spike's chain into one necking body, and only the tall tips tip into lime.",
+    tag: 'Component',
+  },
+  {
     title: 'The terminal grows up into a real shell',
     summary:
       "Tab now completes to the longest shared prefix and echoes the rest on a tie; an unknown command offers the nearest real one by edit distance. New verbs too — history, a now that reads the real focus data, and a neofetch card whose figures come straight from the site's own live counts.",
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The fourth essay is up. Weave a model into the product along its grain instead of bolting a chatbot to the side: design the wrong path first, keep the model fenced by deterministic code, and be honest about which parts are a good guess.',
     tag: 'Page',
-  },
-  {
-    title: 'A VU needle that leans after the signal',
-    summary:
-      'VuMeter — an analog VU meter with the one thing that makes it an instrument: ballistics. The needle runs a weighted second-order spring, so it lags each transient and settles with a hair of overshoot, chasing a level synthesised to read like programme material. Ride the gain fader past unity and it pegs into the red. Honest: no audio, a made-up signal, a relative scale.',
-    tag: 'Component',
   },
 ]
