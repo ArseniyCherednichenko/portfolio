@@ -89,6 +89,7 @@ export const CONTENTS: ContentSection[] = [
     label: 'Play',
     intro: 'The site turned inside out, for the curious.',
     entries: [
+      { to: '/arcade', title: 'The arcade', blurb: 'Nine games built from scratch — Simon, Lights Out, Mastermind, a nonogram, 2048 and more — gathered into one place to play.' },
       { to: '/wander', title: 'Wander', blurb: 'Lose the map — the site deals you one real page at a time.' },
       { to: '/atlas', title: 'Atlas', blurb: 'The whole site as a living map — every page a star, drag to rearrange.', chord: 'k' },
       { to: '/terminal', title: 'Terminal', blurb: 'Drive the whole site by typing, like a real shell.', chord: 's' },
