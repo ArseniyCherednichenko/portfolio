@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The states nobody designs',
+    summary:
+      'A new page on the interface states most work ships as an afterthought — hover, focus, press, loading, empty, error, done. Four live, hand-built specimens you drive, each with the plain reason the small moment matters. It is about the craft under all the work, not any one piece of it. 36 pages now.',
+    tag: 'Page',
+  },
+  {
     title: 'A ferrofluid that spikes toward your pointer',
     summary:
       "Ferrofluid — a new pointer field beside MetaBalls. Your pointer is the magnet: move it over the pool and the surface breaks into sharp liquid peaks, the real Rosensweig instability, pressing pulls them higher. Gooey-filter metaballs weld each spike's chain into one necking body, and only the tall tips tip into lime.",
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'CardField — the piece every checkout ends on, completing the money/phone/card family. The number groups 4-4-4-4 (4-6-5 for Amex) with the caret held under your edit; the brand is named from its real prefix, no logo borrowed; and the Luhn checksum runs as an honest typo test, never a claim the card is valid. Nothing leaves the tab.',
     tag: 'Component',
-  },
-  {
-    title: 'Building with models, not around them',
-    summary:
-      'The fourth essay is up. Weave a model into the product along its grain instead of bolting a chatbot to the side: design the wrong path first, keep the model fenced by deterministic code, and be honest about which parts are a good guess.',
-    tag: 'Page',
   },
 ]
