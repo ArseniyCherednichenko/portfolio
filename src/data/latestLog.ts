@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'An arcade for the hand-built games',
+    summary:
+      'A new page that gathers nine games I wrote from scratch — Simon, Lights Out, Mastermind, Minesweeper, a nonogram, tic-tac-toe, a slide puzzle, 2048, peg solitaire — out of the deep Playground and into one place to actually play. Pick a cabinet, cycle by keyboard, only the active game runs. 37 pages now.',
+    tag: 'Page',
+  },
+  {
     title: 'The states nobody designs',
     summary:
       'A new page on the interface states most work ships as an afterthought — hover, focus, press, loading, empty, error, done. Four live, hand-built specimens you drive, each with the plain reason the small moment matters. It is about the craft under all the work, not any one piece of it. 36 pages now.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'An IBAN field that checks its own digits',
     summary:
       'IbanField — the bank-transfer sibling that gives the checkout family its European corner. It groups four at a time with the caret held under your edit, names the country from its ISO code (and the length the standard assigns it), and runs the mod-97 check digits as an honest typo test, never a claim the account is real. Nothing leaves the tab.',
-    tag: 'Component',
-  },
-  {
-    title: 'A card field that reads its own brand',
-    summary:
-      'CardField — the piece every checkout ends on, completing the money/phone/card family. The number groups 4-4-4-4 (4-6-5 for Amex) with the caret held under your edit; the brand is named from its real prefix, no logo borrowed; and the Luhn checksum runs as an honest typo test, never a claim the card is valid. Nothing leaves the tab.',
     tag: 'Component',
   },
 ]
