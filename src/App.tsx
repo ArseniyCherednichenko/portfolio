@@ -45,6 +45,7 @@ const Berlin = lazy(() => import('./pages/Berlin'))
 const Journey = lazy(() => import('./pages/Journey'))
 const Status = lazy(() => import('./pages/Status'))
 const States = lazy(() => import('./pages/States'))
+const Arcade = lazy(() => import('./pages/Arcade'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 export default function App() {
@@ -90,6 +91,7 @@ export default function App() {
         <Route path="journey" element={<Journey />} />
         <Route path="status" element={<Status />} />
         <Route path="states" element={<States />} />
+        <Route path="arcade" element={<Arcade />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
