@@ -274,6 +274,7 @@ import { Kaleidoscope } from '../components/Kaleidoscope'
 import { Contour } from '../components/Contour'
 import { Halftone } from '../components/Halftone'
 import { Truchet } from '../components/Truchet'
+import { Hitomezashi } from '../components/Hitomezashi'
 import { Morphogen } from '../components/Morphogen'
 import { Phyllotaxis } from '../components/Phyllotaxis'
 import { Attractor } from '../components/Attractor'
@@ -16149,6 +16150,43 @@ export default function Playground() {
                 and warm from cool white to lime, brightest at the centre and falling off with distance. One canvas, one
                 loop, the orientation and flip progress held in flat typed arrays with no per-tile state; reduced motion
                 freezes the field once into a single calm weave.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH HITOMEZASHI */}
+        <Reveal>
+          <div id="hitomezashi" data-experiment="Hitomezashi" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30">
+              <div className="pointer-events-none absolute inset-x-0 top-8 z-10 text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Stitch</span>
+                <p className="mx-auto mt-3 max-w-md px-6 text-lg font-medium text-white/85 sm:text-xl">
+                  Two rows of coin flips, and the cloth falls into loops. Press to re-seed; a thread re-stitches every beat.
+                </p>
+              </div>
+              <Hitomezashi className="h-[440px] w-full" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Hitomezashi</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The sibling of the Truchet above, and the same lesson told in thread: order you did not design, falling
+                out of almost nothing. Hitomezashi is the Japanese one-stitch sashiko that mends cloth under a grid of
+                little running stitches, and the whole field is decided by two one-dimensional sequences of coin flips,
+                one bit per horizontal thread-line and one per vertical. The rule is complete in a sentence: on
+                horizontal line i the segment between columns j and j+1 is stitched when j plus that line&rsquo;s bit is
+                even, and on vertical line j the segment between rows i and i+1 is stitched when i plus that line&rsquo;s
+                bit is even. That is all there is, and yet it is never a mess. Because the two horizontal segments that
+                meet at any interior crossing differ in the parity of j, exactly one of them is ever drawn &mdash; and
+                likewise exactly one of the two vertical segments &mdash; so every interior vertex carries precisely two
+                stitches, and a graph where every vertex has degree two is, with no exceptions, a union of closed loops.
+                The clean, non-crossing, maze-like tangle is therefore a theorem rather than a tuning: random bits in,
+                guaranteed loops out. It is kept alive by a slow metronome that flips one random thread-bit a beat and
+                cross-fades that single line&rsquo;s stitches to their inverse, so you can follow one change ripple
+                through the loops as the cloth quietly re-knits; the pointer warms the nearby stitches from cool indigo
+                to lime, and a press or drag re-seeds a fresh cloth keyed to where the needle went in. One canvas, one
+                loop, the bits and their flip progress held in flat typed arrays with no per-stitch state; reduced motion
+                seeds the cloth once and draws a single calm, balanced field.
               </p>
             </div>
           </div>
