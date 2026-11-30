@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A sashiko cloth that falls into loops',
+    summary:
+      'Hitomezashi — a Japanese running-stitch field decided by two rows of coin flips, one bit per thread-line. Because the segments meeting at every crossing differ in parity, each interior vertex gets exactly two stitches, so the random bits always resolve into closed, non-crossing loops: order as a theorem. One thread re-stitches every beat; the pointer warms the stitches to lime.',
+    tag: 'Component',
+  },
+  {
     title: 'A chain drive you can watch the ratio in',
     summary:
       'A roller chain carrying rotation from a big sprocket to a small cog, beside the four-bar and the Geneva in the mechanism corner. One lime-tagged link travels the loop at a steady pace while the two sprockets spin at different rates, so the ratio is visible, not asserted. Exact tangent-and-wrap geometry; swap the cog to change it.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The fifth essay. Holding a React web app and a native SwiftUI app to one shared backend, so the two never quietly drift.',
     tag: 'Page',
-  },
-  {
-    title: 'A thermometer you read by which spheres float',
-    summary:
-      'GalileanThermometer — the needle instrument\'s quiet neighbour, read by buoyancy instead of a scale. Warm the liquid and it thins, so the densest spheres sink one by one; the temperature is the tag on the lowest one still afloat, derived from exactly that calibration so the reading and the spheres can never disagree. No heat, no fluid — just the honest rule.',
-    tag: 'Component',
   },
 ]
