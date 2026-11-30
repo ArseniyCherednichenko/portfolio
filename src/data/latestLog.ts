@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A seismograph that writes the ground',
+    summary:
+      'Helicorder — the paper-drum seismograph in the signal corner, the one display there that writes rather than sweeps. A synthesised microtremor stacks into scrolling lanes, newest at the bottom, with random quakes rolling through; press the drum to shake the ground yourself and the lime-stamped shock creeps up the record as it scrolls.',
+    tag: 'Component',
+  },
+  {
     title: 'A sashiko cloth that falls into loops',
     summary:
       'Hitomezashi — a Japanese running-stitch field decided by two rows of coin flips, one bit per thread-line. Because the segments meeting at every crossing differ in parity, each interior vertex gets exactly two stitches, so the random bits always resolve into closed, non-crossing loops: order as a theorem. One thread re-stitches every beat; the pointer warms the stitches to lime.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Barometer — the weather set\'s third instrument, beside the VU needle and the Galilean spheres. The needle\'s angle is the deflection of a sealed capsule drawn breathing in the dial; the hPa, inHg and printed word all come off that angle. Mark the brass hand and the gap that opens as the pressure drifts is the trend. No live weather — a synthesised drift, an old dial\'s markings.',
     tag: 'Component',
-  },
-  {
-    title: 'One backend, two apps',
-    summary:
-      'The fifth essay. Holding a React web app and a native SwiftUI app to one shared backend, so the two never quietly drift.',
-    tag: 'Page',
   },
 ]
