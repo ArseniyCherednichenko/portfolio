@@ -206,6 +206,7 @@ import { Guilloche } from '../components/Guilloche'
 import { Oscilloscope } from '../components/Oscilloscope'
 import { Spectrum } from '../components/Spectrum'
 import { Sonar } from '../components/Sonar'
+import { Helicorder } from '../components/Helicorder'
 import { CrtScreen } from '../components/CrtScreen'
 import { CurveStitch } from '../components/CurveStitch'
 import { LavaLamp } from '../components/LavaLamp'
@@ -12740,6 +12741,43 @@ export default function Playground() {
                 contacts and their decaying glow held in a ref rather than on the render path, DPR-capped and
                 ResizeObserver-driven. Under reduced motion the loop never starts &mdash; the rings and card are drawn
                 once and every contact is shown already lit and still.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH HELICORDER */}
+        <Reveal>
+          <div id="helicorder" data-experiment="Helicorder" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/40">
+              <div className="pointer-events-none absolute inset-x-0 top-8 z-10 text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Drum recorder</span>
+                <p className="mx-auto mt-3 max-w-md px-6 text-lg font-medium text-white/85 sm:text-xl">
+                  The ground never holds still. Press the drum to shake it and watch the shock scroll up.
+                </p>
+              </div>
+              <Helicorder className="h-[460px] w-full" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Helicorder</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The one display in this corner that writes rather than sweeps. A real helicorder is a slowly turning drum
+                of paper under a pen: the pen traces the ground&rsquo;s motion left to right, and when it reaches the edge
+                the drum has crept up by a line, so a day of shaking stacks into a wall of parallel traces, newest at the
+                bottom. That slow upward creep is the whole character of the instrument &mdash; the Oscilloscope, the
+                Spectrum and the Sonar beside it each hold a steady figure, but this one is a record being written, every
+                lane a different slice of the past, the older ones dimming as they climb. The signal is synthesised, not
+                recorded: a calm microtremor &mdash; a few slow, incommensurate sines over a gently smoothed random walk
+                &mdash; is the ground at rest, the ever-present fuzz a seismometer reads even on a quiet day, and over it
+                events arrive at random, roughly one every twenty seconds. Each is a wave packet with a fast onset and a
+                long exponential tail riding a higher carrier, the shape of a small, distant quake. The pointer is a boot
+                on the ground: press or drag over the drum and you inject an event there and then, so a fresh burst rolls
+                out from under the cursor &mdash; and the samples written while you were pressing are stamped warm, so the
+                house lime trails the shock up the drum as the record scrolls, a quake you can watch age. One canvas, one
+                loop; two flat ring buffers hold the amplitude and the pointer-heat of every visible sample off the React
+                render path, and the whole stack scrolls up by the fractional lane elapsed so the creep is continuous
+                rather than a jump each line. Under reduced motion the loop never starts &mdash; a single quiet record,
+                pre-rolled with one event already written into it, is drawn once and held.
               </p>
             </div>
           </div>
