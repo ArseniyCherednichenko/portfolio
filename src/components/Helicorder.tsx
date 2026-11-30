@@ -67,11 +67,12 @@ export function Helicorder({
     let h = 0
     let lanes = 0 // visible whole lanes
     let total = 0 // ring capacity in samples
-    // Ring buffers: ground amplitude (-1..1-ish) and pointer-heat (0..1) at write.
+    // Ring buffers over a conceptual tape of samples. Sample with global index g
+    // lives at amp[g % total]; we only ever read the most recent ~lanes*LANE
+    // samples, well inside the ring, so the wrap is always safe.
     let amp = new Float32Array(0)
     let hot = new Float32Array(0)
-    let head = 0 // index in the ring of the next sample to write
-    let written = 0 // total samples ever written
+    let written = 0 // total samples ever written (the next global index)
     let raf = 0
 
     // The synthesised ground. A handful of slow sines (the microtremor) plus a
@@ -104,12 +105,13 @@ export function Helicorder({
     // Ground displacement at the current model time.
     function sample(): number {
       const t = modelT
-      // Microtremor: incommensurate slow components, deliberately small.
+      // Microtremor: incommensurate slow components over a smoothed random walk —
+      // small, but lively enough that every resting lane reads as a live trace.
       let v =
-        0.05 * Math.sin(t * 2.0 + 0.4) +
-        0.035 * Math.sin(t * 3.7 + 1.1) +
-        0.025 * Math.sin(t * 6.3 + 2.7)
-      v += walk * 0.06
+        0.11 * Math.sin(t * 2.0 + 0.4) +
+        0.08 * Math.sin(t * 3.7 + 1.1) +
+        0.055 * Math.sin(t * 6.3 + 2.7)
+      v += walk * 0.13
       // Events.
       for (let i = 0; i < quakes.length; i++) {
         const q = quakes[i]
@@ -123,9 +125,9 @@ export function Helicorder({
     }
 
     function push(a: number, hv: number) {
-      amp[head] = a
-      hot[head] = hv
-      head = (head + 1) % total
+      const i = written % total
+      amp[i] = a
+      hot[i] = hv
       written++
     }
 
@@ -142,7 +144,6 @@ export function Helicorder({
       total = (lanes + 2) * LANE_SAMPLES
       amp = new Float32Array(total)
       hot = new Float32Array(total)
-      head = 0
       written = 0
     }
 
@@ -166,87 +167,78 @@ export function Helicorder({
       }
     }
 
-    // Lane geometry: lane 0 is the oldest (top), the last lane is the newest and
-    // only partly written. `scroll` is the 0..1 fraction of the newest lane done,
-    // used to creep the whole stack up smoothly.
-    function laneBaseline(laneFromTop: number, scroll: number) {
-      return PAD_Y + (laneFromTop + 1 - scroll) * LANE_PITCH
+    // The drum as a single conceptual tape of samples. Sample g sits in row
+    // R(g) = floor(g / LANE_SAMPLES), column g mod LANE_SAMPLES. The newest row
+    // is the one holding the latest sample; it sits at the bottom, and the whole
+    // stack creeps up by the fraction of that row already written so the scroll
+    // is continuous rather than a jump each line. x() maps a column to the drum
+    // width; yBase(row) maps a row to its baseline on screen given that creep.
+    function colX(col: number, innerW: number) {
+      return MARGIN_L + (col / (LANE_SAMPLES - 1)) * innerW
     }
 
     function drawTrace() {
       ctx!.clearRect(0, 0, w, h)
       const innerW = w - MARGIN_L - MARGIN_R
-      const gain = LANE_PITCH * 0.9 // vertical pixels per unit amplitude
-      const newestLaneSamples = ((written % LANE_SAMPLES) + LANE_SAMPLES) % LANE_SAMPLES
-      const scroll = newestLaneSamples / LANE_SAMPLES
+      const gain = LANE_PITCH * 0.5 // vertical pixels per unit amplitude
+      if (written < 2) return
 
-      // Faint lane guide lines.
-      ctx!.lineWidth = 1
-      for (let L = 0; L <= lanes; L++) {
-        const y = laneBaseline(L, scroll)
+      const lastG = written - 1
+      const newestRow = Math.floor(lastG / LANE_SAMPLES)
+      const frac = (written % LANE_SAMPLES) / LANE_SAMPLES // 0..1 creep of the stack
+      const bottomY = h - PAD_Y
+      const yBase = (row: number) => bottomY - (newestRow - row) * LANE_PITCH - frac * LANE_PITCH
+      const firstRow = Math.max(0, newestRow - lanes) // one extra row scrolling off the top
+
+      // Faint lane guide lines and the time gutter down the left.
+      ctx!.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace'
+      ctx!.textAlign = 'right'
+      ctx!.textBaseline = 'middle'
+      for (let row = firstRow; row <= newestRow; row++) {
+        const y = yBase(row)
         if (y < PAD_Y - LANE_PITCH || y > h - PAD_Y + LANE_PITCH) continue
-        ctx!.strokeStyle = 'rgba(255,255,255,0.04)'
+        ctx!.strokeStyle = 'rgba(255,255,255,0.045)'
+        ctx!.lineWidth = 1
         ctx!.beginPath()
         ctx!.moveTo(MARGIN_L, y)
         ctx!.lineTo(w - MARGIN_R, y)
         ctx!.stroke()
-      }
-
-      // Minute ticks down the left gutter — one per lane, oldest at the top.
-      ctx!.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace'
-      ctx!.textAlign = 'right'
-      ctx!.textBaseline = 'middle'
-      for (let L = 0; L <= lanes; L++) {
-        const y = laneBaseline(L, scroll)
-        if (y < PAD_Y || y > h - PAD_Y) continue
-        const minsAgo = lanes - L
-        ctx!.fillStyle = 'rgba(255,255,255,0.22)'
-        ctx!.fillText(minsAgo === 0 ? 'now' : `-${minsAgo}`, MARGIN_L - 8, y)
+        const ago = newestRow - row
+        if (y >= PAD_Y && y <= h - PAD_Y && (ago === 0 || ago % 2 === 0)) {
+          ctx!.fillStyle = 'rgba(255,255,255,0.24)'
+          ctx!.fillText(ago === 0 ? 'now' : `-${ago * LANE_SECONDS}s`, MARGIN_L - 8, y)
+        }
       }
 
       ctx!.lineCap = 'round'
       ctx!.lineJoin = 'round'
 
-      // Each visible lane shows a contiguous window of the ring. The newest full
-      // sample sits at index (head-1); lane L (from the bottom) ends that many
-      // lane-windows back.
-      const newestIndex = (head - 1 + total) % total
-      for (let bottom = 0; bottom < lanes + 1; bottom++) {
-        const laneFromTop = lanes - bottom
-        const baseY = laneBaseline(laneFromTop, scroll)
+      for (let row = firstRow; row <= newestRow; row++) {
+        const baseY = yBase(row)
         if (baseY < PAD_Y - LANE_PITCH * 2 || baseY > h - PAD_Y + LANE_PITCH * 2) continue
-        // Count of samples available in this lane (the newest may be partial).
-        let count = LANE_SAMPLES
-        let endOffset = bottom * LANE_SAMPLES + newestLaneSamples
-        if (bottom === 0) {
-          count = newestLaneSamples
-          endOffset = newestLaneSamples
-        }
-        if (count < 2) continue
-        const startOffset = endOffset - count
-        if (startOffset >= written) continue
+        const gStart = row * LANE_SAMPLES
+        const gEnd = Math.min(gStart + LANE_SAMPLES - 1, lastG) // newest row is partial
+        if (gEnd - gStart < 1) continue
 
-        // Age fade: newer lanes are brighter.
-        const age = laneFromTop / lanes
-        const laneAlpha = 0.9 - age * 0.55
+        const ageN = (newestRow - row) / lanes // 0 newest .. 1 oldest
+        const laneAlpha = Math.max(0.12, 0.92 - ageN * 0.62)
 
-        // Draw cool base pass, then warm segments on top where hot > 0.
+        // Cool base pass, then a warm pass over only the pointer-excited samples.
         for (let pass = 0; pass < 2; pass++) {
           const warm = pass === 1
           ctx!.beginPath()
           let penDown = false
-          for (let s = 0; s < count; s++) {
-            const off = endOffset - count + s
-            const idx = (newestIndex - off + 1 + total * 4) % total
-            const a = amp[idx]
-            const hv = hot[idx]
+          for (let g = gStart; g <= gEnd; g++) {
+            const i = g % total
+            const hv = hot[i]
             if (warm && hv < 0.04) {
               penDown = false
               continue
             }
-            const x = MARGIN_L + (s / (LANE_SAMPLES - 1)) * innerW
+            const col = g - gStart
+            const x = colX(col, innerW)
             // Clip the swing so a big event never bleeds into the neighbour lane.
-            const yy = baseY - Math.max(-1.25, Math.min(1.25, a)) * gain
+            const yy = baseY - Math.max(-1.3, Math.min(1.3, amp[i])) * gain
             if (!penDown) {
               ctx!.moveTo(x, yy)
               penDown = true
@@ -255,28 +247,25 @@ export function Helicorder({
             }
           }
           if (warm) {
-            ctx!.strokeStyle = `rgba(${ar},${ag},${ab},${(0.9 * laneAlpha).toFixed(3)})`
+            ctx!.strokeStyle = `rgba(${ar},${ag},${ab},${(0.95 * laneAlpha).toFixed(3)})`
             ctx!.lineWidth = 1.9
           } else {
             ctx!.strokeStyle = `rgba(${cr},${cg},${cb},${laneAlpha.toFixed(3)})`
-            ctx!.lineWidth = bottom === 0 ? 1.6 : 1.2
+            ctx!.lineWidth = row === newestRow ? 1.6 : 1.2
           }
           ctx!.stroke()
         }
       }
 
-      // The write head — a small glowing bead at the end of the newest trace.
-      if (newestLaneSamples >= 1) {
-        const x = MARGIN_L + (newestLaneSamples / (LANE_SAMPLES - 1)) * innerW
-        const a = amp[newestIndex]
-        const baseY = laneBaseline(lanes, scroll)
-        const yy = baseY - Math.max(-1.25, Math.min(1.25, a)) * gain
-        const glow = 0.5 + cur.heat * 0.5
-        ctx!.fillStyle = `rgba(${ar},${ag},${ab},${glow.toFixed(3)})`
-        ctx!.beginPath()
-        ctx!.arc(x, yy, 2.4, 0, Math.PI * 2)
-        ctx!.fill()
-      }
+      // The write head — a small glowing bead at the pen on the newest row.
+      const col = lastG - newestRow * LANE_SAMPLES
+      const hx = colX(col, innerW)
+      const hy = yBase(newestRow) - Math.max(-1.3, Math.min(1.3, amp[lastG % total])) * gain
+      const glow = 0.55 + cur.heat * 0.45
+      ctx!.fillStyle = `rgba(${ar},${ag},${ab},${glow.toFixed(3)})`
+      ctx!.beginPath()
+      ctx!.arc(hx, hy, 2.4, 0, Math.PI * 2)
+      ctx!.fill()
     }
 
     function onMove(e: PointerEvent) {
@@ -361,7 +350,15 @@ export function Helicorder({
     canvas.addEventListener('pointermove', onMove)
     canvas.addEventListener('pointerleave', onLeave)
     canvas.addEventListener('pointerdown', shake)
-    const ro = new ResizeObserver(resize)
+    // ResizeObserver fires once immediately on observe and again on every size
+    // change; each time we must reallocate AND refill, or the drum is left with
+    // only the live-written newest row and the rest of the wall goes blank.
+    const ro = new ResizeObserver(() => {
+      resize()
+      preroll(false)
+      last = performance.now()
+      acc = 0
+    })
     ro.observe(canvas)
     raf = requestAnimationFrame(frame)
 
