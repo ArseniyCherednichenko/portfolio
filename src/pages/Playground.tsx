@@ -222,6 +222,7 @@ import { PlanetaryGears } from '../components/PlanetaryGears'
 import { FourBar } from '../components/FourBar'
 import { Peaucellier } from '../components/Peaucellier'
 import { GenevaDrive } from '../components/GenevaDrive'
+import { ChainDrive } from '../components/ChainDrive'
 import { Strandbeest } from '../components/Strandbeest'
 import { Klann } from '../components/Klann'
 import { Escapement } from '../components/Escapement'
@@ -13145,6 +13146,48 @@ export default function Playground() {
                 station, with a live region reading the crank angle, the lock state and the station. Under{' '}
                 <code className="rounded bg-white/10 px-1 py-0.5 font-mono text-xs">prefers-reduced-motion</code> there is
                 no sweep &mdash; Run indexes one station in a single step &mdash; and every state stays legible.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH CHAIN DRIVE — the one that carries rotation, not transforms it */}
+        <Reveal>
+          <div id="chain-drive" data-experiment="Chain drive" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="mb-8 text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Carried, not transformed</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  Turn the big sprocket and the chain carries the turn to the small cog, which answers faster.
+                </p>
+              </div>
+              <ChainDrive className="mx-auto" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Chain drive</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The plainer, older job beside the rigid-mechanism corner. Where the four-bar turns rotation into a{' '}
+                <em>curve</em>, the Peaucellier into a <em>straight line</em> and the Geneva into <em>steps</em>, the chain
+                drive does not transform the motion at all &mdash; it <em>carries</em> it across a gap and trades torque for
+                speed on the way. A bicycle, a camshaft, a motorcycle&rsquo;s final drive: all this mechanism. Two things
+                here are honest rather than drawn. First, the chain runs at one constant linear speed everywhere on the
+                loop, so the single lime-tagged link travels the whole circuit at a steady pace while the two sprockets spin
+                at quite different rates &mdash; watch it and the ratio is <em>visible</em>, not asserted. Second, the
+                geometry is exact: each sprocket&rsquo;s pitch radius is the chain pitch over{' '}
+                <code className="rounded bg-white/10 px-1 py-0.5 font-mono text-xs">2&middot;sin(&pi;/N)</code> for its tooth
+                count, the two straight runs are the true external tangents between those pitch circles, and the wrap on
+                each is the real arc left between the tangent points &mdash; the small cog wrapped less than halfway, the big
+                driver more than half, exactly as an open chain sits. The only thing stored is the chain&rsquo;s
+                displacement; both sprocket angles are derived from it by{' '}
+                <code className="rounded bg-white/10 px-1 py-0.5 font-mono text-xs">s/r</code>, so a roller cannot drift off
+                its tooth and the driver and cog can never disagree. Swap the cog between eleven, fourteen and eighteen
+                teeth and the whole loop rebuilds to true geometry, the ratio readout following along. Drag the sprockets
+                one to one, or set it running; from the keyboard a real{' '}
+                <code className="rounded bg-white/10 px-1 py-0.5 font-mono text-xs">role=slider</code> advances the chain a
+                link at a time, Shift five, Space runs or stops and Home returns it to the start, with a live region reading
+                the angle and the ratio. Under{' '}
+                <code className="rounded bg-white/10 px-1 py-0.5 font-mono text-xs">prefers-reduced-motion</code> there is no
+                sweep &mdash; Run advances a single link &mdash; and every state stays legible.
               </p>
             </div>
           </div>
