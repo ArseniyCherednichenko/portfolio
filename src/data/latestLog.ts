@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A chain drive you can watch the ratio in',
+    summary:
+      'A roller chain carrying rotation from a big sprocket to a small cog, beside the four-bar and the Geneva in the mechanism corner. One lime-tagged link travels the loop at a steady pace while the two sprockets spin at different rates, so the ratio is visible, not asserted. Exact tangent-and-wrap geometry; swap the cog to change it.',
+    tag: 'Component',
+  },
+  {
     title: 'An arcade for the hand-built games',
     summary:
       'A new page that gathers nine games I wrote from scratch — Simon, Lights Out, Mastermind, Minesweeper, a nonogram, tic-tac-toe, a slide puzzle, 2048, peg solitaire — out of the deep Playground and into one place to actually play. Pick a cabinet, cycle by keyboard, only the active game runs. 37 pages now.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'A thermometer you read by which spheres float',
     summary:
       'GalileanThermometer — the needle instrument\'s quiet neighbour, read by buoyancy instead of a scale. Warm the liquid and it thins, so the densest spheres sink one by one; the temperature is the tag on the lowest one still afloat, derived from exactly that calibration so the reading and the spheres can never disagree. No heat, no fluid — just the honest rule.',
-    tag: 'Component',
-  },
-  {
-    title: 'An IBAN field that checks its own digits',
-    summary:
-      'IbanField — the bank-transfer sibling that gives the checkout family its European corner. It groups four at a time with the caret held under your edit, names the country from its ISO code (and the length the standard assigns it), and runs the mod-97 check digits as an honest typo test, never a claim the account is real. Nothing leaves the tab.',
     tag: 'Component',
   },
 ]
