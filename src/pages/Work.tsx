@@ -13,9 +13,11 @@ import { PixelTransition } from '../components/PixelTransition'
 import { ProjectQuickLook } from '../components/ProjectQuickLook'
 import { HoverIndex, type HoverIndexItem } from '../components/HoverIndex'
 import { DisciplineLinks, type DisciplineLinkItem } from '../components/DisciplineLinks'
+import { SpotlightCard } from '../components/SpotlightCard'
 import { Seo } from '../components/Seo'
 import { PROJECTS, CASE_STUDIES, type Project } from '../data/projects'
-import { getDiscipline } from '../data/disciplines'
+import { getDiscipline, DISCIPLINE_COUNT } from '../data/disciplines'
+import { COMPONENT_COUNT } from '../data/stats'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -30,6 +32,140 @@ const ELSEWHERE: HoverIndexItem[] = [
   { label: 'Writing', to: '/writing', meta: 'Notes in the open' },
   { label: 'Now', to: '/now', meta: 'This week' },
 ]
+
+// The three pillars of the output, so the page opens on the whole body of work
+// rather than one product. Every figure is literally true of this repository —
+// the real project count, the live hand-built component count, and the number
+// of disciplines — read from the single sources, never set by hand, so none can
+// drift. The point the three make together is the page's honest thesis: Guided
+// is one part of the picture, not the frame.
+interface Pillar {
+  value: number
+  suffix?: string
+  label: string
+  body: string
+  to: string
+  toLabel: string
+  /** Anchor links scroll within the page; route links navigate. */
+  anchor?: boolean
+}
+
+const PILLARS: Pillar[] = [
+  {
+    value: CASE_STUDIES.length,
+    label: 'Shipped products',
+    body: 'Guided and this site — real things in the world, each with a full case study below.',
+    to: '#ledger',
+    toLabel: 'The ledger',
+    anchor: true,
+  },
+  {
+    value: COMPONENT_COUNT,
+    suffix: '+',
+    label: 'Hand-built components',
+    body: 'An open library of motion, grown in public most days. No template, nothing off a shelf.',
+    to: '/playground',
+    toLabel: 'Wander the playground',
+  },
+  {
+    value: DISCIPLINE_COUNT,
+    label: 'Disciplines, one craft',
+    body: 'Frontend, native iOS, backend, applied AI, and motion — the range the work spans.',
+    to: '/range',
+    toLabel: 'See the range',
+  },
+]
+
+// One pillar as a glowing surface: a big animated figure, an honest line, and a
+// quiet way in. SpotlightCard supplies the cursor glow and already respects
+// prefers-reduced-motion; the arrow slides on hover like the rest of the site.
+function PillarCard({ pillar }: { pillar: Pillar }) {
+  const inner = (
+    <div className="flex h-full flex-col p-6 sm:p-7">
+      <div className="flex items-end gap-2">
+        <AnimatedCounter
+          value={pillar.value}
+          className="font-display text-4xl font-bold leading-none text-[#DCF87C] sm:text-5xl"
+        />
+        {pillar.suffix && (
+          <span className="pb-1 font-display text-2xl font-bold leading-none text-[#DCF87C]/70">
+            {pillar.suffix}
+          </span>
+        )}
+      </div>
+      <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-white/90">
+        {pillar.label}
+      </h3>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-white/55">{pillar.body}</p>
+      <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#DCF87C]">
+        {pillar.toLabel}
+        <span
+          aria-hidden
+          className="translate-x-0 transition-transform duration-300 ease-out group-hover/pillar:translate-x-1"
+        >
+          -&gt;
+        </span>
+      </span>
+    </div>
+  )
+
+  return (
+    <SpotlightCard className="group/pillar h-full">
+      {pillar.anchor ? (
+        <a
+          href={pillar.to}
+          className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DCF87C]/60"
+        >
+          {inner}
+        </a>
+      ) : (
+        <Link
+          to={pillar.to}
+          className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DCF87C]/60"
+        >
+          {inner}
+        </Link>
+      )}
+    </SpotlightCard>
+  )
+}
+
+// The reframe band: one honest sentence that holds Guided as a part rather than
+// the whole, over the three pillars. It sits above the ledger on purpose, so the
+// first thing the Work page says is that the work is bigger than any one product.
+function BodyOfWork() {
+  const reduce = useReducedMotion()
+  return (
+    <section className="mx-auto w-full max-w-4xl px-6 pb-4 pt-2">
+      <Reveal>
+        <div className="flex items-baseline justify-between gap-4">
+          <Eyebrow>Not one product</Eyebrow>
+          <span className="text-xs uppercase tracking-[0.22em] text-white/35">A body of work</span>
+        </div>
+      </Reveal>
+      <Reveal delay={0.06}>
+        <p className="mt-4 max-w-2xl font-display text-xl font-medium leading-snug text-white/80 sm:text-2xl">
+          Two products in the world, an open library of {COMPONENT_COUNT} hand-built pieces, and{' '}
+          {DISCIPLINE_COUNT} disciplines underneath.{' '}
+          <span className="text-white/55">Guided is one part of the picture, not the frame.</span>
+        </p>
+      </Reveal>
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        {PILLARS.map((pillar, i) => (
+          <motion.div
+            key={pillar.label}
+            initial={reduce ? false : { opacity: 0, y: 22 }}
+            whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.5, ease: EASE, delay: Math.min(i * 0.08, 0.24) }}
+          >
+            <PillarCard pillar={pillar} />
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  )
+}
 
 // A row in the work ledger. Real projects offer two ways in — a quick-look
 // modal (the poster and the "Quick look" pill) for a fast preview, and a link
@@ -237,30 +373,17 @@ export default function Work() {
           transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
           className="mt-8 max-w-xl text-lg leading-relaxed text-white/60"
         >
-          A small, honest set of projects. Real products I have designed and shipped, plus this site itself. Each one
-          has a full write-up of what it is and what I made.
+          A small, honest set of products I have designed and shipped, plus this site itself — and, underneath them, an
+          open library of craft the work is really made of. Each project has a full write-up of what it is and what I
+          made.
         </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
-          className="mt-10 flex items-end gap-3"
-        >
-          <AnimatedCounter
-            value={CASE_STUDIES.length}
-            className="text-5xl font-bold leading-none text-[#DCF87C] sm:text-6xl"
-          />
-          <span className="pb-1 text-sm leading-snug text-white/45">
-            shipped
-            <br />
-            and counting
-          </span>
-        </motion.div>
       </header>
 
+      {/* A BODY OF WORK — the reframe band that de-centres any one product */}
+      <BodyOfWork />
+
       {/* LEDGER */}
-      <section className="mx-auto w-full max-w-4xl px-6 pb-8">
+      <section id="ledger" className="mx-auto w-full max-w-4xl px-6 pb-8 pt-8 scroll-mt-28">
         <ul className="mt-4">
           {PROJECTS.map((p, i) => (
             <motion.li
