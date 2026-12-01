@@ -534,6 +534,7 @@ const SPOTLIGHT_GRID_CELLS: ReadonlyArray<{ title: string; body: string }> = [
 import { StringPluck } from '../components/StringPluck'
 import { Cyclic } from '../components/Cyclic'
 import { ElementaryCA } from '../components/ElementaryCA'
+import { Ising, type IsingPhase } from '../components/Ising'
 import { Sandpile } from '../components/Sandpile'
 import { Moire } from '../components/Moire'
 import { Lorenz } from '../components/Lorenz'
@@ -1070,6 +1071,41 @@ function ElementaryCADemo() {
       <div className="pointer-events-none absolute bottom-5 left-1/2 z-10 -translate-x-1/2">
         <span className="rounded-full border border-white/10 bg-black/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.28em] text-white/80 backdrop-blur">
           {rule}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+// The Ising model, captioned live: the field breathes its temperature up and
+// down through the critical point, and the chip under it names the phase and
+// shows the net magnetisation as it goes — near 1 when a single domain has
+// frozen in, collapsing toward 0 as the lattice heats past Tc into noise. So the
+// chip is the order parameter itself, read straight off the spins you watch.
+function IsingDemo() {
+  const [info, setInfo] = useState<IsingPhase>({ t: 2.27, phase: 'Critical', mag: 0 })
+  // Lime when ordered, cooling to white as it disorders — the chip changes
+  // temperature with the field.
+  const tint =
+    info.phase === 'Ordered'
+      ? 'border-[#DCF87C]/30 bg-[#DCF87C]/[0.08] text-[#DCF87C]'
+      : info.phase === 'Critical'
+        ? 'border-white/15 bg-black/40 text-white/85'
+        : 'border-white/10 bg-black/30 text-white/55'
+  return (
+    <div className="relative h-[460px] overflow-hidden rounded-3xl border border-white/10 bg-[#040404]">
+      <Ising className="h-full w-full" onPhase={setInfo} />
+      <div className="pointer-events-none absolute inset-x-0 top-8 z-10 text-center">
+        <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Ising model</span>
+        <p className="mx-auto mt-3 max-w-md px-6 text-lg font-medium text-white/90 sm:text-xl">
+          A magnet losing its magnetism as it heats. Press to seed a domain, drag to stir in heat.
+        </p>
+      </div>
+      <div className="pointer-events-none absolute bottom-5 left-1/2 z-10 -translate-x-1/2">
+        <span
+          className={`rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] backdrop-blur transition-colors duration-500 ${tint}`}
+        >
+          {info.phase} &middot; T {info.t.toFixed(2)} &middot; |M| {info.mag.toFixed(2)}
         </span>
       </div>
     </div>
@@ -9872,6 +9908,48 @@ export default function Playground() {
                 scrolled with one copyWithin, and the render reads a grid-sized buffer the GPU smooths up, so the loop
                 touches a few thousand cells, not a million pixels; no wall clock and no per-frame randomness. Reduced
                 motion computes one rule's full triangle top-to-bottom and paints it once.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH ISING — the 2D Ising magnet, Metropolis Monte Carlo breathing through the critical point */}
+        <Reveal>
+          <div id="ising" data-experiment="Ising model" className="mt-12 scroll-mt-32">
+            <IsingDemo />
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Ising model</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The two-dimensional Ising model of ferromagnetism, run as a live Metropolis Monte Carlo field and, unlike
+                every automaton beside it, a system with a temperature. Where the Game of Life, the Cyclic space, and the
+                Sandpile each run one fixed rule and let a pattern fall out, this answers a physical question &mdash; how
+                does a magnet lose its magnetism as it heats? &mdash; and answers it by watching the thing happen. Every
+                cell is an atomic spin pointing up or down, and a spin would rather agree with its four orthogonal
+                neighbours: that is the whole of the physics, the energy of a pair is lower when they align. At zero
+                temperature the lattice would freeze into one giant domain, a permanent magnet; temperature adds noise,
+                and the hotter it is the more often a spin flips the wrong way against its neighbours because a thermal
+                kick pays the energy cost. The update is Metropolis, 1953, the founding move of Monte Carlo: visit a spin,
+                work out the energy dE it would cost to flip (just 2&middot;s&middot;sum of its four neighbours); if
+                flipping lowers the energy always flip, and if it raises the energy still flip, but only with probability
+                exp(&minus;dE/T). So at low T the field greedily aligns and large domains freeze in, and at high T costly
+                flips are accepted almost always and the lattice boils into salt-and-pepper noise with no net
+                magnetisation. Between them, at the exact critical temperature Tc = 2/ln(1+&radic;2) &asymp; 2.269 that
+                Onsager solved in closed form in 1944, the model sits on a knife-edge: domains of every size at once, a
+                self-similar fractal of up and down, correlations reaching clear across the lattice. That number is not
+                tuned &mdash; it is a property of the square lattice &mdash; and the field drifts its temperature slowly
+                up and down through it, so order condenses out of noise as it cools and dissolves back as it heats, over
+                and over, and the chip below reads the phase and the net magnetisation |M| straight off the spins: near
+                one when a single domain has frozen in, collapsing toward zero as it passes Tc. The sweep is a
+                checkerboard pass &mdash; a cell&rsquo;s four neighbours are all the opposite colour of the board, so every
+                even cell updates from the odd cells at once and then the reverse, which is exact, deterministic under a
+                seeded PRNG, and cache-friendly. An up spin glows soft lime, a down spin a dim teal, so a domain reads as
+                a block of one hue, and a heat field flares lime-white the instant a spin flips and cools over the next
+                frames, so the churning domain walls &mdash; the only places anything is happening &mdash; sparkle, and at
+                Tc the whole field shimmers. Press to stamp an aligned bubble, a nucleation seed that grows if it is cold
+                and melts if it is hot; drag to stir in thermal noise. One canvas, one loop; spins one byte per cell
+                painted to a grid-sized buffer the GPU smooths up, timing off the frame counter and every random choice
+                from a seeded PRNG, so it never touches the wall clock. Reduced motion runs the field at a cold
+                temperature until big domains lock in and paints it once.
               </p>
             </div>
           </div>
