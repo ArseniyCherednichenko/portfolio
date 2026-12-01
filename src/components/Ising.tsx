@@ -35,11 +35,12 @@ import { useReducedMotion } from 'framer-motion'
 // the opposite colour of the board, every even cell can be updated from the odd
 // cells at once and then vice-versa, which is exact (no cell ever reads another
 // mid-flip), deterministic under a seeded PRNG, and cache-friendly. One sweep a
-// frame. The look matches the family: an up spin glows soft lime, a down spin a
-// dim teal, so a domain reads as a block of one hue; a heat field flares
-// lime-white the instant a spin flips and cools over the next frames, so the
-// churning domain walls — the only places anything is happening — sparkle, and
-// at Tc the whole field shimmers. Press to stamp an aligned bubble (a nucleation
+// frame. The look matches the family: an up spin reads as a solid lime block
+// and a down spin as a dim teal one, so the domains are legible at rest, and the
+// domain walls — every cell with a disagreeing neighbour, the only places any
+// energy lives — glow lime over the top, so a calm cold field shows a few bright
+// filaments, Tc dissolves into lacework at every scale, and a hot field sparkles
+// all over without ever washing to white. Press to stamp an aligned bubble (a nucleation
 // seed that grows if it is cold, melts if it is hot); drag to stir in thermal
 // noise. One canvas, one loop; spins one byte per cell painted to a grid-sized
 // buffer the GPU smooths up, timing off the frame counter and every random
@@ -47,14 +48,16 @@ import { useReducedMotion } from 'framer-motion'
 // aria-hidden. Under prefers-reduced-motion the loop never starts — the field is
 // run at a cold temperature until big domains lock in, and painted once.
 
-const CELL = 6 // target px per grid cell before smoothing
-const MAX_CELLS = 24000 // clamp the grid so a full sweep stays cheap
+const CELL = 7 // target px per grid cell before smoothing
+const MAX_CELLS = 16000 // clamp the grid so a full sweep stays cheap
 const TC = 2 / Math.log(1 + Math.SQRT2) // ≈ 2.269 — Onsager's critical point
-const T_AMP = 0.95 // how far the temperature breathes above/below Tc
-const T_PERIOD = 1700 // frames for one full cool→heat→cool cycle (~28s)
-const DECAY = 0.78 // per-frame heat bleed → thin, bright domain walls
-const SETTLE = 160 // reduced-motion sweeps to lock cold domains in
-const COLD = 1.6 // the fixed ordered temperature for the still
+const T_LOW = 1.2 // deeply ordered — big domains freeze in
+const T_HIGH = 3.3 // well above Tc — salt-and-pepper noise
+const T_PERIOD = 2600 // frames for one full cool→heat→cool cycle (~43s), slow
+// enough that the cold half actually coarsens into large visible domains
+const SWEEPS_PER_FRAME = 2 // Monte Carlo sweeps a frame — faster coarsening
+const SETTLE = 600 // reduced-motion sweeps to lock cold domains in
+const COLD = 1.3 // the fixed ordered temperature for the still
 
 // A cool teal for a down spin; the accent lime carries an up spin and the
 // flipping front. Kin to the Cyclic/Life/Sandpile fields so the family reads
@@ -113,7 +116,6 @@ export function Ising({
     let gw = 0
     let gh = 0
     let spin = new Int8Array(0) // +1 up, -1 down
-    let heat = new Float32Array(0)
     let img: ImageData | null = null
     let raf = 0
     let frame = 0
@@ -139,10 +141,7 @@ export function Ising({
           const gx = ((x % gw) + gw) % gw
           const gy = ((y % gh) + gh) % gh
           const i = gy * gw + gx
-          if (spin[i] !== 1) {
-            spin[i] = 1
-            heat[i] = 1
-          }
+          spin[i] = 1
         }
       }
     }
@@ -157,9 +156,7 @@ export function Ising({
           const gx = ((Math.round(cx) + dx) % gw + gw) % gw
           const gy = ((Math.round(cy) + dy) % gh + gh) % gh
           const i = gy * gw + gx
-          const s: 1 | -1 = rand() < 0.5 ? 1 : -1
-          spin[i] = s
-          heat[i] = 1
+          spin[i] = rand() < 0.5 ? 1 : -1
         }
       }
     }
@@ -176,7 +173,13 @@ export function Ising({
       }
     }
 
-    function layout() {
+    // Fit the canvas to its box and the grid to the canvas. Returns true only
+    // when the grid dimensions actually changed, so the caller knows whether the
+    // spin field was reallocated (and must be reseeded). Crucially, when the
+    // grid count is unchanged this keeps the existing spins — a ResizeObserver
+    // fires once the instant it starts observing, and reallocating to a fresh
+    // zero array there would wipe the field into an absorbing dead state.
+    function layout(): boolean {
       const rect = canvas!.getBoundingClientRect()
       w = Math.max(1, Math.floor(rect.width))
       h = Math.max(1, Math.floor(rect.height))
@@ -191,13 +194,14 @@ export function Ising({
         cols = Math.max(32, Math.round(cols * s))
         rows = Math.max(32, Math.round(rows * s))
       }
+      if (cols === gw && rows === gh && spin.length === cols * rows) return false
       gw = cols
       gh = rows
       grid.width = gw
       grid.height = gh
       spin = new Int8Array(gw * gh)
-      heat = new Float32Array(gw * gh)
       img = gctx.createImageData(gw, gh)
+      return true
     }
 
     // One Metropolis sweep at temperature T, on a torus, by checkerboard colour
@@ -227,12 +231,7 @@ export function Ising({
             if (prod <= 0) flip = true
             else if (prod === 2) flip = rand() < p4
             else flip = rand() < p8
-            if (flip) {
-              spin[i] = -s as 1 | -1
-              heat[i] = 1
-            } else {
-              heat[i] *= DECAY
-            }
+            if (flip) spin[i] = -s as 1 | -1
           }
         }
       }
@@ -240,25 +239,52 @@ export function Ising({
 
     function render() {
       const data = img!.data
-      const n = gw * gh
-      for (let i = 0; i < n; i++) {
-        const p = i * 4
-        const up = spin[i] > 0
-        // An up spin glows soft lime, a down spin a dim teal, so a domain reads
-        // as a block of one hue even before anything moves.
-        const baseA = up ? 0.4 : 0.15
-        const br = (up ? ar : tr) * baseA
-        const bg = (up ? ag : tg) * baseA
-        const bb = (up ? ab : tb) * baseA
-        // A just-flipped cell flares lime-white and cools, so the churning domain
-        // walls — the live edge of the whole field — are what you actually see.
-        const e = heat[i]
-        const s = e * e * (3 - 2 * e)
-        const white = s * s * 0.45
-        data[p] = Math.min(255, br + ar * s * 0.85 + 255 * white)
-        data[p + 1] = Math.min(255, bg + ag * s * 0.85 + 255 * white)
-        data[p + 2] = Math.min(255, bb + ab * s * 0.85 + 255 * white)
-        data[p + 3] = Math.round(Math.min(1, baseA + s * 0.9) * 255)
+      // An up spin reads as a solid lime block and a down spin as a dim teal
+      // one, so the domains are legible even at rest; then the domain walls —
+      // every cell with a disagreeing neighbour, the only places any energy
+      // lives — glow lime over the top, so a calm cold field shows a few bright
+      // filaments, Tc dissolves into lacework at every scale, and a hot field
+      // sparkles all over. The glow is lime-tinted rather than white, so even
+      // full disorder reads as energetic lime noise and never washes out.
+      for (let y = 0; y < gh; y++) {
+        const yUp = ((y - 1 + gh) % gh) * gw
+        const yDn = ((y + 1) % gh) * gw
+        const yMid = y * gw
+        for (let x = 0; x < gw; x++) {
+          const xl = (x - 1 + gw) % gw
+          const xr = (x + 1) % gw
+          const i = yMid + x
+          const s = spin[i]
+          const up = s > 0
+          // Full-strength hue; the translucency lives in the alpha channel
+          // alone, so an up spin reads as a clear lime over the dark panel and a
+          // down spin as a dim teal, without the two multiplying each other down.
+          let r = up ? ar : tr
+          let g = up ? ag : tg
+          let b = up ? ab : tb
+          let a = up ? 0.6 : 0.32
+          // How many of the four neighbours disagree with this spin: 0 deep
+          // inside a domain, up to 4 on an isolated flip.
+          const diff =
+            (spin[yUp + x] !== s ? 1 : 0) +
+            (spin[yDn + x] !== s ? 1 : 0) +
+            (spin[yMid + xl] !== s ? 1 : 0) +
+            (spin[yMid + xr] !== s ? 1 : 0)
+          if (diff) {
+            // A domain-wall cell flares toward bright lime and turns opaque, so
+            // the walls are the live, glowing lacework over the calm domains.
+            const glow = diff / 4
+            r = r + (ar - r) * glow
+            g = g + (ag - g) * glow
+            b = b + (ab - b) * glow
+            a += glow * 0.3
+          }
+          const p = i * 4
+          data[p] = r
+          data[p + 1] = g
+          data[p + 2] = b
+          data[p + 3] = Math.round((a > 1 ? 1 : a) * 255)
+        }
       }
       gctx.putImageData(img!, 0, 0)
       ctx!.imageSmoothingEnabled = true
@@ -285,7 +311,6 @@ export function Ising({
     // condensing out of noise as the temperature falls toward Tc.
     function seedField() {
       for (let i = 0; i < spin.length; i++) spin[i] = rand() < 0.5 ? 1 : -1
-      heat.fill(0)
     }
 
     layout()
@@ -301,20 +326,24 @@ export function Ising({
       }
       settle()
       const ro = new ResizeObserver(() => {
-        layout()
-        seedField()
-        settle()
+        if (layout()) {
+          seedField()
+          settle()
+        }
       })
       ro.observe(canvas)
       return () => ro.disconnect()
     }
 
+    const T_MID = (T_LOW + T_HIGH) / 2
+    const T_SWING = (T_HIGH - T_LOW) / 2
     function tick() {
       frame++
-      // The temperature breathes slowly through the critical point so order
-      // condenses out of noise as it cools and dissolves as it heats.
-      const T = TC + T_AMP * Math.sin((frame / T_PERIOD) * Math.PI * 2)
-      sweep(T)
+      // The temperature breathes slowly between a deeply ordered low and a
+      // noisy high, crossing the critical point both ways, so order condenses
+      // out of noise as it cools and dissolves as it heats, over and over.
+      const T = T_MID - T_SWING * Math.cos((frame / T_PERIOD) * Math.PI * 2)
+      for (let s = 0; s < SWEEPS_PER_FRAME; s++) sweep(T)
       render()
       if (frame % 10 === 0) report(T)
       raf = requestAnimationFrame(tick)
@@ -351,7 +380,9 @@ export function Ising({
     canvas.addEventListener('pointerup', onUp)
     canvas.addEventListener('pointerleave', onLeave)
 
-    const ro = new ResizeObserver(() => layout())
+    const ro = new ResizeObserver(() => {
+      if (layout()) seedField()
+    })
     ro.observe(canvas)
 
     return () => {
