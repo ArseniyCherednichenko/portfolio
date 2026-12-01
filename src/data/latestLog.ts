@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A magnet that loses its magnetism',
+    summary:
+      'Ising — the 2D Ising model in the Playground\'s emergence cluster, run as live Metropolis Monte Carlo and, unlike the automata beside it, a system with a temperature. The field drifts slowly up and down through the critical point Onsager solved in 1944, so you watch domains condense out of noise as it cools and dissolve as it heats; a chip reads the phase and the net magnetisation straight off the spins. Press to seed a domain, drag to stir in heat.',
+    tag: 'Component',
+  },
+  {
     title: 'The answers page became searchable',
     summary:
       'The questions people ask are a live index now, not a static list: search them, filter by topic, expand all, and deep-link straight to any answer with its own copy-link. Same honest answers, pulling you outward into the rest of the site.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The voice is in the type',
     summary:
       'The sixth essay. A site\'s typography is its accent, not its outfit: Inter for text, a self-hosted variable Fraunces for display, and restraint as the whole trick.',
-    tag: 'Page',
-  },
-  {
-    title: 'The writing leads with its latest piece',
-    summary:
-      'Writing reads like a journal now: the newest finished essay takes a featured spotlight above the index, and an honest stats strip counts the pieces, the total reading time, and the topics — every figure derived from the real prose, never set by hand.',
     tag: 'Page',
   },
 ]
