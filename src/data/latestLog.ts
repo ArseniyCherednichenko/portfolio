@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The Work page is bigger than one product',
+    summary:
+      'A new band opens the Work page above the ledger: two shipped products, an open library of hand-built pieces, and five disciplines, each a live counter read from the real sources — stating in plain words that Guided is one part of the picture, not the frame.',
+    tag: 'Page',
+  },
+  {
     title: 'A magnet that loses its magnetism',
     summary:
       'Ising — the 2D Ising model in the Playground\'s emergence cluster, run as live Metropolis Monte Carlo and, unlike the automata beside it, a system with a temperature. The field drifts slowly up and down through the critical point Onsager solved in 1944, so you watch domains condense out of noise as it cools and dissolve as it heats; a chip reads the phase and the net magnetisation straight off the spins. Press to seed a domain, drag to stir in heat.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       "Tab now completes to the longest shared prefix and echoes the rest on a tie; an unknown command offers the nearest real one by edit distance. New verbs too — history, a now that reads the real focus data, and a neofetch card whose figures come straight from the site's own live counts.",
     tag: 'Polish',
-  },
-  {
-    title: 'The voice is in the type',
-    summary:
-      'The sixth essay. A site\'s typography is its accent, not its outfit: Inter for text, a self-hosted variable Fraunces for display, and restraint as the whole trick.',
-    tag: 'Page',
   },
 ]
