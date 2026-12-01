@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The answers page became searchable',
+    summary:
+      'The questions people ask are a live index now, not a static list: search them, filter by topic, expand all, and deep-link straight to any answer with its own copy-link. Same honest answers, pulling you outward into the rest of the site.',
+    tag: 'Page',
+  },
+  {
     title: 'A seismograph that writes the ground',
     summary:
       'Helicorder — the paper-drum seismograph in the signal corner, the one display there that writes rather than sweeps. A synthesised microtremor stacks into scrolling lanes, newest at the bottom, with random quakes rolling through; press the drum to shake the ground yourself and the lime-stamped shock creeps up the record as it scrolls.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Writing reads like a journal now: the newest finished essay takes a featured spotlight above the index, and an honest stats strip counts the pieces, the total reading time, and the topics — every figure derived from the real prose, never set by hand.',
     tag: 'Page',
-  },
-  {
-    title: 'A barometer driven by a breathing capsule',
-    summary:
-      'Barometer — the weather set\'s third instrument, beside the VU needle and the Galilean spheres. The needle\'s angle is the deflection of a sealed capsule drawn breathing in the dial; the hPa, inHg and printed word all come off that angle. Mark the brass hand and the gap that opens as the pressure drifts is the trend. No live weather — a synthesised drift, an old dial\'s markings.',
-    tag: 'Component',
   },
 ]
