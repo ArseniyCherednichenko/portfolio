@@ -44,6 +44,7 @@ export const CONTENTS: ContentSection[] = [
     entries: [
       { to: '/work', title: 'Work', blurb: 'Every project as an animated ledger, each with its own case study.', chord: 'w' },
       { to: '/range', title: 'The range', blurb: 'The five disciplines I work across — each one now its own deep-linkable page.' },
+      { to: '/stack', title: 'The stack', blurb: 'One product in cross-section — the interface down to the data, and the native app on the same backend. The systems view of the range.' },
     ],
   },
   {
