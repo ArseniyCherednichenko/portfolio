@@ -261,6 +261,7 @@ import { SlidePuzzle } from '../components/SlidePuzzle'
 import { EuclidRing } from '../components/EuclidRing'
 import { Metronome } from '../components/Metronome'
 import { MusicBox } from '../components/MusicBox'
+import { Piano } from '../components/Piano'
 import { Theremin } from '../components/Theremin'
 import { ToneMatrix } from '../components/ToneMatrix'
 import { EtchASketch } from '../components/EtchASketch'
@@ -16050,6 +16051,43 @@ export default function Playground() {
                 aria-hidden; the controls are real buttons and a live region narrates the box. Under prefers-reduced-motion
                 the free run is gated off: the drum holds still and a Step control advances it to the next pin and plucks
                 that one tooth, so the box still plays its tune, one deliberate note at a time, with no continuous travel.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH PIANO */}
+        <Reveal>
+          <div id="piano" data-experiment="Piano" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Play</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  Press the keys, or type A through J. Hold several for a chord; the sustain pedal lets them ring.
+                </p>
+              </div>
+              <Piano className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Piano</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The keyboard instrument the sound family never had, and the plain opposite of everything beside it: the
+                ToneMatrix lights cells a playhead sweeps, the music box drops pins off a turning cylinder, the theremin
+                glides one continuous tone through the air, the string answers a single pluck — a piano is a rack of
+                discrete keys you press directly, as many at once as you like, and the thing worth building is that
+                polyphony. Every held key is its own WebAudio voice — an oscillator through its own gain through a shared
+                gentle low-pass that rounds the raw wave toward a struck string, all summed into one deliberately quiet
+                master — so a real chord is several voices ringing and releasing on their own tails rather than one note
+                at a time. A voice has a true envelope: a near-instant attack so a key speaks the moment it is pressed, a
+                slow decay toward a held sustain level, and an exponential release when it lifts; the sustain pedal
+                stretches that release long, exactly as a damper lifted off the strings lets them ring. It is played three
+                real ways — a pointer presses a key and, with the button held, glissandos across the rest; the computer
+                keyboard maps the home rows to an octave the way every tracker has trained fingers to expect, the octave
+                shiftable with the arrow keys and Space working the pedal; and every key is a real button a screen reader
+                names and a keyboard reaches. The pitches are the true equal-tempered frequencies off the MIDI number, A4
+                is 440, and nothing sounds until the first gesture, which is what unlocks Web Audio. Under
+                prefers-reduced-motion the keys still depress and still sound — direct manipulation, not decoration — but
+                the springy transitions collapse to instant and no key throws a glow.
               </p>
             </div>
           </div>
