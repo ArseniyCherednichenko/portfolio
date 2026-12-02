@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The stack, seen in cross-section',
+    summary:
+      'A new page that cuts the product open end to end — the interface down to the data, and the native app on the same backend. Press a layer to open it; a light falls down the spine and back. The systems view of the range, and proof the craft is bigger than one product. 38 pages now.',
+    tag: 'Page',
+  },
+  {
     title: 'A piano you can actually play',
     summary:
       'The keyboard instrument the sound family never had, and the plain opposite of the sequencer and the theremin beside it: a rack of keys you press directly, as many at once as you like. Every held key is its own WebAudio voice, so a real chord rings and releases on its own tails; a sustain pedal lets them ring. Press the keys, type A through J, or hold a chord.',
@@ -84,13 +90,7 @@ export const LATEST_LOG: LogHeadline[] = [
   {
     title: 'An arcade for the hand-built games',
     summary:
-      'A new page that gathers nine games I wrote from scratch — Simon, Lights Out, Mastermind, Minesweeper, a nonogram, tic-tac-toe, a slide puzzle, 2048, peg solitaire — out of the deep Playground and into one place to actually play. Pick a cabinet, cycle by keyboard, only the active game runs. 37 pages now.',
-    tag: 'Page',
-  },
-  {
-    title: 'The states nobody designs',
-    summary:
-      'A new page on the interface states most work ships as an afterthought — hover, focus, press, loading, empty, error, done. Four live, hand-built specimens you drive, each with the plain reason the small moment matters. It is about the craft under all the work, not any one piece of it. 36 pages now.',
+      'A new page that gathers nine games I wrote from scratch — Simon, Lights Out, Mastermind, Minesweeper, a nonogram, tic-tac-toe, a slide puzzle, 2048, peg solitaire — out of the deep Playground and into one place to actually play. Pick a cabinet, cycle by keyboard, only the active game runs.',
     tag: 'Page',
   },
 ]
