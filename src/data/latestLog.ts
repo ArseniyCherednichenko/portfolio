@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The Journey page grew its through-lines',
+    summary:
+      'The arc of how the work gets made now carries the constants that hold its whole length — four threads, none of them a single project.',
+    tag: 'Page',
+  },
+  {
     title: 'The Work page is bigger than one product',
     summary:
       'A new band opens the Work page above the ledger: two shipped products, an open library of hand-built pieces, and five disciplines, each a live counter read from the real sources — stating in plain words that Guided is one part of the picture, not the frame.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       "Ferrofluid — a new pointer field beside MetaBalls. Your pointer is the magnet: move it over the pool and the surface breaks into sharp liquid peaks, the real Rosensweig instability, pressing pulls them higher. Gooey-filter metaballs weld each spike's chain into one necking body, and only the tall tips tip into lime.",
     tag: 'Component',
-  },
-  {
-    title: 'The terminal grows up into a real shell',
-    summary:
-      "Tab now completes to the longest shared prefix and echoes the rest on a tie; an unknown command offers the nearest real one by edit distance. New verbs too — history, a now that reads the real focus data, and a neofetch card whose figures come straight from the site's own live counts.",
-    tag: 'Polish',
   },
 ]
