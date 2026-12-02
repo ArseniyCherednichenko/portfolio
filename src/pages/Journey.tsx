@@ -1,13 +1,62 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
 import { Eyebrow } from '../components/Eyebrow'
 import { GradientText } from '../components/GradientText'
+import { SpotlightCard } from '../components/SpotlightCard'
+import { AnimatedCounter } from '../components/AnimatedCounter'
 import { JourneyPath, type JourneyStep } from '../components/JourneyPath'
 import { Seo } from '../components/Seo'
 import { EMAIL } from '../data/contact'
+import { COMPONENT_COUNT, PAGE_COUNT } from '../data/stats'
 
 const EASE = [0.16, 1, 0.3, 1] as const
+
+// The constants — not waypoints on the path but the threads that run its whole
+// length, the same at the first step as the last. Where the path says how the
+// work got here, these say what never changed along the way. Each one is a habit
+// already lived out elsewhere on the site, so every card links to its own proof;
+// together they make the page's point structurally: the through-line is a set of
+// practices, not any one project. Nothing invented — these are the honest
+// constants the rest of the site already demonstrates.
+interface Thread {
+  tag: string
+  title: string
+  body: string
+  to: string
+  toLabel: string
+}
+
+const THREADS: Thread[] = [
+  {
+    tag: 'Then and now',
+    title: 'Learning is the method, not a phase',
+    body: 'Every project is still chosen partly for the thing it will force me to learn. The playground is the clearest proof: a few hundred pieces built mostly to find out how, each one a small excuse to pick up something new.',
+    to: '/playground',
+    toLabel: 'Into the playground',
+  },
+  {
+    tag: 'Always',
+    title: 'Hold the whole stack',
+    body: 'Interface, motion, the data model, the applied AI in the middle — I would rather keep all of it in one head than hand the seams to someone else. It is the oldest habit here and the one that keeps a product coherent.',
+    to: '/range',
+    toLabel: 'Explore the range',
+  },
+  {
+    tag: 'The bar',
+    title: 'How it feels is the work',
+    body: 'Whether a thing works is the floor, not the goal. The part I actually care about is how it feels under the hand — the timing, the weight, the detail you only notice when it is missing. That bar has not moved.',
+    to: '/craft',
+    toLabel: 'See the craft',
+  },
+  {
+    tag: 'In the open',
+    title: 'Ship small, ship visibly',
+    body: 'The process is meant to be as readable as the result. This site is open source and grows most days, one coherent commit at a time, so the way the work is made stays on show alongside the work itself.',
+    to: '/changelog',
+    toLabel: 'Read the build log',
+  },
+]
 
 // The through-line, not a résumé. Every waypoint below is an established fact or
 // an honest line about how the work actually gets made — nothing dated,
@@ -96,6 +145,7 @@ const STEPS: JourneyStep[] = [
 // walk by scrolling. Deliberately de-centres any one project: it is the person
 // and the practice, with Guided as a single waypoint among several.
 export default function Journey() {
+  const reduce = useReducedMotion()
   return (
     <>
       <Seo
@@ -135,6 +185,111 @@ export default function Journey() {
       {/* THE PATH */}
       <section className="mx-auto w-full max-w-4xl px-6 py-20 sm:py-28">
         <JourneyPath steps={STEPS} />
+      </section>
+
+      {/* THROUGH-LINES — the constants that run the whole length of the path.
+          Where the waypoints above change, these do not: four habits the rest of
+          the site already proves out, each linking to where it holds up. This is
+          the structural de-centring — the story is a set of practices, not one
+          product. */}
+      <section className="mx-auto w-full max-w-4xl px-6 pb-8">
+        <Reveal>
+          <Eyebrow>What runs the whole length</Eyebrow>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h2 className="mt-5 max-w-2xl font-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl">
+            The path changes. These <GradientText>do not.</GradientText>
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/55">
+            A few threads hold from the first step to the latest, the same at the
+            start as they are now. They are the real answer to how the work gets
+            made — and none of them is a single project.
+          </p>
+        </Reveal>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {THREADS.map((thread, i) => (
+            <Reveal key={thread.title} delay={Math.min(i * 0.06, 0.24)}>
+              <SpotlightCard className="h-full">
+                <Link
+                  to={thread.to}
+                  data-cursor
+                  className="group relative flex h-full flex-col p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DCF87C]/60 sm:p-7"
+                >
+                  {/* Lime edge that grows in on hover — the shared ledger tell the
+                      Work, Writing and Collections cards all use. */}
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-0 h-full w-[3px] origin-top scale-y-0 rounded-full bg-[#DCF87C] transition-transform duration-500 ease-out group-hover:scale-y-100"
+                  />
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DCF87C]/80">
+                      {thread.tag}
+                    </span>
+                    <span className="font-display text-sm tabular-nums text-white/15">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-semibold leading-tight tracking-tight text-white transition-transform duration-500 ease-out group-hover:translate-x-1 sm:text-[1.35rem]">
+                    {thread.title}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-white/55">
+                    {thread.body}
+                  </p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white/35 transition-colors group-hover:text-[#DCF87C]">
+                    {thread.toLabel}
+                    <span
+                      aria-hidden
+                      className={`transition-transform duration-300 ${reduce ? '' : 'group-hover:translate-x-1'}`}
+                    >
+                      &rarr;
+                    </span>
+                  </span>
+                </Link>
+              </SpotlightCard>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* IN THE OPEN, IN NUMBERS — the "ship small, ship visibly" thread made
+          tangible with the site's own live figures. Pulled straight from the
+          single source in data/stats.ts, so the numbers can never drift from
+          what the repo actually holds. It grounds the closing claim in something
+          countable rather than a slogan. */}
+      <section className="mx-auto w-full max-w-4xl px-6 pb-20">
+        <Reveal>
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]">
+            <div className="grid gap-px bg-white/[0.06] sm:grid-cols-3">
+              {[
+                { value: COMPONENT_COUNT, suffix: '+', label: 'components, built by hand' },
+                { value: PAGE_COUNT, label: 'pages, each its own' },
+                { value: 1, label: 'commit at a time, in public' },
+              ].map((stat) => (
+                <div key={stat.label} className="bg-[#0A0A0A] px-6 py-7 text-center sm:px-5">
+                  <AnimatedCounter
+                    value={stat.value}
+                    suffix={stat.suffix}
+                    className="font-display text-4xl font-bold leading-none text-[#DCF87C] sm:text-5xl"
+                  />
+                  <span className="mt-2.5 block text-sm leading-snug text-white/50">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="border-t border-white/[0.06] px-6 py-5 text-center">
+              <Link
+                to="/changelog"
+                className="text-sm font-medium text-white/50 underline-offset-4 transition-colors hover:text-[#DCF87C] hover:underline"
+              >
+                Watch it grow, commit by commit &rarr;
+              </Link>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* CLOSE */}
