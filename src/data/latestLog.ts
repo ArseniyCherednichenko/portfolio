@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A piano you can actually play',
+    summary:
+      'The keyboard instrument the sound family never had, and the plain opposite of the sequencer and the theremin beside it: a rack of keys you press directly, as many at once as you like. Every held key is its own WebAudio voice, so a real chord rings and releases on its own tails; a sustain pedal lets them ring. Press the keys, type A through J, or hold a chord.',
+    tag: 'Component',
+  },
+  {
     title: 'The Journey page grew its through-lines',
     summary:
       'The arc of how the work gets made now carries the constants that hold its whole length — four threads, none of them a single project.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A new page on the interface states most work ships as an afterthought — hover, focus, press, loading, empty, error, done. Four live, hand-built specimens you drive, each with the plain reason the small moment matters. It is about the craft under all the work, not any one piece of it. 36 pages now.',
     tag: 'Page',
-  },
-  {
-    title: 'A ferrofluid that spikes toward your pointer',
-    summary:
-      "Ferrofluid — a new pointer field beside MetaBalls. Your pointer is the magnet: move it over the pool and the surface breaks into sharp liquid peaks, the real Rosensweig instability, pressing pulls them higher. Gooey-filter metaballs weld each spike's chain into one necking body, and only the tall tips tip into lime.",
-    tag: 'Component',
   },
 ]
