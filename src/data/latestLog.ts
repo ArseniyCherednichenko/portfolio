@@ -34,9 +34,15 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Anatomy — read the source',
+    summary:
+      'A new page that puts a handful of hand-built components on screen live, each beside its exact source pulled verbatim from the repo, so the code you read is the code that draws the demo. Proof the work is made, not assembled. 40 pages now.',
+    tag: 'Page',
+  },
+  {
     title: 'The making, as a loop',
     summary:
-      'A new page for the method under the work, not any one product: understand, sketch, prototype, build, refine, ship — and back to the next question. A keyboardable, deep-linkable rail of stages, each one leaning on the real disciplines. The honest worked example is the page itself. 39 pages now.',
+      'A new page for the method under the work, not any one product: understand, sketch, prototype, build, refine, ship — and back to the next question. A keyboardable, deep-linkable rail of stages, each one leaning on the real disciplines. The honest worked example is the page itself.',
     tag: 'Page',
   },
   {
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'A sashiko cloth that falls into loops',
     summary:
       'Hitomezashi — a Japanese running-stitch field decided by two rows of coin flips, one bit per thread-line. Because the segments meeting at every crossing differ in parity, each interior vertex gets exactly two stitches, so the random bits always resolve into closed, non-crossing loops: order as a theorem. One thread re-stitches every beat; the pointer warms the stitches to lime.',
-    tag: 'Component',
-  },
-  {
-    title: 'A chain drive you can watch the ratio in',
-    summary:
-      'A roller chain carrying rotation from a big sprocket to a small cog, beside the four-bar and the Geneva in the mechanism corner. One lime-tagged link travels the loop at a steady pace while the two sprockets spin at different rates, so the ratio is visible, not asserted. Exact tangent-and-wrap geometry; swap the cog to change it.',
     tag: 'Component',
   },
 ]
