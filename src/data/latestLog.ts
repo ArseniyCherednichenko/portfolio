@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The making, as a loop',
+    summary:
+      'A new page for the method under the work, not any one product: understand, sketch, prototype, build, refine, ship — and back to the next question. A keyboardable, deep-linkable rail of stages, each one leaning on the real disciplines. The honest worked example is the page itself. 39 pages now.',
+    tag: 'Page',
+  },
+  {
     title: 'The stack, seen in cross-section',
     summary:
       'A new page that cuts the product open end to end — the interface down to the data, and the native app on the same backend. Press a layer to open it; a light falls down the spine and back. The systems view of the range, and proof the craft is bigger than one product. 38 pages now.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A roller chain carrying rotation from a big sprocket to a small cog, beside the four-bar and the Geneva in the mechanism corner. One lime-tagged link travels the loop at a steady pace while the two sprockets spin at different rates, so the ratio is visible, not asserted. Exact tangent-and-wrap geometry; swap the cog to change it.',
     tag: 'Component',
-  },
-  {
-    title: 'An arcade for the hand-built games',
-    summary:
-      'A new page that gathers nine games I wrote from scratch — Simon, Lights Out, Mastermind, Minesweeper, a nonogram, tic-tac-toe, a slide puzzle, 2048, peg solitaire — out of the deep Playground and into one place to actually play. Pick a cabinet, cycle by keyboard, only the active game runs.',
-    tag: 'Page',
   },
 ]
