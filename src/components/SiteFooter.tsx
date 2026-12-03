@@ -31,6 +31,7 @@ const GROUPS: FooterGroup[] = [
       { to: '/playground', label: 'Playground' },
       { to: '/reel', label: 'The reel' },
       { to: '/library', label: 'The library' },
+      { to: '/anatomy', label: 'Anatomy' },
       { to: '/toolkit', label: 'Toolkit' },
       { to: '/about', label: 'About' },
       { to: '/journey', label: 'The way here' },
