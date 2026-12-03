@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A new essay: designing for the keyboard',
+    summary:
+      'The writing grows: a Craft piece on the site\'s end-to-end keyboard path — the skip link, the g-chords, the command palette, and focus you can actually see — with every claim checkable by unplugging your mouse. About the care, not any one product.',
+    tag: 'Polish',
+  },
+  {
     title: 'Anatomy — read the source',
     summary:
       'A new page that puts a handful of hand-built components on screen live, each beside its exact source pulled verbatim from the repo, so the code you read is the code that draws the demo. Proof the work is made, not assembled. 40 pages now.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'A seismograph that writes the ground',
     summary:
       'Helicorder — the paper-drum seismograph in the signal corner, the one display there that writes rather than sweeps. A synthesised microtremor stacks into scrolling lanes, newest at the bottom, with random quakes rolling through; press the drum to shake the ground yourself and the lime-stamped shock creeps up the record as it scrolls.',
-    tag: 'Component',
-  },
-  {
-    title: 'A sashiko cloth that falls into loops',
-    summary:
-      'Hitomezashi — a Japanese running-stitch field decided by two rows of coin flips, one bit per thread-line. Because the segments meeting at every crossing differ in parity, each interior vertex gets exactly two stitches, so the random bits always resolve into closed, non-crossing loops: order as a theorem. One thread re-stitches every beat; the pointer warms the stitches to lime.',
     tag: 'Component',
   },
 ]
