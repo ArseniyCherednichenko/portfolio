@@ -51,6 +51,7 @@ export const CONTENTS: ContentSection[] = [
     label: 'Craft',
     intro: 'How the work is made, and the tools that make it.',
     entries: [
+      { to: '/process', title: 'In the making', blurb: 'The loop every piece runs through — understand, sketch, prototype, build, refine, ship — and back again. The method under the work.' },
       { to: '/playground', title: 'Playground', blurb: 'A live gallery of motion experiments you can poke at.', chord: 'p' },
       { to: '/collections', title: 'Collections', blurb: 'A shorter way into the Playground — favourite pieces, grouped by taste, each with a line on why.' },
       { to: '/reel', title: 'The reel', blurb: 'A full-screen showreel — nine hand-built scenes and a point of view.', chord: 'e' },
