@@ -47,6 +47,7 @@ const Status = lazy(() => import('./pages/Status'))
 const States = lazy(() => import('./pages/States'))
 const Stack = lazy(() => import('./pages/Stack'))
 const Process = lazy(() => import('./pages/Process'))
+const Anatomy = lazy(() => import('./pages/Anatomy'))
 const Arcade = lazy(() => import('./pages/Arcade'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -95,6 +96,7 @@ export default function App() {
         <Route path="states" element={<States />} />
         <Route path="stack" element={<Stack />} />
         <Route path="process" element={<Process />} />
+        <Route path="anatomy" element={<Anatomy />} />
         <Route path="arcade" element={<Arcade />} />
         <Route path="*" element={<NotFound />} />
       </Route>
