@@ -61,6 +61,66 @@ export const NOTE_TAGS: NoteTag[] = ['Craft', 'Building in the open', 'AI', 'iOS
 
 export const NOTES: Note[] = [
   {
+    slug: 'designing-for-the-keyboard',
+    title: 'Designing for the keyboard',
+    summary:
+      'The whole site works end to end without a mouse — go-chords, a command palette, a skip link, and focus states built to be seen. Why keyboard access is craft, not a compliance checkbox.',
+    tag: 'Craft',
+    status: 'published',
+    date: '2026-12-03',
+    plan: [
+      'Why I build the keyboard path first, not bolt it on last',
+      'The go-chords, the command palette, and making focus visible again',
+      'Treating access as a finished path, the way reduced-motion is',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: 'Most of this site moves, and that is the part people notice. The part I am prouder of is the part that holds still long enough to be driven entirely from the keyboard. Unplug the mouse and nothing here falls apart: you can reach every page, open every panel, run every control, and always see where you are. That was not an afterthought bolted on at the end to pass a checklist. It was a constraint I built against from the first component, because an interface that only works with a pointer is only half-built, and the missing half tends to be invisible precisely to the person building it.',
+      },
+      {
+        type: 'p',
+        text: 'The trap is that the keyboard path is easy to forget and impossible to fake. You test with a mouse because that is how your hand is already resting, the happy path works, and you move on. The reader who tabs through the page — because they must, or because they simply prefer to — meets a different site: one where focus vanishes into nowhere, where a custom control swallows the arrow keys, where the only way into the content is to tab past the entire navigation on every single page. None of that shows up in a screenshot. All of it shows up the instant someone actually tries.',
+      },
+      {
+        type: 'quote',
+        text: 'A pointer is one way to use an interface. The keyboard is the test of whether you actually built an interface, or just a picture of one that happens to respond to clicks.',
+      },
+      { type: 'h', text: 'The first key saves you from the chrome' },
+      {
+        type: 'p',
+        text: 'The first focusable thing on every page is a link you normally never see: a "Skip to content" pill that only appears when it is focused, and jumps straight past the navigation into the main region. It is a small thing and it is the difference between a keyboard reader starting each page at the first word and starting it twenty tab stops deep in a menu they have already read. The main region is a real landmark that takes focus when you land on it, so the jump moves the actual cursor, not just the scroll — the next Tab continues from the content, where you asked to be, instead of snapping back to the top of the chrome.',
+      },
+      { type: 'h', text: 'Chords, because a map should be fast' },
+      {
+        type: 'p',
+        text: 'A site with this many pages needs a fast way between them that does not route through a mouse and a menu. So it borrows a convention from the editors and mail clients that keyboard users already live in: tap g to arm a "go to" chord, then a single destination key — h for home, w for work, p for the playground, and so on. The armed state is shown, not hidden, so you are never guessing whether the first key registered, and it disarms itself after a short window or any key it does not recognise, so a stray g never leaves you in a strange mode. Tap ? anywhere and a help dialog lays out the whole map, because a shortcut you cannot discover is a shortcut for no one.',
+      },
+      {
+        type: 'p',
+        text: 'Above the chords sits a command palette on the key every reader of a modern app already reaches for — Cmd or Ctrl and K. It fuzzy-searches every page by name, so you can travel the whole site by typing a few letters and pressing Enter, never once leaving the home row. These are not power-user garnishes layered on top of a pointer-first design. They are the design: the keyboard is a first-class way to move through the site, given the same care as the links you click.',
+      },
+      { type: 'h', text: 'Focus is information, so let it be seen' },
+      {
+        type: 'p',
+        text: 'Somewhere along the way the web decided the focus ring was ugly and started hiding it, which is a little like deciding the cursor is ugly and hiding that. Focus is not decoration. It is the keyboard reader’s equivalent of where the pointer is pointing — the single piece of state that answers "what will happen if I press Enter right now." Take it away and you have not cleaned anything up; you have blindfolded a whole category of visitor and left them pressing keys into the dark.',
+      },
+      {
+        type: 'p',
+        text: 'So focus here is visible and deliberate everywhere, and there is a page that does nothing but hold the interface states most work forgets — hover, focus, press, loading, empty, error, done — up to the light as live specimens, each with a line on why it earns the attention. Custom controls are built on real semantics rather than divs wearing hats, so a segmented filter answers to arrow keys, a dialog traps focus while it is open and returns it to the button that summoned it when it closes, and a thing that calls itself a button is reachable and pressable like one. The rule is plain: if you can do it with a mouse, you can do it from the keyboard, and you can always see what you are about to do.',
+      },
+      { type: 'h', text: 'A finished path, not a fallback' },
+      {
+        type: 'p',
+        text: 'I think about keyboard access the same way I think about reduced motion, and on this site they are the same kind of promise. Reduced motion is not a stripped-down apology for the people who turned animation off; it is a second, equally finished version of each component, designed on purpose. Keyboard access is the same bargain. It is not the degraded experience you tolerate when the mouse is unavailable. It is a complete way to use the site, and it was built as one — which is why the loudest proof of it is a page you can drive like a shell, moving through the entire thing by typing, with no pointer in the room at all.',
+      },
+      {
+        type: 'p',
+        text: 'The honest reason to do all this is not a score or a badge. It is that an interface is a set of promises about who it is for, and the quiet ones are the most telling. A site that animates beautifully and traps a keyboard reader on the first screen has said something about whose visit it actually imagined. I would rather the site imagine everyone — and, as with everything else here, I would rather you check it than take my word: unplug the mouse, tap g then a letter, press Cmd-K, Tab through a page, and see whether it holds. If it ever does not, that is a bug, and it is one I want to fix.',
+      },
+    ],
+  },
+  {
     slug: 'the-voice-is-in-the-type',
     title: 'The voice is in the type',
     summary:
