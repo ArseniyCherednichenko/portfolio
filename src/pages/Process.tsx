@@ -7,7 +7,7 @@ import { GradientText } from '../components/GradientText'
 import { SplitText } from '../components/SplitText'
 import { MagneticButton } from '../components/MagneticButton'
 import { Seo } from '../components/Seo'
-import { PROCESS_STAGES, PROCESS_STAGE_COUNT, type ProcessStage } from '../data/process'
+import { PROCESS_STAGES, type ProcessStage } from '../data/process'
 import { DISCIPLINES } from '../data/disciplines'
 
 const EASE = [0.16, 1, 0.3, 1] as const
