@@ -27,6 +27,7 @@ const GROUPS: FooterGroup[] = [
     links: [
       { to: '/work', label: 'Work' },
       { to: '/range', label: 'The range' },
+      { to: '/process', label: 'In the making' },
       { to: '/playground', label: 'Playground' },
       { to: '/reel', label: 'The reel' },
       { to: '/library', label: 'The library' },
