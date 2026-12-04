@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The whole site, in the sitemap',
+    summary:
+      'Search engines were quietly missing six pages and every published essay — the sitemap was a hand-kept list that had drifted behind the site. It now derives every route from the site\'s own data: forty pages, the seven essays with their real publish dates, the case studies and the disciplines, with no list left to fall out of step. Dull, honest plumbing, so the writing that is not about any one product can actually be found.',
+    tag: 'Infra',
+  },
+  {
     title: 'A new essay: designing for the keyboard',
     summary:
       'The writing grows: a Craft piece on the site\'s end-to-end keyboard path — the skip link, the g-chords, the command palette, and focus you can actually see — with every claim checkable by unplugging your mouse. About the care, not any one product.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The questions people ask are a live index now, not a static list: search them, filter by topic, expand all, and deep-link straight to any answer with its own copy-link. Same honest answers, pulling you outward into the rest of the site.',
     tag: 'Page',
-  },
-  {
-    title: 'A seismograph that writes the ground',
-    summary:
-      'Helicorder — the paper-drum seismograph in the signal corner, the one display there that writes rather than sweeps. A synthesised microtremor stacks into scrolling lanes, newest at the bottom, with random quakes rolling through; press the drum to shake the ground yourself and the lime-stamped shock creeps up the record as it scrolls.',
-    tag: 'Component',
   },
 ]
