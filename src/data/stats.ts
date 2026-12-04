@@ -23,7 +23,7 @@ export const COMPONENT_COUNT = 416
  * instances) and the 404 fallback, which are routes but not pages in their own
  * right. Kept as a plain literal rather than derived, so the eager Home chunk
  * that reads these figures never has to pull the whole CONTENTS table in. */
-export const PAGE_COUNT = 40
+export const PAGE_COUNT = 41
 
 export interface SiteStat {
   value: number

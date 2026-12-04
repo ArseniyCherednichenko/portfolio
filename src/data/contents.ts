@@ -59,6 +59,7 @@ export const CONTENTS: ContentSection[] = [
       { to: '/toolkit', title: 'Toolkit', blurb: 'The stack and the tools, and how I actually reach for them.', chord: 't' },
       { to: '/craft', title: 'On motion', blurb: 'Notes on animation craft, each one playable in place.', chord: 'm' },
       { to: '/anatomy', title: 'Anatomy', blurb: 'Read the source — a few hand-built components running live beside their exact code, pulled verbatim from the repo.' },
+      { to: '/decisions', title: 'Decisions', blurb: 'The honest trade-offs behind the site — each call chosen over a real alternative, with its reason and its cost, all checkable against the repo.' },
       { to: '/taste', title: 'Taste', blurb: 'The same interface, plain and considered — the care shown as the delta.', chord: 'f' },
       { to: '/states', title: 'States', blurb: 'The interface states most work forgets — hover, focus, press, loading, empty, error, done — each a live specimen with the reason it matters.' },
       { to: '/design', title: 'Design language', blurb: 'A living style guide — palette, type, and motion, each token copyable.', chord: 'd' },
