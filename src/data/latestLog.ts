@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The nav learned to follow you',
+    summary:
+      'The floating nav that rides every page now carries one lime indicator that slides behind the link you are pointing at and settles onto the page you are on — and the pill firms up as content scrolls beneath it. A motion site should answer the cursor in the first place you look.',
+    tag: 'Polish',
+  },
+  {
     title: 'The decisions behind the site',
     summary:
       'A new page about the judgement, not the output: the forks where two reasonable options existed and one was taken on purpose — hand-built over a kit, two faces over all-sans, counts derived over typed by hand — each with its honest cost named and checkable against the repo. 41 pages now.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A new band opens the Work page above the ledger: two shipped products, an open library of hand-built pieces, and five disciplines, each a live counter read from the real sources — stating in plain words that Guided is one part of the picture, not the frame.',
     tag: 'Page',
-  },
-  {
-    title: 'A magnet that loses its magnetism',
-    summary:
-      'Ising — the 2D Ising model in the Playground\'s emergence cluster, run as live Metropolis Monte Carlo and, unlike the automata beside it, a system with a temperature. The field drifts slowly up and down through the critical point Onsager solved in 1944, so you watch domains condense out of noise as it cools and dissolve as it heats; a chip reads the phase and the net magnetisation straight off the spins. Press to seed a domain, drag to stir in heat.',
-    tag: 'Component',
   },
 ]
