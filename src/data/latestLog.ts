@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The decisions behind the site',
+    summary:
+      'A new page about the judgement, not the output: the forks where two reasonable options existed and one was taken on purpose — hand-built over a kit, two faces over all-sans, counts derived over typed by hand — each with its honest cost named and checkable against the repo. 41 pages now.',
+    tag: 'Page',
+  },
+  {
     title: 'The whole site, in the sitemap',
     summary:
       'Search engines were quietly missing six pages and every published essay — the sitemap was a hand-kept list that had drifted behind the site. It now derives every route from the site\'s own data: forty pages, the seven essays with their real publish dates, the case studies and the disciplines, with no list left to fall out of step. Dull, honest plumbing, so the writing that is not about any one product can actually be found.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Ising — the 2D Ising model in the Playground\'s emergence cluster, run as live Metropolis Monte Carlo and, unlike the automata beside it, a system with a temperature. The field drifts slowly up and down through the critical point Onsager solved in 1944, so you watch domains condense out of noise as it cools and dissolve as it heats; a chip reads the phase and the net magnetisation straight off the spins. Press to seed a domain, drag to stir in heat.',
     tag: 'Component',
-  },
-  {
-    title: 'The answers page became searchable',
-    summary:
-      'The questions people ask are a live index now, not a static list: search them, filter by topic, expand all, and deep-link straight to any answer with its own copy-link. Same honest answers, pulling you outward into the rest of the site.',
-    tag: 'Page',
   },
 ]
