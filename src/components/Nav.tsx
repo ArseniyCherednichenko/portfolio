@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useCommandPalette } from './CommandPalette'
 import { useContact } from './ContactDialog'
 import { usePreferences } from './Preferences'
@@ -8,7 +9,8 @@ import { NavMenu } from './NavMenu'
 import { Tooltip } from './Tooltip'
 import { Kbd } from './Kbd'
 
-// Floating translucent nav. Work, About, and Playground are real page links.
+// Floating translucent nav. Work, About, Toolkit, and Playground are real page
+// links; Explore (NavMenu) unfolds the rest of the site.
 const PAGES: ReadonlyArray<readonly [string, string]> = [
   ['Work', '/work'],
   ['About', '/about'],
@@ -16,10 +18,95 @@ const PAGES: ReadonlyArray<readonly [string, string]> = [
   ['Playground', '/playground'],
 ]
 
+// A route counts as "under" a top-level link when it is the link itself or a
+// child of it (/work and /work/:slug both light the Work tab).
+function matches(pathname: string, to: string): boolean {
+  return pathname === to || pathname.startsWith(`${to}/`)
+}
+
+// The primary desktop links with one shared sliding indicator. A single lime
+// pill rides behind the *focused* link — whichever is hovered, or the active
+// route when nothing is hovered — and springs between them via `layoutId`, the
+// same shared-element move the Explore panel uses on its rows. It fades out
+// entirely on pages reached only through Explore, so it never lies about where
+// you are. Reduced motion keeps the pill but snaps it with no slide.
+function PrimaryLinks() {
+  const reduce = useReducedMotion() ?? false
+  const { pathname } = useLocation()
+  const [hovered, setHovered] = useState<string | null>(null)
+
+  const activeTo = PAGES.find(([, to]) => matches(pathname, to))?.[1] ?? null
+  // Hover wins over the active route, so the pill tracks the cursor and settles
+  // back onto the current page when the cursor leaves the group.
+  const marked = hovered ?? activeTo
+
+  return (
+    <div
+      className="relative hidden items-center sm:flex"
+      onMouseLeave={() => setHovered(null)}
+    >
+      {PAGES.map(([label, to]) => {
+        const isActive = activeTo === to
+        const isMarked = marked === to
+        return (
+          <div key={to} className="relative">
+            <AnimatePresence>
+              {isMarked && (
+                <motion.span
+                  layoutId="nav-primary-indicator"
+                  aria-hidden
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={
+                    reduce
+                      ? { duration: 0 }
+                      : { type: 'spring', stiffness: 420, damping: 34, opacity: { duration: 0.18 } }
+                  }
+                  className="absolute inset-0 -z-10 rounded-full border border-[#DCF87C]/25 bg-white/[0.06]"
+                />
+              )}
+            </AnimatePresence>
+            <NavLink
+              to={to}
+              onMouseEnter={() => setHovered(to)}
+              onFocus={() => setHovered(to)}
+              onBlur={() => setHovered(null)}
+              className={`relative block rounded-full px-3.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#DCF87C]/50 ${
+                isActive ? 'text-[#DCF87C]' : 'text-white/60 hover:text-white'
+              }`}
+            >
+              {label}
+            </NavLink>
+          </div>
+        )
+      })}
+      <div className="pl-1.5">
+        <NavMenu />
+      </div>
+    </div>
+  )
+}
+
+// Tracks whether the page has scrolled past the hero lip, so the floating pill
+// can firm up — deeper glass, a hairline brighter, a soft lift — as content
+// slides under it. Purely cosmetic; the nav works identically either way.
+function useScrolled(threshold = 10): boolean {
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > threshold)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [threshold])
+  return scrolled
+}
+
 export function Nav() {
   const { open } = useCommandPalette()
   const { open: openContact } = useContact()
   const { open: openPrefs } = usePreferences()
+  const scrolled = useScrolled()
   // Show the platform-correct modifier glyph in the search hint.
   const [mod, setMod] = useState('Ctrl')
   useEffect(() => {
@@ -27,7 +114,13 @@ export function Nav() {
   }, [])
 
   return (
-    <nav className="fixed inset-x-0 top-4 z-50 mx-auto flex w-[min(94%,820px)] items-center justify-between rounded-full border border-white/10 bg-black/40 px-5 py-3 backdrop-blur-xl">
+    <nav
+      className={`fixed inset-x-0 top-4 z-50 mx-auto flex w-[min(94%,820px)] items-center justify-between rounded-full border px-5 py-3 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ${
+        scrolled
+          ? 'border-white/15 bg-black/60 shadow-lg shadow-black/40'
+          : 'border-white/10 bg-black/40 shadow-none'
+      }`}
+    >
       <Tooltip content="Back to home" placement="bottom">
         <Link
           to="/"
@@ -37,20 +130,7 @@ export function Nav() {
           AC
         </Link>
       </Tooltip>
-      <div className="hidden items-center gap-6 sm:flex">
-        {PAGES.map(([label, to]) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              `text-sm transition-colors hover:text-white ${isActive ? 'text-[#DCF87C]' : 'text-white/60'}`
-            }
-          >
-            {label}
-          </NavLink>
-        ))}
-        <NavMenu />
-      </div>
+      <PrimaryLinks />
       <div className="flex items-center gap-2">
         <Tooltip content={`Search & jump anywhere · ${mod} K`} placement="bottom">
           <button
