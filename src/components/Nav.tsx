@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useCommandPalette } from './CommandPalette'
 import { useContact } from './ContactDialog'
@@ -50,23 +50,16 @@ function PrimaryLinks() {
         const isMarked = marked === to
         return (
           <div key={to} className="relative">
-            <AnimatePresence>
-              {isMarked && (
-                <motion.span
-                  layoutId="nav-primary-indicator"
-                  aria-hidden
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={
-                    reduce
-                      ? { duration: 0 }
-                      : { type: 'spring', stiffness: 420, damping: 34, opacity: { duration: 0.18 } }
-                  }
-                  className="absolute inset-0 -z-10 rounded-full border border-[#DCF87C]/25 bg-white/[0.06]"
-                />
-              )}
-            </AnimatePresence>
+            {isMarked && (
+              <motion.span
+                layoutId="nav-primary-indicator"
+                aria-hidden
+                transition={
+                  reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }
+                }
+                className="absolute inset-0 -z-10 rounded-2xl border border-[#DCF87C]/25 bg-white/[0.06]"
+              />
+            )}
             <NavLink
               to={to}
               onMouseEnter={() => setHovered(to)}
