@@ -242,6 +242,7 @@ import { Orrery } from '../components/Orrery'
 import { MoonPhase } from '../components/MoonPhase'
 import { Sundial } from '../components/Sundial'
 import { Abacus } from '../components/Abacus'
+import { LiteBrite } from '../components/LiteBrite'
 import { Dice } from '../components/Dice'
 import { MagicEightBall } from '../components/MagicEightBall'
 import { CoinFlip } from '../components/CoinFlip'
@@ -15038,6 +15039,40 @@ export default function Playground() {
                 way the real instrument works, or focus a rod and drive its digit straight from the arrow keys — each rod
                 is a real spinbutton that reads its value to a screen reader. Reduced motion drops the bead springs for a
                 clean snap; it stays a fully usable, fully labelled instrument.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH LITE-BRITE */}
+        <Reveal>
+          <div id="litebrite" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Light it</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  Pick a bulb, then press the holes. The board glows wherever you have been.
+                </p>
+              </div>
+              <LiteBrite className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">LiteBrite</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The backlit peg toy, rebuilt as a board you compose on — and the odd one of the drawing cluster here.
+                The Etch A Sketch hands you one unbroken line from two knobs and the Zen garden hands you grooves raked
+                into sand; both are a single tool dragged across a surface. This hands you a tray of coloured bulbs and a
+                black panel drilled with holes, and the picture is whatever light you push into it, peg by peg — so it is
+                the one toy here that is additive, and in colour. Pure DOM and CSS, no canvas: the board is a grid of
+                square cells, an empty one a drilled dark hole and a lit one a translucent bulb with a radial core and a
+                soft bloom, its colour carried on a per-peg custom property. Nothing is measured — a cell's whole
+                identity is one integer, so a repaint is a single number changing. Press a hole to light it with the
+                chosen colour, press a lit one of that colour to pull it back out, and drag to lay a run: the board locks
+                to paint-or-erase from the first cell and resolves the cell under the pointer each move, so a stroke
+                works the same under a mouse or a finger. It is a real keyboard field too — arrows walk the focus,
+                Enter toggles, Delete clears, and the number keys pick a bulb — with every hole a labelled button and the
+                lit count read aloud. It opens on a seeded diamond so the board is never blank; Reset relights it, Clear
+                pulls everything. Reduced motion drops the place-in and the idle twinkle — the pegs simply glow and hold.
               </p>
             </div>
           </div>
