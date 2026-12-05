@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A new essay: the states nobody screenshots',
+    summary:
+      'The writing grows: a Craft piece on the interface states most work forgets — hover, focus, pressed, loading, empty, error, done — and why the unglamorous ones are where the care lives. Every claim checkable against the live /states page. About the craft, not any one product.',
+    tag: 'Polish',
+  },
+  {
     title: 'The nav learned to follow you',
     summary:
       'The floating nav that rides every page now carries one lime indicator that slides behind the link you are pointing at and settles onto the page you are on — and the pill firms up as content scrolls beneath it. A motion site should answer the cursor in the first place you look.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The Journey page grew its through-lines',
     summary:
       'The arc of how the work gets made now carries the constants that hold its whole length — four threads, none of them a single project.',
-    tag: 'Page',
-  },
-  {
-    title: 'The Work page is bigger than one product',
-    summary:
-      'A new band opens the Work page above the ledger: two shipped products, an open library of hand-built pieces, and five disciplines, each a live counter read from the real sources — stating in plain words that Guided is one part of the picture, not the frame.',
     tag: 'Page',
   },
 ]
