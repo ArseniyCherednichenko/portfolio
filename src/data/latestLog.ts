@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A LiteBrite you can light up',
+    summary:
+      'The backlit peg toy, rebuilt as a board you compose on: pick a bulb, press the holes, and the panel glows wherever you have been. The one drawing toy here that is additive and in colour — pure DOM, drag to paint, fully keyboardable. A step back toward the physical things the site is made of, not one more product.',
+    tag: 'Component',
+  },
+  {
     title: 'A new essay: the states nobody screenshots',
     summary:
       'The writing grows: a Craft piece on the interface states most work forgets — hover, focus, pressed, loading, empty, error, done — and why the unglamorous ones are where the care lives. Every claim checkable against the live /states page. About the craft, not any one product.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The keyboard instrument the sound family never had, and the plain opposite of the sequencer and the theremin beside it: a rack of keys you press directly, as many at once as you like. Every held key is its own WebAudio voice, so a real chord rings and releases on its own tails; a sustain pedal lets them ring. Press the keys, type A through J, or hold a chord.',
     tag: 'Component',
-  },
-  {
-    title: 'The Journey page grew its through-lines',
-    summary:
-      'The arc of how the work gets made now carries the constants that hold its whole length — four threads, none of them a single project.',
-    tag: 'Page',
   },
 ]
