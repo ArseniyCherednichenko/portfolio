@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A composer that lands your words',
+    summary:
+      'The reply box every product ships, rebuilt with care: it grows with the text, shows the budget in a ring before you blow it, and lifts each message onto a thread rather than just clearing. The opposite of the Vanish input beside it. Craft, not any one product.',
+    tag: 'Component',
+  },
+  {
     title: 'A LiteBrite you can light up',
     summary:
       'The backlit peg toy, rebuilt as a board you compose on: pick a bulb, press the holes, and the panel glows wherever you have been. The one drawing toy here that is additive and in colour — pure DOM, drag to paint, fully keyboardable. A step back toward the physical things the site is made of, not one more product.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A new page that cuts the product open end to end — the interface down to the data, and the native app on the same backend. Press a layer to open it; a light falls down the spine and back. The systems view of the range, and proof the craft is bigger than one product. 38 pages now.',
     tag: 'Page',
-  },
-  {
-    title: 'A piano you can actually play',
-    summary:
-      'The keyboard instrument the sound family never had, and the plain opposite of the sequencer and the theremin beside it: a rack of keys you press directly, as many at once as you like. Every held key is its own WebAudio voice, so a real chord rings and releases on its own tails; a sustain pedal lets them ring. Press the keys, type A through J, or hold a chord.',
-    tag: 'Component',
   },
 ]
