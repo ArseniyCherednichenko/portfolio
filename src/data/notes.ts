@@ -61,6 +61,65 @@ export const NOTE_TAGS: NoteTag[] = ['Craft', 'Building in the open', 'AI', 'iOS
 
 export const NOTES: Note[] = [
   {
+    slug: 'the-states-nobody-screenshots',
+    title: 'The states nobody screenshots',
+    summary:
+      'Every control is really a handful of states — hover, focus, pressed, loading, empty, error, done — and most designs draw only the first. Why the forgotten ones are where the craft actually lives.',
+    tag: 'Craft',
+    status: 'published',
+    date: '2026-12-05',
+    plan: [
+      'Why the resting state is the easy ten percent, and a trap',
+      'The seven states hiding inside one plain button',
+      'Loading, empty, and error — the states a happy demo never reaches',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: 'A button in a design file is almost always drawn once: sitting there at rest, looking its best. That is the state that photographs well, the one that ends up in the portfolio shot. It is also the least interesting state there is, and the easiest to get right. The real work — the part most interfaces quietly skip — is everything that happens to that button the moment someone actually touches it.',
+      },
+      {
+        type: 'p',
+        text: 'Because a button is not one thing. It is a small machine with a handful of states, and each one is a promise to the person using it. It has to look reachable under a pointer, show a keyboard exactly where it is, give a little under a press, acknowledge a click before the work behind it has finished, confirm the result in place, and — when it cannot be used — say so honestly instead of sitting there looking live and doing nothing at all. Draw only the resting state and you have drawn a picture of a button, not a button.',
+      },
+      {
+        type: 'quote',
+        text: 'The resting state is the ten percent that photographs well. The other ninety percent is the part that decides whether the thing feels trustworthy or broken.',
+      },
+      { type: 'h', text: 'A button is seven buttons' },
+      {
+        type: 'p',
+        text: 'There is a page on this site, at /states, where I pulled one plain button apart into every state it actually has and labelled each with the reason it matters. Rest is the calm default. Hover is a small brightening — a pointer-only promise, never the whole affordance, because plenty of people never hover at all. Focus is a real, visible ring, the one most sites delete the day they discover the outline property; it is how a keyboard sees where it is, and removing it breaks the control for anyone not holding a mouse. Pressed is a touch of scale on the way down, so the press feels landed rather than guessed at. Loading holds the label’s width so the layout never jumps, and reads as busy rather than gone. Done shows the result where the label was, so success is felt at the point of action instead of announced in a banner somewhere else. Disabled is dimmed and honest, not hidden — a control that is unavailable should look unavailable, never like a live button that silently ignores you.',
+      },
+      {
+        type: 'p',
+        text: 'That is seven states for one of the simplest controls there is. A text field carries its own set — rest, focus, a value mid-typing, and a value that is wrong with the calm message that explains why. A list has three the happy demo almost never shows you: the shimmer while it loads, the content once it arrives, and the empty state for when there is nothing there yet.',
+      },
+      { type: 'h', text: 'The empty state is where honesty lives' },
+      {
+        type: 'p',
+        text: 'The states that get forgotten are always the unglamorous ones, and they are forgotten in a predictable order: loading, empty, error. They are the states you only reach when something is slow, missing, or broken — which is to say, exactly when the person using your interface most needs it to behave. A demo with hand-picked data never gets near them, so they never get designed, so the first time anyone sees them is in production, raw and unconsidered: a spinner that shoves the whole page sideways when it resolves, a blank panel that could be loading or could be broken and gives you no way to tell which, an error swallowed in silence.',
+      },
+      {
+        type: 'p',
+        text: 'I treat those three as part of the control, not as edge cases bolted on at the end. An empty list should say, plainly and without drama, that there is nothing here yet — and, where it can, what would put something there. A loading state should reserve the space its content will fill, so the arrival is a fill and not a jump. An error should be legible, specific, and sitting right next to the thing that caused it. None of this is hard. It is just work that does not show up in a screenshot, which is precisely why it gets skipped.',
+      },
+      {
+        type: 'quote',
+        text: 'You design the happy path for the demo. You design the empty, loading, and error states for the actual person who shows up on a bad day.',
+      },
+      { type: 'h', text: 'Why I built a page for it' },
+      {
+        type: 'p',
+        text: `I made /states a real page here for the same reason I keep everything else in the open: it is a claim I would rather you were able to check than take on faith. Every state on it is a live specimen you can poke at, each with a line on why it earns its keep, and every one of them respects reduced motion the way the rest of the site does. There are ${COMPONENT_COUNT} hand-built components in here, and the discipline that kept them from feeling templated was never the resting state — it was sweating the six or seven states hiding behind each one.`,
+      },
+      {
+        type: 'p',
+        text: 'The resting state is the part you show people. The other states are the part they live in. Getting the first one right makes a nice image. Getting the rest right is the whole job.',
+      },
+    ],
+  },
+  {
     slug: 'designing-for-the-keyboard',
     title: 'Designing for the keyboard',
     summary:
