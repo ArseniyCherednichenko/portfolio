@@ -12,6 +12,7 @@ import { GooeyText } from '../components/GooeyText'
 import { TextType } from '../components/TextType'
 import { TypingThread } from '../components/TypingThread'
 import { VanishInput } from '../components/VanishInput'
+import { Composer } from '../components/Composer'
 import { Mentions, type MentionOption } from '../components/Mentions'
 import { RotatingWord } from '../components/RotatingWord'
 import { ContainerTextFlip } from '../components/ContainerTextFlip'
@@ -6454,6 +6455,48 @@ export default function Playground() {
                 from assistive tech. Under reduced motion the dissolve and the placeholder travel both
                 drop &mdash; the field clears at once and holds a single steady prompt &mdash; so it is
                 a calm, usable control with nothing moving.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH COMPOSER — an autosizing message field with a budget ring */}
+        <Reveal>
+          <div id="composer" data-experiment="Composer" className="mt-12 scroll-mt-32">
+            <div className="flex flex-col items-center gap-8 rounded-3xl border border-white/10 bg-white/[0.02] px-6 py-14 sm:px-10">
+              <div className="max-w-md text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">
+                  Compose
+                </span>
+                <p className="mx-auto mt-3 text-lg font-medium text-white/85 sm:text-xl">
+                  The reply box, rebuilt. It grows with your words, shows the budget before you blow
+                  it, and lands each message on the thread rather than just clearing.
+                </p>
+              </div>
+              <Composer />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Composer</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The most-typed-into control on the web &mdash; the reply box, the comment field, the
+                new-post sheet &mdash; and almost never built with any care. It is the deliberate
+                opposite of the Vanish input above it: that one dissolves your words into pixels to say
+                &ldquo;gone&rdquo;; this one does the reverse, lifting the message out of the field so
+                you watch it <em>land</em> on the thread of things you have already said, the newest
+                card rising in on a spring from where the composer sits. Three pieces of craft a plain
+                textarea skips: it <em>grows with the text</em> &mdash; measured every keystroke by
+                collapsing to <code>auto</code> and reading its real <code>scrollHeight</code>, so the
+                field is always exactly as tall as the words and scrolls only once it hits a ceiling;
+                it <em>shows the budget before you blow it</em> &mdash; a ring that fills as you type
+                and only speaks up when it matters, riding the accent while there is room, warming to
+                amber in the last stretch, turning red and naming the overage once you cross the line,
+                at which point Send refuses rather than truncating; and it treats <em>sending as an
+                event</em> &mdash; Cmd/Ctrl+Enter fires while a bare Enter keeps adding lines, and the
+                caret returns to the field so a run of messages flows without reaching for the mouse. A
+                real labelled field with a live remaining-count region, not an effect. Under reduced
+                motion the rise-and-settle drops to a plain appearance and the ring updates without a
+                sweep &mdash; the control works exactly the same. A demo only: the thread lives in this
+                tab and nothing typed leaves the page.
               </p>
             </div>
           </div>
