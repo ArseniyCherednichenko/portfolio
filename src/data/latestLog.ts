@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A pinball table you can flick',
+    summary:
+      'The table-top bagatelle, built from scratch: a ball thrown fast under real gravity, bumpers that kick and score, and two flippers that hand the ball their own swing so a late flick fires it harder. The loud cousin of the Labyrinth — that one is patience, this one is timing. Charge the plunger, work the flippers, keep it off the drain. A plainly physical thing that belongs to no product.',
+    tag: 'Component',
+  },
+  {
     title: 'A labyrinth you tip to play',
     summary:
       'The hand-held wooden maze, built from scratch: a steel ball you steer by leaning the whole board, never by touching it, with honest rolling physics and trap holes that punish a heavy hand. Pointer or arrow keys, a clock and a best time, fully keyboardable. The one toy here you can lose — and a plainly physical thing that belongs to no product.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The writing grows: a Craft piece on the site\'s end-to-end keyboard path — the skip link, the g-chords, the command palette, and focus you can actually see — with every claim checkable by unplugging your mouse. About the care, not any one product.',
     tag: 'Polish',
-  },
-  {
-    title: 'Anatomy — read the source',
-    summary:
-      'A new page that puts a handful of hand-built components on screen live, each beside its exact source pulled verbatim from the repo, so the code you read is the code that draws the demo. Proof the work is made, not assembled. 40 pages now.',
-    tag: 'Page',
   },
 ]
