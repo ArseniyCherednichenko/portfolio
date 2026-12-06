@@ -265,6 +265,7 @@ import { Metronome } from '../components/Metronome'
 import { MusicBox } from '../components/MusicBox'
 import { Piano } from '../components/Piano'
 import { Theremin } from '../components/Theremin'
+import { Kalimba } from '../components/Kalimba'
 import { ToneMatrix } from '../components/ToneMatrix'
 import { EtchASketch } from '../components/EtchASketch'
 import { BubbleWrap } from '../components/BubbleWrap'
@@ -16205,6 +16206,44 @@ export default function Playground() {
                 arrow keys walk a playhead, Space powers it, a live region speaks the note. Under prefers-reduced-motion
                 the ring sweep never runs — the crosshair carries the state and the tone still plays, since that is direct
                 manipulation, not animation.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH KALIMBA */}
+        <Reveal>
+          <div id="kalimba" data-experiment="Kalimba" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Pluck</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  Press a tongue to sound it, or drag across the rack to strum. The lowest note is in the middle.
+                </p>
+              </div>
+              <Kalimba className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Kalimba</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The African thumb piano, a lamellophone — a rack of tuned metal tongues clamped over a bridge on a wooden
+                board, each sounded by plucking its free tip. It is the plucked, discrete cousin of this music corner:
+                where the Piano presses a rack of struck strings and the String answers one pluck, the kalimba is many
+                short bars you pluck directly, and the thing worth building honestly is its one true oddity — the tongues
+                are not in pitch order. The lowest, longest sits in the middle, and the scale climbs alternately outward,
+                right then left, so a run up the notes zig-zags away from the centre and the lengths make a shallow V.
+                That centre-out tuning is the real instrument's, and the whole feel of playing one comes from it. The
+                pitch is honest too: the tongues are a C-major scale in equal temperament off the true frequencies
+                (A4 = 440), and a tongue's drawn length tracks its pitch the way a cantilever does — higher note, shorter
+                bar — so the length you see is the pitch you hear, the long bars low in the middle. A pluck is one
+                WebAudio voice, a triangle at the note's frequency with a bright, slightly inharmonic partial for the
+                metal, under a fast attack and an exponential ring-down that eases with pitch, so the high tongues tick
+                and the low ones hum; nothing sounds until the first pluck, the gesture that unlocks audio, and the sound
+                toggle mutes it while the tongue still answers to the eye. Played three ways: press a tongue, press and
+                drag across the rack to strum a glissando with the cell under the pointer resolved each move, or focus a
+                tongue and walk the arrow keys across the rack with Enter or Space to pluck — every tongue a real button
+                a screen reader names, the note read by a live region. Under prefers-reduced-motion the tongues do not
+                wobble; a plucked one simply flares and fades, so it stays fully playable with no travel.
               </p>
             </div>
           </div>
