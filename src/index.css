@@ -431,6 +431,19 @@ body.cursor-none * {
   }
 }
 
+/* Pinball — the ring that pulses out of a bumper or slingshot when the ball
+   strikes it. Reduced motion shows a steady faint ring instead (set inline). */
+@keyframes pinball-flash {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
 /* The "scrub the day" control on /berlin — a native range input dressed to
    match the site: a thin lime-tinted track and a lime thumb with a soft halo.
    Styled for both engines (WebKit/Blink via ::-webkit-slider-thumb, Firefox via
