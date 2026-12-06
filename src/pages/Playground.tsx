@@ -245,6 +245,7 @@ import { Sundial } from '../components/Sundial'
 import { Abacus } from '../components/Abacus'
 import { LiteBrite } from '../components/LiteBrite'
 import { Labyrinth } from '../components/Labyrinth'
+import { Pinball } from '../components/Pinball'
 import { Dice } from '../components/Dice'
 import { MagicEightBall } from '../components/MagicEightBall'
 import { CoinFlip } from '../components/CoinFlip'
@@ -15155,6 +15156,44 @@ export default function Playground() {
                 won-or-lost status re-render. Under prefers-reduced-motion the decorative board tip and the sliding
                 highlight are dropped and the flash becomes a quiet hold — but the ball still rolls, because rolling it is
                 the whole toy, and the motion is small, deliberate and entirely yours.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH PINBALL */}
+        <Reveal>
+          <div id="pinball" data-experiment="Pinball" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Flick</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  Charge the plunger, launch, and flick the flippers to keep the ball off the drain.
+                </p>
+              </div>
+              <Pinball className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Pinball</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                A table-top bagatelle — the loud cousin of the Labyrinth, and its exact opposite reflex. The Labyrinth
+                asks you to steer a ball you never touch by leaning the whole board; this throws the ball fast and leaves
+                you one job, to hit it back at the instant it falls past a flipper. One toy is patience, the other
+                timing. It is also the first toy here with a thrown ball under real gravity rather than a tilt-aimed one,
+                and the first with moving collision surfaces: the flippers are line segments that pivot, and when one
+                swings up into the ball it hands over its own surface velocity, so a late flick launches the ball harder
+                than a held one — exactly as a real flipper does. The physics is a single honest model used for
+                everything. Every rail, slingshot and flipper is a capsule, a segment with a radius, and a collision is
+                the nearest point on that segment to the ball's centre: push the ball out along the normal and reflect
+                its velocity into it with a restitution. The bumpers are circles resolved the same way but with a kick
+                and a score. The ball integrates a constant gravity under a light air drag, its speed capped below the
+                thinnest gap each frame and the step split into four substeps so a fast ball can never tunnel through a
+                rail. The ball, its highlight and both flippers are written straight to the SVG each frame, off React's
+                render path, so only the score, the ball count and the game-over line re-render. Keyboard-first — the
+                flippers are the arrow keys, the plunger the space bar — with on-screen buttons underneath so it plays by
+                pointer and touch too. Under prefers-reduced-motion the launch is instant rather than a charged spring
+                and the hit flashes become quiet holds, but the ball still flies and the flippers still swing, because
+                that is the whole toy.
               </p>
             </div>
           </div>
