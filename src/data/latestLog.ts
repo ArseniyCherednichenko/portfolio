@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A labyrinth you tip to play',
+    summary:
+      'The hand-held wooden maze, built from scratch: a steel ball you steer by leaning the whole board, never by touching it, with honest rolling physics and trap holes that punish a heavy hand. Pointer or arrow keys, a clock and a best time, fully keyboardable. The one toy here you can lose — and a plainly physical thing that belongs to no product.',
+    tag: 'Component',
+  },
+  {
     title: 'A kalimba you can pluck',
     summary:
       'The African thumb piano, built from scratch as pure SVG: eleven tuned steel tongues, the lowest clamped in the middle the way the real instrument tunes itself, the scale zig-zagging outward. Press a tongue, drag to strum, or play it from the keys. Honest in pitch and timbre, and a plainly joyful thing that belongs to no product.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'Anatomy — read the source',
     summary:
       'A new page that puts a handful of hand-built components on screen live, each beside its exact source pulled verbatim from the repo, so the code you read is the code that draws the demo. Proof the work is made, not assembled. 40 pages now.',
-    tag: 'Page',
-  },
-  {
-    title: 'The making, as a loop',
-    summary:
-      'A new page for the method under the work, not any one product: understand, sketch, prototype, build, refine, ship — and back to the next question. A keyboardable, deep-linkable rail of stages, each one leaning on the real disciplines. The honest worked example is the page itself.',
     tag: 'Page',
   },
 ]
