@@ -417,6 +417,20 @@ body.cursor-none * {
   }
 }
 
+/* The ring that pulses out of a hole in the Labyrinth toy when the ball lands —
+   lime for the goal, warm red for a trap. Travel only, so the reduced-motion
+   path (handled inline) shows a steady ring instead. */
+@keyframes labyrinth-flash {
+  0% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
 /* The "scrub the day" control on /berlin — a native range input dressed to
    match the site: a thin lime-tinted track and a lime thumb with a soft halo.
    Styled for both engines (WebKit/Blink via ::-webkit-slider-thumb, Firefox via
