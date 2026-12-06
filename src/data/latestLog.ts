@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A kalimba you can pluck',
+    summary:
+      'The African thumb piano, built from scratch as pure SVG: eleven tuned steel tongues, the lowest clamped in the middle the way the real instrument tunes itself, the scale zig-zagging outward. Press a tongue, drag to strum, or play it from the keys. Honest in pitch and timbre, and a plainly joyful thing that belongs to no product.',
+    tag: 'Component',
+  },
+  {
     title: 'A composer that lands your words',
     summary:
       'The reply box every product ships, rebuilt with care: it grows with the text, shows the budget in a ring before you blow it, and lifts each message onto a thread rather than just clearing. The opposite of the Vanish input beside it. Craft, not any one product.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The making, as a loop',
     summary:
       'A new page for the method under the work, not any one product: understand, sketch, prototype, build, refine, ship — and back to the next question. A keyboardable, deep-linkable rail of stages, each one leaning on the real disciplines. The honest worked example is the page itself.',
-    tag: 'Page',
-  },
-  {
-    title: 'The stack, seen in cross-section',
-    summary:
-      'A new page that cuts the product open end to end — the interface down to the data, and the native app on the same backend. Press a layer to open it; a light falls down the spine and back. The systems view of the range, and proof the craft is bigger than one product. 38 pages now.',
     tag: 'Page',
   },
 ]
