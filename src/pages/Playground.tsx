@@ -244,6 +244,7 @@ import { MoonPhase } from '../components/MoonPhase'
 import { Sundial } from '../components/Sundial'
 import { Abacus } from '../components/Abacus'
 import { LiteBrite } from '../components/LiteBrite'
+import { Labyrinth } from '../components/Labyrinth'
 import { Dice } from '../components/Dice'
 import { MagicEightBall } from '../components/MagicEightBall'
 import { CoinFlip } from '../components/CoinFlip'
@@ -15117,6 +15118,43 @@ export default function Playground() {
                 Enter toggles, Delete clears, and the number keys pick a bulb — with every hole a labelled button and the
                 lit count read aloud. It opens on a seeded diamond so the board is never blank; Reset relights it, Clear
                 pulls everything. Reduced motion drops the place-in and the idle twinkle — the pegs simply glow and hold.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH LABYRINTH */}
+        <Reveal>
+          <div id="labyrinth" data-experiment="Labyrinth" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Tilt</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  Lean the board toward where you want the ball to go. Reach the lime goal without dropping it.
+                </p>
+              </div>
+              <Labyrinth className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Labyrinth</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The hand-held wooden maze — a steel ball you steer by tipping the whole board, never by touching the ball
+                itself. It is the odd one of the toys here because it is the one you can lose. The Maze in the pointer
+                fields draws a solved route and the Pathfinding visualises an algorithm searching; this one hides nothing
+                about the route, which is fixed and plainly in view, and makes the whole difficulty the control problem —
+                a rolling mass under a gravity you aim, and the trap holes that punish a heavy hand. The physics is
+                honest, not scripted: a tilt is a gravity vector set by the pointer's offset from the board's centre (or
+                the arrow keys), pitched to a cap so the board never tips past a believable angle, and the ball
+                integrates that acceleration under a rolling friction, its speed held below the wall thickness each frame
+                and the step split in two so it can never tunnel through a baffle. A wall is axis-aligned, so a collision
+                is just the nearest point on the rectangle to the ball's centre — push the ball back out along that
+                normal and reflect its velocity into it with a low restitution, because steel on wood barely rebounds. A
+                hole captures the ball when its centre crosses the rim: a trap drops it back to the dashed corner and
+                counts the fall, the goal stops the clock and keeps your best. The ball and its sliding highlight are
+                written straight to the SVG each frame, off React's render path, so only the clock, the tally and the
+                won-or-lost status re-render. Under prefers-reduced-motion the decorative board tip and the sliding
+                highlight are dropped and the flash becomes a quiet hold — but the ball still rolls, because rolling it is
+                the whole toy, and the motion is small, deliberate and entirely yours.
               </p>
             </div>
           </div>
