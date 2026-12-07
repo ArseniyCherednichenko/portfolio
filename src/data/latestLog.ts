@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A new essay: no kit, every piece by hand',
+    summary:
+      'The writing grows: a Craft piece on why every component here is built from scratch over installing a UI kit — the understanding and the taste a kit quietly makes for you, and when I would still reach for one. About the craft, not any one product.',
+    tag: 'Polish',
+  },
+  {
     title: 'A pinball table you can flick',
     summary:
       'The table-top bagatelle, built from scratch: a ball thrown fast under real gravity, bumpers that kick and score, and two flippers that hand the ball their own swing so a late flick fires it harder. The loud cousin of the Labyrinth — that one is patience, this one is timing. Charge the plunger, work the flippers, keep it off the drain. A plainly physical thing that belongs to no product.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Search engines were quietly missing six pages and every published essay — the sitemap was a hand-kept list that had drifted behind the site. It now derives every route from the site\'s own data: forty pages, the seven essays with their real publish dates, the case studies and the disciplines, with no list left to fall out of step. Dull, honest plumbing, so the writing that is not about any one product can actually be found.',
     tag: 'Infra',
-  },
-  {
-    title: 'A new essay: designing for the keyboard',
-    summary:
-      'The writing grows: a Craft piece on the site\'s end-to-end keyboard path — the skip link, the g-chords, the command palette, and focus you can actually see — with every claim checkable by unplugging your mouse. About the care, not any one product.',
-    tag: 'Polish',
   },
 ]
