@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A Mancala board you can play',
+    summary:
+      'The oldest board game there is, rebuilt from scratch — and the Playground\'s first two-sided game of position, where everything else is a thing you act on alone. Sow a cup of seeds counter-clockwise, land in your store to move again, land in an empty cup to capture across the board. Play the simple greedy opponent or a friend. Enforced by one honest rule set that can\'t cheat.',
+    tag: 'Component',
+  },
+  {
     title: 'A new essay: no kit, every piece by hand',
     summary:
       'The writing grows: a Craft piece on why every component here is built from scratch over installing a UI kit — the understanding and the taste a kit quietly makes for you, and when I would still reach for one. About the craft, not any one product.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A new page about the judgement, not the output: the forks where two reasonable options existed and one was taken on purpose — hand-built over a kit, two faces over all-sans, counts derived over typed by hand — each with its honest cost named and checkable against the repo. 41 pages now.',
     tag: 'Page',
-  },
-  {
-    title: 'The whole site, in the sitemap',
-    summary:
-      'Search engines were quietly missing six pages and every published essay — the sitemap was a hand-kept list that had drifted behind the site. It now derives every route from the site\'s own data: forty pages, the seven essays with their real publish dates, the case studies and the disciplines, with no list left to fall out of step. Dull, honest plumbing, so the writing that is not about any one product can actually be found.',
-    tag: 'Infra',
   },
 ]
