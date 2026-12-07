@@ -61,6 +61,73 @@ export const NOTE_TAGS: NoteTag[] = ['Craft', 'Building in the open', 'AI', 'iOS
 
 export const NOTES: Note[] = [
   {
+    slug: 'no-kit-every-piece-by-hand',
+    title: 'No kit: every piece by hand',
+    summary:
+      'There is a faster way to build an interface than the one I use: install a component kit and assemble. I build every piece from scratch instead. What that costs, and the two things it buys that nothing else does.',
+    tag: 'Craft',
+    status: 'published',
+    date: '2026-12-07',
+    plan: [
+      'The honest case for a component kit, and why I still pass on it',
+      'What you actually learn when there is no component to reach for',
+      'Taste as the thing a kit quietly makes for you',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: 'There is a faster way to build this site than the one I chose. I could have installed a component kit — one of the good, well-made ones — and had a button, a dialog, a dropdown, a tooltip and a tab bar on the screen in an afternoon, each one accessible, each one tested, each one better in isolation than the first version I would write by hand. That is not a straw man. It is the sensible default, and for most work it is the right call. I want to be honest about that before I explain why I did the opposite.',
+      },
+      {
+        type: 'p',
+        text: 'Because I did do the opposite, all the way down. Every component on this site is written from scratch — no UI kit, no headless library, no copied snippet quietly doing the hard part. That is a real cost, paid in hours, and it would be a silly thing to boast about if the point were speed. The point was never speed. It was the two things building by hand gives you that a kit, by its nature, takes away.',
+      },
+      {
+        type: 'quote',
+        text: 'A kit hands you the component and keeps the understanding. Building it yourself is how you buy the understanding back.',
+      },
+      { type: 'h', text: 'You learn the thing you were about to skip' },
+      {
+        type: 'p',
+        text: 'The first time you build a dropdown that actually works, you discover how much of a dropdown is not the dropdown. It is the focus that has to move into the menu and come back to the trigger when it closes. It is the arrow keys that walk the options and the typeahead that jumps to the one starting with the letter you pressed. It is the click outside that dismisses it, the Escape that does the same, the way it has to decide whether to open upward because it is near the bottom of the screen. The visible part — the little panel that appears — is maybe a tenth of the work. The other nine tenths is the behaviour nobody photographs, and it is exactly the part a kit does for you so well that you never find out it was there.',
+      },
+      {
+        type: 'p',
+        text: 'That is the trade I was not willing to make. When you install the component, you get the behaviour and you skip the lesson. The next time you need something the kit does not ship, you are back at zero, because you learned how to configure a dropdown, not how one works. Building it by hand is slower exactly once. After that, the knowledge is yours, and the second dropdown — or the thing that is almost a dropdown but not quite, which is where real products actually live — is something you can reason about instead of search for.',
+      },
+      {
+        type: 'p',
+        text: `There are over ${COMPONENT_COUNT} hand-built pieces in here now, and the number matters less than what it did to me to build them. Somewhere in the middle of that pile, the categories stopped being black boxes. A disclosure, a date picker, a command palette, a slider, a tab list — these stopped being things I would reach for and became things I understand from the inside, keyboard model and all. You cannot buy that understanding. You can only build your way into it.`,
+      },
+      { type: 'h', text: 'A kit also makes your taste for you' },
+      {
+        type: 'p',
+        text: 'The second cost is quieter and, I think, the more important one. A component kit does not just ship behaviour; it ships a set of decisions. How fast a thing animates in. How round the corners are. How a focus ring looks, how far a press depresses, how loud an error is allowed to be. Those are taste decisions, and when you install the kit you adopt them wholesale, usually without noticing, because they arrive pre-made and reasonable and there is no moment that forces you to choose.',
+      },
+      {
+        type: 'p',
+        text: 'The trouble is that taste is the thing a portfolio is supposed to be about. If every surface here were assembled from the same kit a thousand other sites use, I could tell you I have taste, but I would have no way to show it — the decisions a visitor would be reacting to would be someone else’s. Building each piece by hand means every one of those small choices was actually made, on purpose, by me, and they were made to agree with each other. The timing curve on a reveal is the same family as the spring on a button is the same restraint as the single lime accent used sparingly across the whole thing. That coherence is not a feature you can install. It is what is left when one person makes every decision and makes them to match.',
+      },
+      {
+        type: 'quote',
+        text: 'Coherence is what is left when one person makes every small decision and makes them agree. No kit can hand you that, because a kit is the decisions of someone who never saw your site.',
+      },
+      { type: 'h', text: 'When I would reach for the kit anyway' },
+      {
+        type: 'p',
+        text: 'I am not trying to turn a personal choice into a rule for everyone. On a team shipping a product to a deadline, a good component kit is often the professional, responsible answer: it is accessible out of the box, it is battle-tested, and it frees the team to spend its hours on the problem that is actually theirs rather than rebuilding a dropdown the world already has. Reaching for it there is not laziness; it is knowing where the real work is. I have built on kits, and I will again.',
+      },
+      {
+        type: 'p',
+        text: 'But this site is not that. Its entire job is to be the thing itself — the evidence, not a description of it. A portfolio assembled from a kit would be a claim about craft wearing someone else’s craft. So here, where the making is the whole point, the slow way is the only honest one. The hours it cost are the hours the site is made of.',
+      },
+      {
+        type: 'p',
+        text: 'You can check this the way you can check everything else here. Open the library, open the playground, and poke at the pieces. None of them came out of a box. That is not a flex about effort — it is just where the understanding and the taste both actually came from, and I would rather you were able to see that than take my word for it.',
+      },
+    ],
+  },
+  {
     slug: 'the-states-nobody-screenshots',
     title: 'The states nobody screenshots',
     summary:
