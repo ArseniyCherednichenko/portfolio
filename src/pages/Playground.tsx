@@ -246,6 +246,7 @@ import { Abacus } from '../components/Abacus'
 import { LiteBrite } from '../components/LiteBrite'
 import { Labyrinth } from '../components/Labyrinth'
 import { Pinball } from '../components/Pinball'
+import { Mancala } from '../components/Mancala'
 import { Dice } from '../components/Dice'
 import { MagicEightBall } from '../components/MagicEightBall'
 import { CoinFlip } from '../components/CoinFlip'
@@ -15194,6 +15195,47 @@ export default function Playground() {
                 pointer and touch too. Under prefers-reduced-motion the launch is instant rather than a charged spring
                 and the hit flashes become quiet holds, but the ball still flies and the flippers still swing, because
                 that is the whole toy.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH MANCALA */}
+        <Reveal>
+          <div id="mancala" data-experiment="Mancala" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Sow</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  Lift a cup and lay one seed in each going counter-clockwise. Land in your store to
+                  move again; land in an empty cup of yours to capture across the board.
+                </p>
+              </div>
+              <Mancala className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Mancala</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The oldest board game there is, rebuilt as a real object — and the Objects &amp; toys
+                family&rsquo;s first two-sided game of position. Everything else in this corner is a
+                single thing you act on alone: the Abacus holds a number you set, the Dice is a throw
+                that settles on a face, the Labyrinth and the Pinball are one ball under physics. This
+                is a contest — a turn-based reckoning where the whole state is a row of counts and the
+                only move is to scoop a handful of seeds and sow them one per cup, counter-clockwise,
+                thinking a move or two ahead. The rules are the standard Kalah rules and they are
+                enforced honestly, in one pure function the board can only ever change through: lift
+                all the seeds from one of your own cups and drop them forward one at a time, into your
+                own store but skipping your opponent&rsquo;s; land your last seed in your store and you
+                move again; land it in an empty cup of your own and you capture that seed together with
+                every seed in the cup straight across from it; and when either row empties, the other
+                player sweeps their side into their store and the game is over, most seeds taking it. By
+                default North is a simple, honest greedy opponent — it looks one move ahead and is not
+                claimed to be strong — or you can hand it to a second player and pass the board back and
+                forth. Each seed&rsquo;s scattered spot is keyed only to its cup and slot, so a cup
+                filling up looks like it filling up, with nothing jumping as seeds arrive. Under
+                prefers-reduced-motion the seeds don&rsquo;t travel — a move resolves in a single step,
+                fully announced through a live region — but the game is identical to play, because the
+                game was never the travel; it was the reckoning.
               </p>
             </div>
           </div>
