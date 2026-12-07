@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A new essay: the discipline of one accent',
+    summary:
+      'The writing grows: a Craft piece on why the whole site is near-black, off-white, and one lime green — and why spending that colour everywhere would make it worthless. Restraint as the rule that keeps it calm. About the craft, not any one product.',
+    tag: 'Polish',
+  },
+  {
     title: 'A Mancala board you can play',
     summary:
       'The oldest board game there is, rebuilt from scratch — and the Playground\'s first two-sided game of position, where everything else is a thing you act on alone. Sow a cup of seeds counter-clockwise, land in your store to move again, land in an empty cup to capture across the board. Play the simple greedy opponent or a friend. Enforced by one honest rule set that can\'t cheat.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The floating nav that rides every page now carries one lime indicator that slides behind the link you are pointing at and settles onto the page you are on — and the pill firms up as content scrolls beneath it. A motion site should answer the cursor in the first place you look.',
     tag: 'Polish',
-  },
-  {
-    title: 'The decisions behind the site',
-    summary:
-      'A new page about the judgement, not the output: the forks where two reasonable options existed and one was taken on purpose — hand-built over a kit, two faces over all-sans, counts derived over typed by hand — each with its honest cost named and checkable against the repo. 41 pages now.',
-    tag: 'Page',
   },
 ]
