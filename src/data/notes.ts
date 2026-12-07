@@ -61,6 +61,61 @@ export const NOTE_TAGS: NoteTag[] = ['Craft', 'Building in the open', 'AI', 'iOS
 
 export const NOTES: Note[] = [
   {
+    slug: 'the-discipline-of-one-accent',
+    title: 'The discipline of one accent',
+    summary:
+      'This whole site is near-black, off-white, and exactly one other colour — a single lime green. Spending it everywhere would make it worthless. Why one accent, used sparingly, is the rule that keeps the whole thing calm.',
+    tag: 'Craft',
+    status: 'published',
+    date: '2026-12-07',
+    plan: [
+      'Why a palette you spend everywhere stops meaning anything',
+      'Scarcity as the thing that lets one colour point at what matters',
+      'What a single accent costs, and why the constraint does the designing',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: 'This site is built from almost nothing. A near-black background, an off-white for the words, and exactly one other colour — a single lime green — that carries everything meant to catch your eye. The primary action on a screen is that green. The live status dot is that green. The one thing you are supposed to look at first is that green, and nothing else is allowed to be. That was a decision made on purpose, not a palette I ran short of.',
+      },
+      {
+        type: 'p',
+        text: 'The easy mistake is the opposite one, and it is easy because every step of it is reasonable. You give errors a red. You give links a blue. You add a warm tone for warnings, a cool one for information, a soft gradient behind the hero because it looked a little bare. Each choice is defensible on its own. Put them all on one page and you get a surface where five things are competing for the eye and none of them wins — a layout that is loud everywhere, which is the same as being emphatic nowhere.',
+      },
+      {
+        type: 'quote',
+        text: 'An accent you spend everywhere is not an accent. It is just another colour, and the eye quickly learns to ignore all of them equally.',
+      },
+      { type: 'h', text: 'Scarcity is what makes it mean something' },
+      {
+        type: 'p',
+        text: 'The lime works precisely because it is rare. When almost nothing on the screen is coloured, the one thing that is reads instantly — this matters, go here, this is live — before you have consciously parsed anything. That signal is carried entirely by the contrast with everything around it, not by the hue itself. Use the colour twice as often and each use is worth half as much; the eye no longer has a single bright thing to land on, only a scatter of them to sort through. Restraint here is not a style sitting on top of the system. It is the thing that lets the system point at anything at all.',
+      },
+      {
+        type: 'p',
+        text: 'So I ration it, deliberately and the whole way down. The accent marks the single most important action on a view, the live state, the place the eye should go first — and then it stops. A secondary action gets a quiet white label and a thin border. A tertiary one gets less than that. The hierarchy on every page is built by withholding colour far more than by adding it: the most important thing is green, and everything else earns its place by being calm enough to let the green be seen.',
+      },
+      { type: 'h', text: 'Dark is a decision too' },
+      {
+        type: 'p',
+        text: 'The near-black is not only a mood; it is a stage. On a dark field a single bright accent and clean type have somewhere to glow, and the composition is carried by space, weight, and type while the one colour does the pointing. The background also keeps me honest, because dark is unforgiving. There is nowhere for a busy, over-decorated layout to hide on it — clutter shows up immediately, the way a smudge shows on glass. The restraint the single accent asks for, the background quietly enforces.',
+      },
+      {
+        type: 'quote',
+        text: 'Restraint reads as confidence. A page that is sure of what matters does not need to say so in five colours.',
+      },
+      { type: 'h', text: 'The constraint does the designing' },
+      {
+        type: 'p',
+        text: 'The cost is real, and it is the entire point. With one accent you cannot solve a hierarchy problem by reaching for another colour. If two things on a screen both feel important, you are forced to actually decide which one wins — because you have exactly one way to say "look here," and you can only honestly say it once per view. That is harder than it sounds. Nearly every time I have wanted a second accent, the real problem was not a missing colour; it was a screen trying to do too much at once, and the right fix was to cut, not to paint.',
+      },
+      {
+        type: 'p',
+        text: 'You can check this the way you can check everything else here. Scroll any page and watch where the green actually lands. It is never crowded, and it is almost always sitting on the one thing that matters most right then — the action to take, the state that is live, the way forward. One colour, used sparingly, was never a limitation I worked around. It is the rule that let the whole site stay quiet enough to be read.',
+      },
+    ],
+  },
+  {
     slug: 'no-kit-every-piece-by-hand',
     title: 'No kit: every piece by hand',
     summary:
