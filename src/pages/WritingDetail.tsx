@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Link, useParams } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
@@ -12,11 +12,83 @@ import { getNote, nextNote, relatedNotes, readingMinutes, type NoteBlock } from 
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
+// Turn a heading's prose into a stable, URL-safe id, so a section can be linked
+// to directly (/writing/slug#the-section). Lowercased, punctuation dropped,
+// spaces to hyphens — deterministic, so the same heading always yields the same
+// anchor and a shared link keeps working across rebuilds.
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+}
+
+// A deep-linkable section heading. The heading carries a stable id and a
+// hover/focus-revealed anchor control to its left: activating it copies the
+// absolute URL to that section and drops the hash into the address bar without
+// jumping the scroll (the same replaceState idiom the /answers and /decisions
+// indexes use), so a reader can hand someone a link straight to one part of a
+// long piece. Honest about state — the control announces "Copy link to section"
+// and flips to a brief confirmation. Reduced motion only drops the entrance; the
+// control still works, because it is direct manipulation, not decoration.
+function SectionHeading({ text, reduce }: { text: string; reduce: boolean | null }) {
+  const id = slugifyHeading(text)
+  const [copied, setCopied] = useState(false)
+  const reveal = {
+    initial: reduce ? false : { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-60px' },
+    transition: { duration: 0.55, ease: EASE },
+  } as const
+
+  const copy = () => {
+    const url = `${window.location.origin}${window.location.pathname}#${id}`
+    // Reflect the section in the address bar without scrolling the column.
+    try {
+      window.history.replaceState(null, '', `#${id}`)
+    } catch {
+      /* ignore — a stale history entry is harmless */
+    }
+    const done = () => {
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    }
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(done)
+    } else {
+      done()
+    }
+  }
+
+  return (
+    <motion.h2
+      id={id}
+      {...reveal}
+      className="group/heading relative mt-14 scroll-mt-28 font-display text-2xl font-bold leading-tight tracking-tight text-white/90 sm:text-3xl"
+    >
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={copied ? 'Section link copied' : `Copy link to section: ${text}`}
+        className="absolute -left-7 top-1 hidden h-6 w-6 items-center justify-center rounded-md text-[#DCF87C]/70 opacity-0 transition-opacity duration-200 hover:text-[#DCF87C] focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60 group-hover/heading:opacity-100 sm:flex"
+      >
+        <span aria-hidden className="text-lg leading-none">
+          {copied ? '✓' : '#'}
+        </span>
+      </button>
+      {text}
+    </motion.h2>
+  )
+}
+
 // Renders one published piece's prose. Each block scroll-reveals on a gentle
 // stagger (reduced-motion shows it in place). Paragraphs carry the reading
-// column; a sub-heading breaks the rhythm; a pulled-out line gets a lime rule
-// and display type. No raw HTML is ever injected — the block union is the only
-// shape the body can take, so a note can never smuggle markup onto the page.
+// column; a sub-heading breaks the rhythm and carries a deep-linkable anchor; a
+// pulled-out line gets a lime rule and display type. No raw HTML is ever
+// injected — the block union is the only shape the body can take, so a note can
+// never smuggle markup onto the page.
 function NoteBody({ blocks, reduce }: { blocks: NoteBlock[]; reduce: boolean | null }) {
   return (
     <div>
@@ -28,15 +100,7 @@ function NoteBody({ blocks, reduce }: { blocks: NoteBlock[]; reduce: boolean | n
           transition: { duration: 0.55, ease: EASE },
         } as const
         if (block.type === 'h') {
-          return (
-            <motion.h2
-              key={i}
-              {...reveal}
-              className="mt-14 font-display text-2xl font-bold leading-tight tracking-tight text-white/90 sm:text-3xl"
-            >
-              {block.text}
-            </motion.h2>
-          )
+          return <SectionHeading key={i} text={block.text} reduce={reduce} />
         }
         if (block.type === 'quote') {
           return (
