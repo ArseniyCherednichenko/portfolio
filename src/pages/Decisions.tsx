@@ -268,6 +268,40 @@ export default function Decisions() {
                   )}
                 </motion.div>
               </AnimatePresence>
+
+              {/* Stepper — a steady position marker that does not crossfade
+                  with the panel, so the reader keeps their place while the call
+                  changes beneath it. Prev/Next wrap around and keep the hash in
+                  step, matching the arrow-key behaviour of the index. */}
+              <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
+                <button
+                  type="button"
+                  onClick={() => select((active - 1 + DECISIONS.length) % DECISIONS.length)}
+                  aria-label="Previous decision"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/12 px-4 py-2 text-sm font-semibold text-white/70 outline-none transition-colors hover:border-white/25 hover:text-white focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60"
+                >
+                  <span aria-hidden className="transition-transform group-hover:-translate-x-0.5">
+                    &lt;-
+                  </span>
+                  Prev
+                </button>
+                <span className="font-display text-sm font-semibold tabular-nums text-white/40">
+                  <span className="text-[#DCF87C]">{decision.index}</span>
+                  <span className="px-1.5 text-white/25">/</span>
+                  {String(DECISIONS.length).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => select((active + 1) % DECISIONS.length)}
+                  aria-label="Next decision"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/12 px-4 py-2 text-sm font-semibold text-white/70 outline-none transition-colors hover:border-white/25 hover:text-white focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60"
+                >
+                  Next
+                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+                    -&gt;
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
         </Reveal>
