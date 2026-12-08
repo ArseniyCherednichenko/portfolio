@@ -6,6 +6,7 @@ import { Eyebrow } from '../components/Eyebrow'
 import { GradientText } from '../components/GradientText'
 import { SplitText } from '../components/SplitText'
 import { MagneticButton } from '../components/MagneticButton'
+import { AnimatedCounter } from '../components/AnimatedCounter'
 import { Seo } from '../components/Seo'
 import { DECISIONS, DECISION_COUNT, type Decision } from '../data/decisions'
 
@@ -194,7 +195,9 @@ export default function Decisions() {
           className="mt-8 max-w-2xl text-lg leading-relaxed text-white/60"
         >
           Not what got made and not how — the forks where two reasonable options existed and one
-          was taken on purpose. {DECISION_COUNT} of them, each a call made building this very site:
+          was taken on purpose.{' '}
+          <AnimatedCounter value={DECISION_COUNT} className="font-semibold tabular-nums text-white/80" />{' '}
+          of them, each a call made building this very site:
           the thing chosen, the thing passed over, the reason, and the honest cost. A decision with
           no downside was never a decision, so the cost is named too. Every one is checkable against
           the repo.
