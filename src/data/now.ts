@@ -43,6 +43,70 @@ export interface NowItem {
   placeholder?: boolean
 }
 
+/**
+ * A segment of "the shape of the week" — a self-reported, by-feel split of where
+ * attention actually goes right now. This is the honest companion to the focus
+ * grid: the grid lists what the focuses *are*, this shows roughly how big each
+ * one is, so Guided reads as one slice among several rather than the whole.
+ *
+ * HONESTY: `share` is a rough proportion by feel, not a tracked figure — there
+ * is no time sheet behind it, and the component says so on its face. The shares
+ * are kept to clean numbers that sum to 100 so the bar reads cleanly; they are
+ * not a claim of precision. `now` ties a segment back to a NOW_ITEM `label` so
+ * the two stay in step. Edit alongside NOW_ITEMS and move LAST_UPDATED.
+ */
+export interface AttentionSegment {
+  /** Stable key, used for animation and hover state. */
+  key: string
+  /** Short name of the slice. */
+  name: string
+  /** Rough share of attention, by feel. The shares sum to 100. */
+  share: number
+  /** One honest line of what this slice actually is. */
+  note: string
+  /** The NOW_ITEM `label` this slice corresponds to, to keep the two in step. */
+  now: string
+}
+
+/** Roughly how a week splits, by feel. Sums to 100. Not a time sheet. */
+export const ATTENTION: readonly AttentionSegment[] = [
+  {
+    key: 'guided',
+    name: 'Guided, the product',
+    share: 45,
+    note: 'The interface, the native iOS app, and the Supabase backend under both. Where most of the hours go.',
+    now: 'Building',
+  },
+  {
+    key: 'workbench',
+    name: 'The open workbench',
+    share: 18,
+    note: 'Motion design in public — a new hand-built component most days, built from the physics up.',
+    now: 'Sharpening',
+  },
+  {
+    key: 'school',
+    name: 'School, in Berlin',
+    share: 17,
+    note: 'Still a student, building real products in parallel rather than waiting until after.',
+    now: 'Studying',
+  },
+  {
+    key: 'ios',
+    name: 'Learning native iOS',
+    share: 12,
+    note: 'SwiftUI the slow way — the real screens, the gesture model, the platform conventions.',
+    now: 'Learning',
+  },
+  {
+    key: 'teaching',
+    name: 'Teaching & reading',
+    share: 8,
+    note: 'How software should teach, the restraint it takes, and the reading around it.',
+    now: 'Thinking about',
+  },
+]
+
 export const NOW_ITEMS: readonly NowItem[] = [
   {
     label: 'Building',
