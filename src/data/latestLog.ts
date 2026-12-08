@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A new essay: the names are half the work',
+    summary:
+      'The writing grows: a Craft piece on naming — why every component here is named for the real thing it is, a linkage after the engineer who drew it, a curve after the problem it solves, and why a vague name is usually a bug you have not found yet. About the craft, not any one product.',
+    tag: 'Polish',
+  },
+  {
     title: 'A new essay: the discipline of one accent',
     summary:
       'The writing grows: a Craft piece on why the whole site is near-black, off-white, and one lime green — and why spending that colour everywhere would make it worthless. Restraint as the rule that keeps it calm. About the craft, not any one product.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'A new essay: the states nobody screenshots',
     summary:
       'The writing grows: a Craft piece on the interface states most work forgets — hover, focus, pressed, loading, empty, error, done — and why the unglamorous ones are where the care lives. Every claim checkable against the live /states page. About the craft, not any one product.',
-    tag: 'Polish',
-  },
-  {
-    title: 'The nav learned to follow you',
-    summary:
-      'The floating nav that rides every page now carries one lime indicator that slides behind the link you are pointing at and settles onto the page you are on — and the pill firms up as content scrolls beneath it. A motion site should answer the cursor in the first place you look.',
     tag: 'Polish',
   },
 ]
