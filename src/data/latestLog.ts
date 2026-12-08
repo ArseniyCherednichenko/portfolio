@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The Decisions page grew: three more calls',
+    summary:
+      'The honest trade-offs page now runs to eleven real calls made building this site — strict TypeScript over loose types, keyboard and screen-reader parity over mouse-first, and state you can link to over state that vanishes on reload. A prev/next stepper and a count that ticks up on arrival make the longer list easy to walk. Judgement, not any one product.',
+    tag: 'Polish',
+  },
+  {
     title: 'A new essay: the names are half the work',
     summary:
       'The writing grows: a Craft piece on naming — why every component here is named for the real thing it is, a linkage after the engineer who drew it, a curve after the problem it solves, and why a vague name is usually a bug you have not found yet. About the craft, not any one product.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The backlit peg toy, rebuilt as a board you compose on: pick a bulb, press the holes, and the panel glows wherever you have been. The one drawing toy here that is additive and in colour — pure DOM, drag to paint, fully keyboardable. A step back toward the physical things the site is made of, not one more product.',
     tag: 'Component',
-  },
-  {
-    title: 'A new essay: the states nobody screenshots',
-    summary:
-      'The writing grows: a Craft piece on the interface states most work forgets — hover, focus, pressed, loading, empty, error, done — and why the unglamorous ones are where the care lives. Every claim checkable against the live /states page. About the craft, not any one product.',
-    tag: 'Polish',
   },
 ]
