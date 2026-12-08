@@ -61,6 +61,60 @@ export const NOTE_TAGS: NoteTag[] = ['Craft', 'Building in the open', 'AI', 'iOS
 
 export const NOTES: Note[] = [
   {
+    slug: 'the-names-are-half-the-work',
+    title: 'The names are half the work',
+    summary:
+      'Every component here is named for the real thing it is — a linkage after the engineer who drew it, a curve after the problem it solves. Naming is not labelling after the fact. It is where the thinking is forced to be honest.',
+    tag: 'Craft',
+    status: 'published',
+    date: '2026-12-08',
+    plan: [
+      'Why a vague name is usually a bug you have not found yet',
+      'Naming the thing for what it is, not the role it plays today',
+      'The name as the smallest unit of taste in a whole system',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: 'There is a component in here called Peaucellier. It draws a dead-straight line out of nothing but rotating arms — a linkage a Victorian engineer worked out when the open question of his day was how to turn circular motion into exactly straight motion with no ruler to trace against. I did not call it StraightLineThing, or LinkageDemo, or Mechanism4. I called it what it actually is. That choice — what to call the thing — is one I make hundreds of times building a site like this, and I have come to think it is not the clerical step you do after the thinking is finished. A good part of the time, it is the thinking.',
+      },
+      {
+        type: 'p',
+        text: 'A name is the first honest test of whether you understand what you have built. When the right name arrives easily, it is usually because the thing does one clear job and you know what that job is. When you catch yourself reaching for something mushy — Helper, Manager, Wrapper, Utils, a plain noun with Data stapled on the end — that vagueness is almost never a naming problem. It is the thing quietly telling you it does two jobs, or none in particular, or a job you have not yet named even to yourself. The bad name is a symptom. The fix is upstream, in the thing, not in the label you were about to paint over it.',
+      },
+      {
+        type: 'quote',
+        text: 'You rarely have a naming problem. You have an understanding problem polite enough to show up first as a naming problem.',
+      },
+      { type: 'h', text: 'Name the thing, not the role it plays today' },
+      {
+        type: 'p',
+        text: 'The second rule I hold to is to name a thing for what it is, not for where it happens to sit right now or what it happens to do for me today. A card that shows a project this week should not be called ProjectCard if what it really is is a spotlight-following surface that could hold anything — because the day I reach for it to hold something that is not a project, the name becomes a small lie I either have to honour or rename my way around. Names drift out of truth faster than almost anything else in a codebase, and every one that has drifted is a quiet tax on the next person to read it. That person is usually me, months later, trusting a label that stopped being accurate and not knowing it.',
+      },
+      {
+        type: 'p',
+        text: 'So the pieces here are named for their own nature, not their current errand. The thing that simulates a walking linkage is Strandbeest, after the kinetic sculptures it moves like. The control that traces the fastest path a bead can fall is Brachistochrone — the real, three-hundred-year-old name of that exact problem. The field that draws the patterns sand settles into on a vibrating plate is Chladni, after the physicist who first catalogued them. The name points straight at the real subject, so anyone who knows the subject knows the file before they open it, and anyone who does not has a true word to go and look up. A name can teach you something. A label can only tell you which box you are looking at.',
+      },
+      { type: 'h', text: 'The smallest unit of taste' },
+      {
+        type: 'p',
+        text: 'Naming is also, quietly, a design decision — the smallest one there is. The words you pick set the voice of a whole system before a single pixel is drawn. When the names are plain, specific and unembarrassed, the code reads like prose and the thing feels considered, like someone was home when it was made. When they are jargon, or cute, or hedged about with abbreviations nobody expands, the whole system feels either anxious or a little pleased with itself, and a reader picks that up without being able to say quite why. The voice of a thing is set in its smallest parts, and its names are the smallest parts that still carry meaning.',
+      },
+      {
+        type: 'p',
+        text: 'I spend real time on this — more than is strictly efficient, by the standards of anyone counting the minutes. I will sit with a thing a beat longer than I need to, trying names until one fits like it was always the word for it. It is the same instinct as the single accent colour used sparingly, or every component built by hand: a belief that the small invisible decisions are exactly the ones that add up to whether something feels made or merely assembled. A name is cheap to leave bad and cheap to the writer who does. It is the reader who pays, every time.',
+      },
+      {
+        type: 'quote',
+        text: 'A good name is free to the reader and expensive to the writer. That trade, made over and over, is a large part of what craft even is.',
+      },
+      {
+        type: 'p',
+        text: 'You can check this the way you can check everything else here. The components are listed by name across the playground and the library; open any one and the file behind it carries that same name, and the name is almost always the real thing it is — the mechanism, the curve, the person who first drew it — rather than a role it was pressed into for the afternoon. I did not name them this way to look clever; half of these names send you to a dictionary, which is the opposite of clever. I named them to stay honest. A name is a promise about what is inside, and I would far rather keep that promise now than quietly clean up after a broken one later.',
+      },
+    ],
+  },
+  {
     slug: 'the-discipline-of-one-accent',
     title: 'The discipline of one accent',
     summary:
