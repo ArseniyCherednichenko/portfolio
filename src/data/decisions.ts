@@ -146,6 +146,45 @@ export const DECISIONS: readonly Decision[] = [
       'The rough edges are visible too. Nothing gets the flattering gloss of a held-back reveal; an unfinished day is an unfinished day in public, and the whole arc is open to read, warts and all.',
     evidence: { label: 'The build log, in the open', to: '/changelog' },
   },
+  {
+    id: 'strict-types',
+    index: '09',
+    area: 'Rigor',
+    chose: 'TypeScript in strict mode, no escape hatches',
+    over: 'Loose types to move faster',
+    claim: 'Let the compiler catch what a review would miss.',
+    body:
+      'The whole site is written in strict TypeScript, and the easy outs — a stray any, a non-null assertion to quiet an error, a module left untyped — are treated as bugs rather than shortcuts. Types are not paperwork here; they are the first reader of the code, and the one that never gets tired. A component whose props describe exactly what it accepts is a component that cannot be misused by the next page that reaches for it, which on a surface this large is the difference between a change being safe and being a guess.',
+    cost:
+      'Some things take longer to express than they would in a language that shrugs — a genuinely dynamic shape has to be modelled rather than waved through, and the occasional honest cast has to be written out and justified rather than hidden.',
+    evidence: { label: 'The stack it is built on', to: '/stack' },
+  },
+  {
+    id: 'keyboard-parity',
+    index: '10',
+    area: 'Access',
+    chose: 'Full keyboard and screen-reader parity for every interactive piece',
+    over: 'Mouse-first now, accessibility patched on later',
+    claim: 'If it only works with a mouse, it is not finished.',
+    body:
+      'Every interactive thing on the site is built to be driven by the keyboard and read by assistive tech from the start, not retrofitted once it looked right with a pointer. The index on this very page is a real tablist with a roving focus, arrow keys, and Home/End; the command palette, the menus, the steppers all carry the same discipline — proper roles, managed focus, visible focus rings. Accessibility added at the end is a layer of apologies; built in from the first line, it is just how the thing works.',
+    cost:
+      'Every widget carries ARIA wiring and keyboard handlers that a mouse-only build simply skips, and each one has to be tested the slow way — tabbed through, read aloud — not just clicked.',
+    evidence: { label: 'The keyboard map, in full', to: '/keyboard' },
+  },
+  {
+    id: 'linkable-state',
+    index: '11',
+    area: 'Interaction',
+    chose: 'State you can link to',
+    over: 'State that vanishes on reload',
+    claim: 'An address for anything worth returning to.',
+    body:
+      'When a view has a meaningful state — a decision picked here, an open essay, a principle in focus, an answer expanded — that state is written into the URL, usually as a hash set with replaceState so the page never jumps. The result is that anything worth coming back to can be linked to directly and restored on load, so the site behaves like a set of real places rather than one page that forgets itself the moment you leave. The deep-link you could share for this exact decision is the whole idea, made small.',
+    cost:
+      'Every such piece carries the plumbing to read its state back out of the URL on mount and keep the two in step as it changes — a quiet tax on components that would otherwise just hold their state and forget it.',
+    evidence: { label: 'The answers, each addressable', to: '/answers' },
+  },
 ]
 
 export const DECISION_COUNT = DECISIONS.length
