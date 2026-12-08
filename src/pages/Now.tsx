@@ -8,6 +8,7 @@ import { SpotlightCard } from '../components/SpotlightCard'
 import { ShinyText } from '../components/ShinyText'
 import { Ribbons } from '../components/Ribbons'
 import { DayArc } from '../components/DayArc'
+import { AttentionBar } from '../components/AttentionBar'
 import { FocusRotator } from '../components/FocusRotator'
 import { Modal } from '../components/Modal'
 import { Seo } from '../components/Seo'
@@ -178,6 +179,26 @@ export default function Now() {
       <section className="mx-auto w-full max-w-4xl px-6 pt-4">
         <Reveal>
           <FocusRotator items={NOW_ITEMS.filter((item) => !item.placeholder)} />
+        </Reveal>
+      </section>
+
+      {/* SHAPE OF THE WEEK — the honest companion to the grid below. The grid
+          says what the focuses are; this says roughly how big each one is, so
+          Guided reads as one slice among several. The page's de-centering thesis,
+          shown rather than asserted. */}
+      <section className="mx-auto w-full max-w-4xl px-6 pb-4 pt-8">
+        <Reveal>
+          <Eyebrow>One slice among several</Eyebrow>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h2 className="mt-5 max-w-xl font-display text-2xl font-semibold leading-snug tracking-tight text-white/85 sm:text-3xl">
+            Where the hours actually go.
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="mt-7">
+            <AttentionBar />
+          </div>
         </Reveal>
       </section>
 
