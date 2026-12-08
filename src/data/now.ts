@@ -16,7 +16,7 @@
 import { COMPONENT_COUNT } from './stats'
 
 /** ISO date (YYYY-MM-DD) the entries below were last revised. */
-export const LAST_UPDATED = '2026-11-12'
+export const LAST_UPDATED = '2026-12-08'
 
 /** Where Arseniy is, for the little dateline under the title. */
 export const LOCATION = 'Berlin'
