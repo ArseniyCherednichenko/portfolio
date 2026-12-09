@@ -14,6 +14,7 @@ import { SplitFlap } from '../components/SplitFlap'
 import { DayArc } from '../components/DayArc'
 import { useBerlinTime } from '../hooks/useBerlinTime'
 import { COMPONENT_COUNT, PAGE_COUNT } from '../data/stats'
+import { PUBLISHED_COUNT, TOTAL_READING_MINUTES } from '../data/notes'
 import { LATEST_LOG } from '../data/latestLog'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -74,6 +75,58 @@ function PresencePill() {
         {awake ? 'Around, probably building' : 'Likely asleep'}
       </span>
       <span className="text-sm tabular-nums text-white/35">{time} Berlin</span>
+    </div>
+  )
+}
+
+// The live Berlin date, flipped mechanically on the same split-flap the state
+// word uses — weekday and day/month read off the shared clock, so it turns over
+// at local midnight with nothing to keep in sync by hand.
+function TodayBoard() {
+  const { weekday, dateLabel } = useBerlinTime()
+  return (
+    <SplitFlap
+      value={`${weekday} ${dateLabel}`}
+      height={40}
+      width={26}
+      className="justify-center"
+      aria-label={`Today in Berlin: ${weekday}, ${dateLabel}`}
+    />
+  )
+}
+
+// How far through the Berlin day we are, as a thin meter that ticks forward each
+// second. The fill tracks the shared clock's day-fraction; the spoken reading is
+// the caption beside it, the bar itself decorative. Reduced motion drops the
+// width tween but keeps the live position, so it is never out of date.
+function DayMeter() {
+  const { dayFraction } = useBerlinTime()
+  const reduce = useReducedMotion()
+  const pct = Math.round(dayFraction * 100)
+  return (
+    <div>
+      <div className="flex items-baseline justify-between text-xs">
+        <span className="font-semibold uppercase tracking-[0.18em] text-white/35">The day so far</span>
+        <span className="tabular-nums text-white/45" aria-live="off">
+          {pct}% in
+        </span>
+      </div>
+      <div
+        className="relative mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={pct}
+        aria-label="Progress through the Berlin day"
+      >
+        <motion.span
+          aria-hidden
+          className="absolute inset-y-0 left-0 rounded-full bg-[#DCF87C]/85"
+          initial={false}
+          animate={{ width: `${dayFraction * 100}%` }}
+          transition={reduce ? { duration: 0 } : { duration: 0.8, ease: EASE }}
+        />
+      </div>
     </div>
   )
 }
@@ -221,6 +274,58 @@ export default function Status() {
             <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.02] p-5 sm:p-6">
               <WordClock label="Berlin" />
             </div>
+          </Reveal>
+
+          {/* The live date — flips over at Berlin midnight — with a day-progress
+              meter running beneath it. A second time instrument that reads the
+              date rather than the hour, so "right now" means the day too. */}
+          <Reveal className="lg:col-span-7" delay={0.16}>
+            <SpotlightCard className="h-full">
+              <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.02] p-7 sm:p-9">
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">
+                    Today in Berlin
+                  </span>
+                  <span className="text-xs tabular-nums text-white/35">live</span>
+                </div>
+                <div className="flex grow items-center justify-center py-8">
+                  <TodayBoard />
+                </div>
+                <DayMeter />
+              </div>
+            </SpotlightCard>
+          </Reveal>
+
+          {/* Essays published — the writing output, counted off the auto-derived
+              figures in data/notes.ts. A craft instrument, not a project: it
+              broadens the board from time and library size into what he makes
+              and writes down. */}
+          <Reveal className="lg:col-span-5" delay={0.18}>
+            <SpotlightCard className="h-full">
+              <Link
+                to="/writing"
+                data-cursor
+                aria-label={`${PUBLISHED_COUNT} essays published — read the writing`}
+                className="group block h-full rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60"
+              >
+                <div className="flex h-full flex-col p-7">
+                  <Odometer
+                    value={PUBLISHED_COUNT}
+                    className="font-display text-5xl font-bold leading-none tracking-tight text-[#DCF87C]"
+                  />
+                  <h3 className="mt-4 text-sm font-semibold text-white/85">Essays published</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/45">
+                    About {TOTAL_READING_MINUTES} minutes of reading in all, on craft and building in the open.
+                  </p>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-5 text-xs font-semibold uppercase tracking-[0.15em] text-white/35 transition-colors group-hover:text-[#DCF87C]">
+                    Read the writing
+                    <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
+                      -&gt;
+                    </span>
+                  </span>
+                </div>
+              </Link>
+            </SpotlightCard>
           </Reveal>
         </div>
       </section>
