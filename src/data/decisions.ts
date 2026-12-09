@@ -185,6 +185,45 @@ export const DECISIONS: readonly Decision[] = [
       'Every such piece carries the plumbing to read its state back out of the URL on mount and keep the two in step as it changes — a quiet tax on components that would otherwise just hold their state and forget it.',
     evidence: { label: 'The answers, each addressable', to: '/answers' },
   },
+  {
+    id: 'content-as-data',
+    index: '12',
+    area: 'Architecture',
+    chose: 'Content kept as typed data, apart from the views',
+    over: 'Copy baked straight into the components',
+    claim: 'Pages are views; the words live in data.',
+    body:
+      'The real content of the site — the projects, the decisions on this very page, the essays, the now-list, the library catalogue — lives in a set of typed data files, each a single source of truth, separate from the pages that render them. A page is a view over data, not a wall of hardcoded copy, so the same facts can drive a feed, a count, and a detail view at once and never fall out of step. Editing a decision means editing one typed record, not hunting through markup for the place the sentence was pasted.',
+    cost:
+      'A layer of indirection for everything, and a schema to design up front before a word is written; a one-off page would be quicker to throw together as plain markup. The discipline only starts paying back at the scale this site reached.',
+    evidence: { label: 'A component, taken apart', to: '/anatomy' },
+  },
+  {
+    id: 'no-tracking',
+    index: '13',
+    area: 'Honesty',
+    chose: 'No analytics, no tracking, no cookie banner',
+    over: 'Measuring every visit',
+    claim: 'Nobody is counting you here.',
+    body:
+      'The site ships no analytics script, no tag manager, and no cookie banner — because there is no cookie to ask you to consent to. A portfolio does not need to know who read it. The usual tracking buys nothing the work needs and costs plenty quietly: a third-party script on every page, a consent wall in everyone’s way, and a record of a stranger’s visit kept somewhere they never agreed to. The honest signal that the site landed is that someone gets in touch, not that a dashboard fills up.',
+    cost:
+      'No funnel, no heatmap, no idea which page is read most or where a visitor gives up. Every read on what is working rests on the work itself and on what people actually say, never on a number.',
+    evidence: { label: 'How the site is built', to: '/colophon' },
+  },
+  {
+    id: 'self-host-serif',
+    index: '14',
+    area: 'Craft',
+    chose: 'Self-host the one display serif; let body text fall to a system sans',
+    over: 'Loading both faces from a web-font CDN',
+    claim: 'Preload the serif; borrow the system sans.',
+    body:
+      'Fraunces, the display serif, is the one face that has to be exactly right, so it is self-hosted as a subset variable file and preloaded — no third-party request anywhere on the critical path. The body face is named Inter but carries a full system-sans fallback and no web-font download at all, so body copy paints instantly in a close system face for everyone, and the only font the network ever fetches is the one whose exact shapes actually carry the voice. One face earns its bytes; the other borrows what the device already has.',
+    cost:
+      'Body text is not pixel-identical for every visitor — someone without Inter installed reads a near-neighbour system sans instead. That is the deliberate trade: perfect body type everywhere would mean shipping and blocking on a second font the page reads fine without.',
+    evidence: { label: 'Both faces, up close', to: '/specimen' },
+  },
 ]
 
 export const DECISION_COUNT = DECISIONS.length
