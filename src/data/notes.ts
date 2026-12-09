@@ -61,6 +61,65 @@ export const NOTE_TAGS: NoteTag[] = ['Craft', 'Building in the open', 'AI', 'iOS
 
 export const NOTES: Note[] = [
   {
+    slug: 'why-i-build-toys',
+    title: 'Why I build toys',
+    summary:
+      'Most of the things in the playground have no reason to exist. A kalimba, a pinball table, a labyrinth you tip to play. They are not products and they were never going to be. Building them anyway is the most deliberate thing I do.',
+    tag: 'Craft',
+    status: 'published',
+    date: '2026-12-09',
+    plan: [
+      'The toy as the honest unit of practice — no brief, no stakeholder, nowhere to hide',
+      'Why a thing with no reason to exist teaches more than a thing that has to ship',
+      'How the toys feed the real work without ever becoming it',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: 'There is a thumb piano in the playground. Eleven tuned steel tongues drawn in SVG, the lowest one clamped in the middle the way a real kalimba tunes itself, the scale zig-zagging outward from there. You can press a tongue, drag across them to strum, or play the whole thing from the keyboard. Nobody asked for it. It is not a feature of anything, it will never be sold, and if it vanished tomorrow no plan anywhere would change. I built it over an evening because I wanted to find out whether I could make a plucked string sound honest out of nothing but an oscillator and a drawing. That is a toy, and building toys is the most deliberate thing I do.',
+      },
+      {
+        type: 'p',
+        text: 'It is easy to mistake a playground like this for a showcase — a wall of effects put up to prove I can make effects. It is the other way around. The point was never to have them; the point was to build them. Each one started as a question I could not yet answer by sitting still: how does a chaotic pendulum actually move, what makes a gear train mesh without slipping, why does one easing curve feel expensive and another feel cheap. The toy is just the shape the question takes once I decide to answer it with my hands instead of my memory.',
+      },
+      {
+        type: 'quote',
+        text: 'A toy has no brief, no stakeholder, and nowhere to hide. If it is boring, that is on me. If it feels wrong, there is no one else to blame.',
+      },
+      { type: 'h', text: 'The honest unit of practice' },
+      {
+        type: 'p',
+        text: 'Real work is full of places to hide. A feature can be dull and still ship because it was on the roadmap; a screen can feel slightly wrong and survive because fixing it was not worth the argument; a rough edge can hang around for months because the thing around it is valuable enough to carry it. None of that is dishonesty, it is just how shipping works — you are always trading the perfect version against the one that is due. But it means the work is never only a test of craft. It is a test of craft tangled up with deadlines, other people, and what the product can afford.',
+      },
+      {
+        type: 'p',
+        text: 'A toy strips all of that away. There is no brief, so the idea has to be its own justification. There is no stakeholder, so if it is boring the only person who signed off on boring is me. There is nowhere to hide a weak moment behind a strong quarter, because there is no quarter — there is just the thing, finished or not, feeling right or not. That is uncomfortable in exactly the way practice is supposed to be. It is the difference between playing a piece with the sheet music open and playing it from memory with the room listening. The toy is the room.',
+      },
+      { type: 'h', text: 'A thing with no reason to exist' },
+      {
+        type: 'p',
+        text: 'The counter-intuitive part is that the pointlessness is the whole mechanism. When a thing has to ship, you learn exactly as much as shipping requires and then you stop, because stopping is responsible — more learning on the clock is more cost. When a thing has no reason to exist, there is no natural place to stop except the place where it is actually good. So I keep going past the point where a product would have cut me off: past the version that works, into the version that feels like the real object. The labyrinth did not need honest rolling physics to be a maze; I gave it honest physics because a maze that tips wrong is not worth having. The pinball flippers did not need to hand the ball their own swing so a late flick fires it harder; they got it because that is the detail that separates a pinball table from a toy that looks like one.',
+      },
+      {
+        type: 'p',
+        text: 'None of that extra care is visible on a résumé. You cannot put "spent a weekend getting the weight of a steel ball right" on a list of skills. But it is the only way I know to actually acquire the weight of a steel ball as a thing my hands understand, and once they understand it, they keep it. The toy is where I pay the cost of learning something properly, in a place where paying too much is allowed.',
+      },
+      { type: 'h', text: 'How the toys feed the work' },
+      {
+        type: 'p',
+        text: 'The techniques do not stay in the playground. The single-canvas, one-animation-frame discipline that keeps a few hundred heavy pieces from melting a laptop is the same discipline that keeps the real work smooth. The habit of giving every moving thing a calm reduced-motion fallback was learned here first, one toy at a time, until it stopped being a step and became the way I build. The instinct for how long a transition should last before it starts to feel slow — that came from tuning a hundred of them with no one waiting on the result, which is the only condition under which you can afford to tune a hundred of them.',
+      },
+      {
+        type: 'p',
+        text: 'So the toys are not a detour from the work; they are where the work gets its hands trained before it matters. When a real interface needs a moment of motion, I am not reaching for a library and hoping. I am reaching for something I already built from scratch in an evening when the only stakes were my own standards. That is the whole return on building things that have no reason to exist: by the time the thing with a reason to exist arrives, I have already met its hard parts, alone, in a toy, where getting them wrong cost nothing and getting them right cost exactly as much as it needed to.',
+      },
+      {
+        type: 'p',
+        text: 'That is why the playground is not the lightweight corner of this site. It is the workshop. The products are what I ship; the toys are how I stay worth shipping them.',
+      },
+    ],
+  },
+  {
     slug: 'the-names-are-half-the-work',
     title: 'The names are half the work',
     summary:
