@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A new essay: why I build toys',
+    summary:
+      'The writing grows: a Craft piece on why most of the playground has no reason to exist — the toy as the honest unit of practice, with no brief and nowhere to hide, and how the techniques trained on a kalimba or a pinball table feed the real work. About the craft, not any one product.',
+    tag: 'Polish',
+  },
+  {
     title: 'The Status board now reads the day and the writing',
     summary:
       'The live instrument panel grew two tiles: a split-flap that flips the Berlin date over at local midnight with a day-progress meter ticking beneath it, and a counter rolling the published-essay count and total reading minutes into the board. A page about the person and the craft, read off honest live data, not any one product.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'A kalimba you can pluck',
     summary:
       'The African thumb piano, built from scratch as pure SVG: eleven tuned steel tongues, the lowest clamped in the middle the way the real instrument tunes itself, the scale zig-zagging outward. Press a tongue, drag to strum, or play it from the keys. Honest in pitch and timbre, and a plainly joyful thing that belongs to no product.',
-    tag: 'Component',
-  },
-  {
-    title: 'A composer that lands your words',
-    summary:
-      'The reply box every product ships, rebuilt with care: it grows with the text, shows the budget in a ring before you blow it, and lifts each message onto a thread rather than just clearing. The opposite of the Vanish input beside it. Craft, not any one product.',
     tag: 'Component',
   },
 ]
