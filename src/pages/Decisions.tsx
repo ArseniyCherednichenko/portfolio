@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
@@ -12,38 +12,99 @@ import { DECISIONS, DECISION_COUNT, type Decision } from '../data/decisions'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
+// The distinct areas, in first-appearance order, each with its real count —
+// derived from the data so a new decision in a new area shows up here for free.
+const AREAS: readonly { name: string; count: number }[] = (() => {
+  const order: string[] = []
+  const counts = new Map<string, number>()
+  for (const d of DECISIONS) {
+    if (!counts.has(d.area)) order.push(d.area)
+    counts.set(d.area, (counts.get(d.area) ?? 0) + 1)
+  }
+  return order.map((name) => ({ name, count: counts.get(name) ?? 0 }))
+})()
+
+// A horizontal, keyboard-navigable row of area chips above the index. Not a
+// tablist (the index below already owns those roles) — a group of toggles, so
+// the single active filter reads as aria-pressed. One lit accent at a time.
+function AreaFilter({
+  active,
+  onPick,
+  total,
+}: {
+  active: string | null
+  onPick: (area: string | null) => void
+  total: number
+}) {
+  const chip = (isOn: boolean) =>
+    `inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60 ${
+      isOn
+        ? 'border-[#DCF87C]/40 bg-[#DCF87C]/[0.08] text-[#DCF87C]'
+        : 'border-white/10 bg-white/[0.02] text-white/55 hover:border-white/20 hover:text-white/80'
+    }`
+  return (
+    <div role="group" aria-label="Filter decisions by area" className="flex flex-wrap gap-2">
+      <button type="button" onClick={() => onPick(null)} aria-pressed={active === null} className={chip(active === null)}>
+        All
+        <span className={`tabular-nums ${active === null ? 'text-[#DCF87C]/70' : 'text-white/30'}`}>{total}</span>
+      </button>
+      {AREAS.map((a) => {
+        const isOn = active === a.name
+        return (
+          <button
+            key={a.name}
+            type="button"
+            onClick={() => onPick(isOn ? null : a.name)}
+            aria-pressed={isOn}
+            className={chip(isOn)}
+          >
+            {a.name}
+            <span className={`tabular-nums ${isOn ? 'text-[#DCF87C]/70' : 'text-white/30'}`}>{a.count}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 // The index of decisions — a real tablist. A roving focus moves with the arrow
 // keys, Home/End jump to the ends, and the panel to the right is the matching
 // tabpanel. Vertical on every width; it is a list of calls, read top to bottom.
+// It renders whatever filtered slice it is handed (`items`) but always reports
+// the selection back as the call's absolute index, so the area filter can hide
+// rows without the panel, hash, or keyboard nav losing track of the real list.
 function DecisionIndex({
-  decisions,
-  active,
+  items,
+  activeId,
   onSelect,
-  tabId,
+  tabIdFor,
   panelId,
 }: {
-  decisions: readonly Decision[]
-  active: number
-  onSelect: (i: number) => void
-  tabId: (i: number) => string
+  items: readonly Decision[]
+  activeId: string
+  onSelect: (globalIndex: number) => void
+  tabIdFor: (id: string) => string
   panelId: string
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const pos = items.findIndex((d) => d.id === activeId)
 
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
-      const last = decisions.length - 1
-      let next = active
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = active >= last ? 0 : active + 1
-      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = active <= 0 ? last : active - 1
-      else if (e.key === 'Home') next = 0
-      else if (e.key === 'End') next = last
+      if (items.length === 0) return
+      const last = items.length - 1
+      const here = pos < 0 ? 0 : pos
+      let nextPos = here
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextPos = here >= last ? 0 : here + 1
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextPos = here <= 0 ? last : here - 1
+      else if (e.key === 'Home') nextPos = 0
+      else if (e.key === 'End') nextPos = last
       else return
       e.preventDefault()
-      onSelect(next)
-      refs.current[next]?.focus()
+      onSelect(DECISIONS.findIndex((d) => d.id === items[nextPos].id))
+      refs.current[nextPos]?.focus()
     },
-    [active, decisions.length, onSelect],
+    [items, pos, onSelect],
   )
 
   return (
@@ -54,8 +115,8 @@ function DecisionIndex({
       onKeyDown={onKeyDown}
       className="flex flex-col gap-1.5"
     >
-      {decisions.map((d, i) => {
-        const isActive = i === active
+      {items.map((d, i) => {
+        const isActive = d.id === activeId
         return (
           <button
             key={d.id}
@@ -63,11 +124,11 @@ function DecisionIndex({
               refs.current[i] = el
             }}
             role="tab"
-            id={tabId(i)}
+            id={tabIdFor(d.id)}
             aria-selected={isActive}
             aria-controls={isActive ? panelId : undefined}
             tabIndex={isActive ? 0 : -1}
-            onClick={() => onSelect(i)}
+            onClick={() => onSelect(DECISIONS.findIndex((x) => x.id === d.id))}
             className={`group relative flex items-start gap-3 rounded-xl border px-4 py-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60 ${
               isActive
                 ? 'border-[#DCF87C]/30 bg-[#DCF87C]/[0.06]'
@@ -148,9 +209,18 @@ function Fork({ decision, reduce }: { decision: Decision; reduce: boolean | null
 export default function Decisions() {
   const reduce = useReducedMotion()
   const [active, setActive] = useState(0)
+  const [areaFilter, setAreaFilter] = useState<string | null>(null)
   const decision = DECISIONS[active]
   const panelId = 'decision-panel'
-  const tabId = (i: number) => `decision-tab-${DECISIONS[i].id}`
+  const tabIdFor = (id: string) => `decision-tab-${id}`
+
+  // The filtered slice shown in the index + stepped through below. When no area
+  // is picked it is the whole list, so everything else stays unchanged.
+  const visible = useMemo(
+    () => (areaFilter ? DECISIONS.filter((d) => d.area === areaFilter) : DECISIONS),
+    [areaFilter],
+  )
+  const pos = visible.findIndex((d) => d.id === decision.id)
 
   // Open on a deep-link hash (e.g. /decisions#two-faces).
   useEffect(() => {
@@ -167,6 +237,31 @@ export default function Decisions() {
     const id = DECISIONS[i]?.id
     if (id) window.history.replaceState(null, '', `#${id}`)
   }, [])
+
+  // Picking an area narrows the index; if the open call is not in the new slice,
+  // jump the selection to the first call that is, so the panel never shows a
+  // decision the index no longer lists.
+  const pickArea = useCallback(
+    (area: string | null) => {
+      setAreaFilter(area)
+      if (area && decision.area !== area) {
+        const firstInArea = DECISIONS.findIndex((d) => d.area === area)
+        if (firstInArea >= 0) select(firstInArea)
+      }
+    },
+    [decision.area, select],
+  )
+
+  // Prev/Next step through the current (possibly filtered) view, wrapping around.
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      if (visible.length === 0) return
+      const here = pos < 0 ? 0 : pos
+      const nextId = visible[(here + dir + visible.length) % visible.length].id
+      select(DECISIONS.findIndex((d) => d.id === nextId))
+    },
+    [visible, pos, select],
+  )
 
   return (
     <>
@@ -208,15 +303,18 @@ export default function Decisions() {
       <section className="mx-auto w-full max-w-5xl px-6 pb-8">
         <Reveal>
           <div className="grid gap-6 lg:grid-cols-[18rem_1fr]">
-            {/* left: the index of calls */}
+            {/* left: the area filter + the index of calls */}
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <DecisionIndex
-                decisions={DECISIONS}
-                active={active}
-                onSelect={select}
-                tabId={tabId}
-                panelId={panelId}
-              />
+              <AreaFilter active={areaFilter} onPick={pickArea} total={DECISIONS.length} />
+              <div className="mt-4">
+                <DecisionIndex
+                  items={visible}
+                  activeId={decision.id}
+                  onSelect={select}
+                  tabIdFor={tabIdFor}
+                  panelId={panelId}
+                />
+              </div>
             </div>
 
             {/* right: the selected call in full */}
@@ -226,7 +324,7 @@ export default function Decisions() {
                   key={decision.id}
                   id={panelId}
                   role="tabpanel"
-                  aria-labelledby={tabId(active)}
+                  aria-labelledby={tabIdFor(decision.id)}
                   tabIndex={0}
                   initial={reduce ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -279,7 +377,7 @@ export default function Decisions() {
               <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
                 <button
                   type="button"
-                  onClick={() => select((active - 1 + DECISIONS.length) % DECISIONS.length)}
+                  onClick={() => step(-1)}
                   aria-label="Previous decision"
                   className="group inline-flex items-center gap-2 rounded-full border border-white/12 px-4 py-2 text-sm font-semibold text-white/70 outline-none transition-colors hover:border-white/25 hover:text-white focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60"
                 >
@@ -289,13 +387,13 @@ export default function Decisions() {
                   Prev
                 </button>
                 <span className="font-display text-sm font-semibold tabular-nums text-white/40">
-                  <span className="text-[#DCF87C]">{decision.index}</span>
+                  <span className="text-[#DCF87C]">{String(pos < 0 ? 1 : pos + 1).padStart(2, '0')}</span>
                   <span className="px-1.5 text-white/25">/</span>
-                  {String(DECISIONS.length).padStart(2, '0')}
+                  {String(visible.length).padStart(2, '0')}
                 </span>
                 <button
                   type="button"
-                  onClick={() => select((active + 1) % DECISIONS.length)}
+                  onClick={() => step(1)}
                   aria-label="Next decision"
                   className="group inline-flex items-center gap-2 rounded-full border border-white/12 px-4 py-2 text-sm font-semibold text-white/70 outline-none transition-colors hover:border-white/25 hover:text-white focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60"
                 >
@@ -311,8 +409,8 @@ export default function Decisions() {
 
         <Reveal delay={0.05}>
           <p className="mt-5 px-1 text-sm text-white/40">
-            Pick a call, or step through with the arrow keys. Deep-linkable — every decision has its
-            own anchor.
+            Filter by the kind of call, pick one, or step through with the arrow keys. Deep-linkable
+            &mdash; every decision has its own anchor.
           </p>
         </Reveal>
       </section>
