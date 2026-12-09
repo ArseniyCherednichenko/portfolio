@@ -34,9 +34,9 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
-    title: 'The Decisions page grew: three more calls',
+    title: 'The Decisions page: fourteen calls, now filterable',
     summary:
-      'The honest trade-offs page now runs to eleven real calls made building this site — strict TypeScript over loose types, keyboard and screen-reader parity over mouse-first, and state you can link to over state that vanishes on reload. A prev/next stepper and a count that ticks up on arrival make the longer list easy to walk. Judgement, not any one product.',
+      'The honest trade-offs page grew to fourteen real calls made building this site — content kept as data not baked into views, no analytics or tracking of any kind, and self-hosting only the display serif while body text borrows a system sans. An area filter above the index narrows the growing list by the kind of call, with live per-area counts. Judgement, not any one product.',
     tag: 'Polish',
   },
   {
