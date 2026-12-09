@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The Status board now reads the day and the writing',
+    summary:
+      'The live instrument panel grew two tiles: a split-flap that flips the Berlin date over at local midnight with a day-progress meter ticking beneath it, and a counter rolling the published-essay count and total reading minutes into the board. A page about the person and the craft, read off honest live data, not any one product.',
+    tag: 'Polish',
+  },
+  {
     title: 'The Decisions page: fourteen calls, now filterable',
     summary:
       'The honest trade-offs page grew to fourteen real calls made building this site — content kept as data not baked into views, no analytics or tracking of any kind, and self-hosting only the display serif while body text borrows a system sans. An area filter above the index narrows the growing list by the kind of call, with live per-area counts. Judgement, not any one product.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'A composer that lands your words',
     summary:
       'The reply box every product ships, rebuilt with care: it grows with the text, shows the budget in a ring before you blow it, and lifts each message onto a thread rather than just clearing. The opposite of the Vanish input beside it. Craft, not any one product.',
-    tag: 'Component',
-  },
-  {
-    title: 'A LiteBrite you can light up',
-    summary:
-      'The backlit peg toy, rebuilt as a board you compose on: pick a bulb, press the holes, and the panel glows wherever you have been. The one drawing toy here that is additive and in colour — pure DOM, drag to paint, fully keyboardable. A step back toward the physical things the site is made of, not one more product.',
     tag: 'Component',
   },
 ]
