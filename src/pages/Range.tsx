@@ -15,10 +15,81 @@ import { ProjectLinks } from '../components/ProjectLinks'
 import { Aurora } from '../components/Aurora'
 import { useContact } from '../components/ContactDialog'
 import { Seo } from '../components/Seo'
-import { DISCIPLINES, DISCIPLINE_COUNT } from '../data/disciplines'
+import { DISCIPLINES, DISCIPLINE_COUNT, getOverlap } from '../data/disciplines'
 import { getProjectsForDiscipline } from '../data/projects'
 
 const EASE = [0.16, 1, 0.3, 1] as const
+
+// WHERE THEY MEET — the overlaps of the active discipline, in prose. The web
+// above shows the topology (which nodes are wired); this says, honestly, what
+// each of those edges *is* in the real work. Keyed to the shared `active`
+// selection so it re-plays as the explorer and the web change, and tinted in
+// both disciplines' accents so a meeting reads as a meeting of two colours.
+// Reduced motion collapses the stagger to a plain swap.
+function OverlapPanel({ active }: { active: number }) {
+  const reduce = useReducedMotion()
+  const d = DISCIPLINES[active]
+  const meetings = d.related
+    .map((rid) => {
+      const r = DISCIPLINES.find((x) => x.id === rid)
+      const note = r ? getOverlap(d.id, r.id) : undefined
+      return r && note ? { r, note } : null
+    })
+    .filter((m): m is { r: (typeof DISCIPLINES)[number]; note: string } => Boolean(m))
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={d.id}
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
+        transition={{ duration: 0.4, ease: EASE }}
+        className="grid gap-4 sm:grid-cols-2"
+      >
+        {meetings.map((m, i) => (
+          <motion.div
+            key={m.r.id}
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: EASE, delay: 0.06 + i * 0.07 }}
+            className="rounded-2xl border border-white/10 bg-white/[0.02] p-6"
+          >
+            {/* The two disciplines as tinted nodes joined by a gradient line —
+                the meeting drawn, not just described. */}
+            <div className="flex items-center gap-3">
+              <span className="flex items-center gap-2">
+                <span
+                  aria-hidden
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: d.accent }}
+                />
+                <span className="text-xs font-semibold text-white/60">{d.tag}</span>
+              </span>
+              <span
+                aria-hidden
+                className="h-px flex-1"
+                style={{ background: `linear-gradient(to right, ${d.accent}, ${m.r.accent})` }}
+              />
+              <Link
+                to={`/range/${m.r.id}`}
+                className="flex items-center gap-2 transition-opacity hover:opacity-80"
+              >
+                <span className="text-xs font-semibold text-white/80">{m.r.tag}</span>
+                <span
+                  aria-hidden
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: m.r.accent }}
+                />
+              </Link>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-white/60">{m.note}</p>
+          </motion.div>
+        ))}
+      </motion.div>
+    </AnimatePresence>
+  )
+}
 
 // The detail panel for whichever discipline is selected. Cross-fades and lifts
 // as the selection changes; under reduced motion it swaps instantly.
@@ -284,6 +355,33 @@ export default function Range() {
             <DisciplineWeb disciplines={DISCIPLINES} active={active} onSelect={setActive} />
           </Reveal>
         </div>
+      </section>
+
+      {/* WHERE THEY MEET — the overlaps of the active discipline, in honest
+          prose. The web says which disciplines are wired; this says what each
+          wire is in the real work. Shares the explorer's selection. */}
+      <section className="mx-auto w-full max-w-6xl px-6 pb-24">
+        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <div>
+            <Reveal>
+              <Eyebrow>Where they meet</Eyebrow>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="mt-5 font-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl">
+                The edges, in plain words
+              </h2>
+            </Reveal>
+          </div>
+          <Reveal delay={0.1}>
+            <p className="max-w-sm text-sm leading-relaxed text-white/50">
+              How{' '}
+              <span className="font-semibold text-white/80">{DISCIPLINES[active].tag}</span> actually
+              meets the disciplines next to it — no invented synergy, only the joins the work already
+              has.
+            </p>
+          </Reveal>
+        </div>
+        <OverlapPanel active={active} />
       </section>
 
       {/* THE CONSTANT — a small statement band that ties it together. */}
