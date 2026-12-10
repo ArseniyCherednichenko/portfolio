@@ -542,3 +542,27 @@ export const CHAPTERS: Chapter[] = [
 
 /** Total concrete items across all chapters — a rough measure of ground covered. */
 export const SHIPPED_COUNT = CHAPTERS.reduce((n, c) => n + c.items.length, 0)
+
+/** The log's shape, by kind. Derived straight from CHAPTERS in KIND_ORDER, so
+ * it can never drift from what the chapters actually record: add or move an
+ * item and these counts follow on the next build with nothing to maintain by
+ * hand. This is the count of *log entries* of each kind, not the live library
+ * size (COMPONENT_COUNT) — the honest shape of what the build log documents. */
+export interface KindCount {
+  kind: EntryKind
+  /** How many log items of this kind, across every chapter. */
+  count: number
+  /** Its share of SHIPPED_COUNT, 0..1. */
+  share: number
+}
+
+export const KIND_COUNTS: KindCount[] = KIND_ORDER.map((kind) => {
+  const count = CHAPTERS.reduce(
+    (n, c) => n + c.items.filter((it) => it.kind === kind).length,
+    0,
+  )
+  return { kind, count, share: SHIPPED_COUNT === 0 ? 0 : count / SHIPPED_COUNT }
+}).sort((a, b) => b.count - a.count)
+
+/** How many honest chapters the log is gathered into. */
+export const CHAPTER_COUNT = CHAPTERS.length
