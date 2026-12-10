@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The journey page admits the line was never straight',
+    summary:
+      'A new section glosses the clean spine it draws: one route that morphs between how it felt (a tangled line that loops and doubles back) and how it reads now (a steady rise), sharing a pinned start and now. Pull it between the two readings. An honest shape for learning by building, not any one product.',
+    tag: 'Motion',
+  },
+  {
     title: 'The changelog now shows its own shape',
     summary:
       'An overview sits atop the build log: one proportioned bar of every entry by kind — components, pages, motion, polish, plumbing — derived straight from the chapters so it can never drift, and doubling as a filter that drives the same selection as the tabs. The craft of the site itself, made legible at a glance, not any one product.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'A pinball table you can flick',
     summary:
       'The table-top bagatelle, built from scratch: a ball thrown fast under real gravity, bumpers that kick and score, and two flippers that hand the ball their own swing so a late flick fires it harder. The loud cousin of the Labyrinth — that one is patience, this one is timing. Charge the plunger, work the flippers, keep it off the drain. A plainly physical thing that belongs to no product.',
-    tag: 'Component',
-  },
-  {
-    title: 'A labyrinth you tip to play',
-    summary:
-      'The hand-held wooden maze, built from scratch: a steel ball you steer by leaning the whole board, never by touching it, with honest rolling physics and trap holes that punish a heavy hand. Pointer or arrow keys, a clock and a best time, fully keyboardable. The one toy here you can lose — and a plainly physical thing that belongs to no product.',
     tag: 'Component',
   },
 ]
