@@ -7,9 +7,12 @@ import { GradientText } from '../components/GradientText'
 import { AnimatedCounter } from '../components/AnimatedCounter'
 import { GooeyTabs } from '../components/GooeyTabs'
 import { Threads } from '../components/Threads'
+import { LogShape } from '../components/LogShape'
 import { Seo } from '../components/Seo'
 import {
   CHAPTERS,
+  CHAPTER_COUNT,
+  KIND_COUNTS,
   KIND_META,
   KIND_ORDER,
   SHIPPED_COUNT,
@@ -201,6 +204,23 @@ export default function Changelog() {
           ))}
         </motion.div>
       </header>
+
+      {/* THE SHAPE OF THE LOG — the whole log at a glance, by kind, and a filter
+          in its own right: it drives the same `tab` state the GooeyTabs do, so
+          the overview and the tabs stay two views of one selection. */}
+      <section className="mx-auto w-full max-w-4xl px-6 pb-6 pt-6">
+        <Reveal>
+          <LogShape
+            counts={KIND_COUNTS}
+            total={SHIPPED_COUNT}
+            chapterCount={CHAPTER_COUNT}
+            activeKind={filter}
+            onPick={(kind) =>
+              setTab(kind === null ? 0 : KIND_ORDER.indexOf(kind) + 1)
+            }
+          />
+        </Reveal>
+      </section>
 
       {/* FILTER */}
       <section className="mx-auto w-full max-w-4xl px-6 pb-6 pt-4">
