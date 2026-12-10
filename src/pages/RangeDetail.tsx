@@ -9,7 +9,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { useContact } from '../components/ContactDialog'
 import { DisciplineDemo } from '../components/DisciplineDemo'
 import { ProjectPoster } from '../components/ProjectPoster'
-import { DISCIPLINES, getDiscipline } from '../data/disciplines'
+import { DISCIPLINES, getDiscipline, getOverlap } from '../data/disciplines'
 import { getProjectsForDiscipline } from '../data/projects'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -280,26 +280,47 @@ export default function RangeDetail() {
             </p>
           </Reveal>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {related.map((r, i) => (
-              <Reveal key={r.id} delay={i * 0.06}>
-                <Link
-                  to={`/range/${r.id}`}
-                  className="group block h-full rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-colors hover:bg-white/[0.05]"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      aria-hidden
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: r.accent }}
-                    />
-                    <span className="text-sm font-semibold text-white/80 group-hover:text-white">
+            {related.map((r, i) => {
+              // The honest account of how THIS discipline meets that one — the
+              // reason the "leans on" edge exists, not just the neighbour's lede.
+              const overlap = getOverlap(d.id, r.id)
+              return (
+                <Reveal key={r.id} delay={i * 0.06}>
+                  <Link
+                    to={`/range/${r.id}`}
+                    className="group block h-full rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-colors hover:bg-white/[0.05]"
+                  >
+                    {/* The meeting, drawn as two tinted nodes joined by a line:
+                        this discipline, then the one it leans on. */}
+                    <div className="flex items-center gap-2">
+                      <span
+                        aria-hidden
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: d.accent }}
+                      />
+                      <span
+                        aria-hidden
+                        className="h-px flex-1 origin-left transition-transform duration-500 group-hover:scale-x-110"
+                        style={{
+                          background: `linear-gradient(to right, ${d.accent}, ${r.accent})`,
+                        }}
+                      />
+                      <span
+                        aria-hidden
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: r.accent }}
+                      />
+                    </div>
+                    <p className="mt-4 text-sm font-semibold text-white/80 group-hover:text-white">
                       {r.tag}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-white/50">{r.lede}</p>
-                </Link>
-              </Reveal>
-            ))}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-white/55">
+                      {overlap ?? r.lede}
+                    </p>
+                  </Link>
+                </Reveal>
+              )
+            })}
           </div>
         </section>
       )}
