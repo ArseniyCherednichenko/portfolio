@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The changelog now shows its own shape',
+    summary:
+      'An overview sits atop the build log: one proportioned bar of every entry by kind — components, pages, motion, polish, plumbing — derived straight from the chapters so it can never drift, and doubling as a filter that drives the same selection as the tabs. The craft of the site itself, made legible at a glance, not any one product.',
+    tag: 'Component',
+  },
+  {
     title: 'A new essay: why I build toys',
     summary:
       'The writing grows: a Craft piece on why most of the playground has no reason to exist — the toy as the honest unit of practice, with no brief and nowhere to hide, and how the techniques trained on a kalimba or a pinball table feed the real work. About the craft, not any one product.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'A labyrinth you tip to play',
     summary:
       'The hand-held wooden maze, built from scratch: a steel ball you steer by leaning the whole board, never by touching it, with honest rolling physics and trap holes that punish a heavy hand. Pointer or arrow keys, a clock and a best time, fully keyboardable. The one toy here you can lose — and a plainly physical thing that belongs to no product.',
-    tag: 'Component',
-  },
-  {
-    title: 'A kalimba you can pluck',
-    summary:
-      'The African thumb piano, built from scratch as pure SVG: eleven tuned steel tongues, the lowest clamped in the middle the way the real instrument tunes itself, the scale zig-zagging outward. Press a tongue, drag to strum, or play it from the keys. Honest in pitch and timbre, and a plainly joyful thing that belongs to no product.',
     tag: 'Component',
   },
 ]
