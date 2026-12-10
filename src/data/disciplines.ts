@@ -137,6 +137,55 @@ export const DISCIPLINES: readonly Discipline[] = [
 /** Count for the little "N disciplines, one craft" line. */
 export const DISCIPLINE_COUNT = DISCIPLINES.length
 
+// The honest overlaps — how two disciplines actually meet in the real work.
+// Each line is grounded in a fact the site already states elsewhere (the
+// shared Supabase backend, motion built into the frontend, the curriculum-aware
+// tutor), never an invented synergy. Keyed by a canonical sorted id pair so a
+// lookup is order-independent. The `related` arrays above define which pairs are
+// real; every one of those has an entry here, and nothing claims a connection
+// the topology does not already assert.
+const OVERLAP_ENTRIES: readonly { pair: readonly [string, string]; note: string }[] = [
+  {
+    pair: ['frontend', 'motion'],
+    note: 'Motion lives inside the frontend, not beside it — the same components that render the interface are the ones that animate it.',
+  },
+  {
+    pair: ['backend', 'frontend'],
+    note: 'The surface a person touches is only honest if it reflects the data underneath — the frontend reads the same source the backend guards.',
+  },
+  {
+    pair: ['backend', 'ios'],
+    note: 'The Guided iOS app and the web read one shared Supabase backend, so the two never drift on what a student sees.',
+  },
+  {
+    pair: ['frontend', 'ios'],
+    note: 'Web and native solve the same product in two idioms — one way of thinking about interface, honoured to each platform.',
+  },
+  {
+    pair: ['ai', 'backend'],
+    note: 'Applied AI leans on the data model — the curriculum context the tutor reasons over lives in the backend, not the prompt.',
+  },
+  {
+    pair: ['ai', 'frontend'],
+    note: 'A model only reaches a student through the interface — what to ask and what to withhold is a frontend decision as much as a model one.',
+  },
+]
+
+/** Canonical key for an unordered discipline pair. */
+function overlapKey(a: string, b: string): string {
+  return [a, b].sort().join('+')
+}
+
+const OVERLAPS: ReadonlyMap<string, string> = new Map(
+  OVERLAP_ENTRIES.map((e) => [overlapKey(e.pair[0], e.pair[1]), e.note]),
+)
+
+/** The honest one-line account of how two disciplines meet, order-independent.
+ * Returns undefined for a pair that is not a real, asserted relationship. */
+export function getOverlap(a: string, b: string): string | undefined {
+  return OVERLAPS.get(overlapKey(a, b))
+}
+
 /** Look up a discipline and its position by id, for the /range/:id detail
  * pages and their prev/next pager. Returns undefined for an unknown id. */
 export function getDiscipline(
