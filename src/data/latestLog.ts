@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The range now says how its disciplines meet',
+    summary:
+      'The five disciplines were drawn as a web; now the site says what each connection is. An honest overlaps table (motion inside the frontend, the iOS app and web on one shared backend, the tutor reaching a student only through the interface) feeds the detail pages\' "leans on" cards and a new "Where they meet" section on the range overview. No invented synergy, only the joins the work already has.',
+    tag: 'Polish',
+  },
+  {
     title: 'The journey page admits the line was never straight',
     summary:
       'A new section glosses the clean spine it draws: one route that morphs between how it felt (a tangled line that loops and doubles back) and how it reads now (a steady rise), sharing a pinned start and now. Pull it between the two readings. An honest shape for learning by building, not any one product.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The writing grows: a Craft piece on why every component here is built from scratch over installing a UI kit — the understanding and the taste a kit quietly makes for you, and when I would still reach for one. About the craft, not any one product.',
     tag: 'Polish',
-  },
-  {
-    title: 'A pinball table you can flick',
-    summary:
-      'The table-top bagatelle, built from scratch: a ball thrown fast under real gravity, bumpers that kick and score, and two flippers that hand the ball their own swing so a late flick fires it harder. The loud cousin of the Labyrinth — that one is patience, this one is timing. Charge the plunger, work the flippers, keep it off the drain. A plainly physical thing that belongs to no product.',
-    tag: 'Component',
   },
 ]
