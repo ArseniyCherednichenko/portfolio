@@ -6,6 +6,7 @@ import { GradientText } from '../components/GradientText'
 import { SpotlightCard } from '../components/SpotlightCard'
 import { AnimatedCounter } from '../components/AnimatedCounter'
 import { JourneyPath, type JourneyStep } from '../components/JourneyPath'
+import { WanderingPath } from '../components/WanderingPath'
 import { Seo } from '../components/Seo'
 import { EMAIL } from '../data/contact'
 import { COMPONENT_COUNT, PAGE_COUNT } from '../data/stats'
@@ -185,6 +186,35 @@ export default function Journey() {
       {/* THE PATH */}
       <section className="mx-auto w-full max-w-4xl px-6 py-20 sm:py-28">
         <JourneyPath steps={STEPS} />
+      </section>
+
+      {/* THE HONEST SHAPE — a gloss on the clean spine just drawn. The path reads
+          as a tidy rise only looking back; in the moment it was detours, dead
+          ends and restarts. WanderingPath says that structurally by morphing the
+          one line between how it felt and how it reads now, sharing a pinned
+          start and now. No data, no claim — a drawn metaphor for the long tail
+          of rebuilds the rest of the site already shows. */}
+      <section className="mx-auto w-full max-w-4xl px-6 pb-20 pt-4">
+        <Reveal>
+          <Eyebrow>The honest shape</Eyebrow>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h2 className="mt-5 max-w-2xl font-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl">
+            The line looks clean. It <GradientText>wasn&rsquo;t.</GradientText>
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/55">
+            Drawn from here the path reads as a steady rise. It never felt like
+            one. Learning by building means doubling back, dead ends, and starting
+            the same thing over until it holds &mdash; the straight line is only
+            visible looking back. Same start, same now; pull the middle between
+            the two readings.
+          </p>
+        </Reveal>
+        <Reveal delay={0.14}>
+          <WanderingPath className="mt-9" />
+        </Reveal>
       </section>
 
       {/* THROUGH-LINES — the constants that run the whole length of the path.
