@@ -39,6 +39,14 @@ export interface Discipline {
   /** Other discipline ids this one genuinely leans on, for cross-linking the
    * detail pages. Honest structural relationships, not invented ones. */
   related: readonly string[]
+  /** An honest self-assessment of how settled I am in this discipline. Not a
+   * metric or a rating — a stance, drawn straight from the body copy's own
+   * admissions (iOS is explicitly the one still being learned; motion and
+   * frontend are the home turf). This is the counterweight to a CV that flattens
+   * five disciplines into one confident line: a map of where I actually stand. */
+  stance: 'home' | 'fluent' | 'learning'
+  /** The honest sentence behind the stance — why it sits where it does. */
+  footing: string
 }
 
 export const DISCIPLINES: readonly Discipline[] = [
@@ -59,6 +67,9 @@ export const DISCIPLINES: readonly Discipline[] = [
     accent: '#DCF87C',
     throughLine: 'Sweat the states nobody documents — the empty, the loading, the just-tapped.',
     related: ['motion', 'backend'],
+    stance: 'home',
+    footing:
+      'This is the ground I stand on. Most of what I ship is the surface, and I have the most hours here by far.',
   },
   {
     id: 'ios',
@@ -77,6 +88,9 @@ export const DISCIPLINES: readonly Discipline[] = [
     accent: '#8CC2FF',
     throughLine: 'The platform conventions you only notice when they are missing.',
     related: ['backend', 'frontend'],
+    stance: 'learning',
+    footing:
+      'The newest of the five. I learned SwiftUI properly rather than porting web habits, and I am still getting fluent in the platform details that make an app feel at home.',
   },
   {
     id: 'backend',
@@ -95,6 +109,9 @@ export const DISCIPLINES: readonly Discipline[] = [
     accent: '#7EE0C8',
     throughLine: 'Invisible when it goes well — the difference between a demo and something people rely on.',
     related: ['ios', 'ai'],
+    stance: 'fluent',
+    footing:
+      'I can build the data layer a product actually needs — shared, authed, honest — without pretending it is my specialism.',
   },
   {
     id: 'ai',
@@ -113,6 +130,9 @@ export const DISCIPLINES: readonly Discipline[] = [
     accent: '#C4A5FF',
     throughLine: 'Restraint as a feature — knowing when to withhold the answer so the understanding is earned.',
     related: ['backend', 'frontend'],
+    stance: 'fluent',
+    footing:
+      'My confidence here is on the product side: what to ask and what to withhold. The model is not the hard part — the restraint is.',
   },
   {
     id: 'motion',
@@ -131,6 +151,9 @@ export const DISCIPLINES: readonly Discipline[] = [
     accent: '#FF9FB2',
     throughLine: 'The things people feel but cannot name — typography, timing, the spacing between things.',
     related: ['frontend'],
+    stance: 'home',
+    footing:
+      'My deepest craft and my open workbench. If a technique lands on this site, I can reach for it in real work without a library doing the thinking.',
   },
 ] as const
 
@@ -185,6 +208,39 @@ const OVERLAPS: ReadonlyMap<string, string> = new Map(
 export function getOverlap(a: string, b: string): string | undefined {
   return OVERLAPS.get(overlapKey(a, b))
 }
+
+export type Stance = Discipline['stance']
+
+/** The honest footing ladder, ordered from most-settled to newest. Each rung is
+ * a self-assessment band, not a score: `label` names the band, `blurb` says what
+ * sitting in it honestly means. The rungs are derived-at-read against DISCIPLINES
+ * so the groups can never drift from the per-discipline `stance` values. */
+export const STANCE_META: readonly { id: Stance; label: string; blurb: string }[] = [
+  { id: 'home', label: 'Home ground', blurb: 'Where I have the most hours, and the most taste.' },
+  { id: 'fluent', label: 'Fluent', blurb: 'I can carry real work here without pretending it is my specialism.' },
+  { id: 'learning', label: 'Still learning', blurb: 'Newer to me, and honest about it.' },
+]
+
+/** Group the disciplines by stance, in STANCE_META order, dropping any empty
+ * rung. Derived live from DISCIPLINES so adding or re-rating a discipline needs
+ * no edit here. */
+export function getFootingLadder(): readonly {
+  id: Stance
+  label: string
+  blurb: string
+  disciplines: readonly Discipline[]
+}[] {
+  return STANCE_META.map((s) => ({
+    ...s,
+    disciplines: DISCIPLINES.filter((d) => d.stance === s.id),
+  })).filter((rung) => rung.disciplines.length > 0)
+}
+
+/** Count of disciplines at each stance, for honest at-a-glance copy. */
+export const STANCE_COUNTS: Readonly<Record<Stance, number>> = DISCIPLINES.reduce(
+  (acc, d) => ({ ...acc, [d.stance]: (acc[d.stance] ?? 0) + 1 }),
+  {} as Record<Stance, number>,
+)
 
 /** Look up a discipline and its position by id, for the /range/:id detail
  * pages and their prev/next pager. Returns undefined for an unknown id. */
