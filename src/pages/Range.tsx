@@ -11,11 +11,12 @@ import { MagneticButton } from '../components/MagneticButton'
 import { AnimatedCounter } from '../components/AnimatedCounter'
 import { DisciplineWeb } from '../components/DisciplineWeb'
 import { DisciplineDemo } from '../components/DisciplineDemo'
+import { FootingLadder } from '../components/FootingLadder'
 import { ProjectLinks } from '../components/ProjectLinks'
 import { Aurora } from '../components/Aurora'
 import { useContact } from '../components/ContactDialog'
 import { Seo } from '../components/Seo'
-import { DISCIPLINES, DISCIPLINE_COUNT, getOverlap } from '../data/disciplines'
+import { DISCIPLINES, DISCIPLINE_COUNT, STANCE_COUNTS, getOverlap } from '../data/disciplines'
 import { getProjectsForDiscipline } from '../data/projects'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -382,6 +383,51 @@ export default function Range() {
           </Reveal>
         </div>
         <OverlapPanel active={active} />
+      </section>
+
+      {/* WHERE I STAND — the honest counterweight. The sections above argue the
+          range is real; this one refuses to flatten it into one confident line.
+          The ladder groups the disciplines by how settled I actually am, and
+          shares the explorer's selection, so picking a rung drives the whole
+          page. The line below restates the active discipline's honest footing. */}
+      <section className="mx-auto w-full max-w-6xl px-6 pb-24">
+        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <div>
+            <Reveal>
+              <Eyebrow>Where I stand</Eyebrow>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="mt-5 font-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl">
+                Five disciplines, not level
+              </h2>
+            </Reveal>
+          </div>
+          <Reveal delay={0.1}>
+            <p className="max-w-sm text-sm leading-relaxed text-white/50">
+              A CV flattens all five into one confident line. The honest version:{' '}
+              <span className="font-semibold text-white/80">{STANCE_COUNTS.home}</span> I am most
+              settled in, <span className="font-semibold text-white/80">{STANCE_COUNTS.fluent}</span>{' '}
+              I can carry real work in, and{' '}
+              <span className="font-semibold text-white/80">{STANCE_COUNTS.learning}</span> I am still
+              learning.
+            </p>
+          </Reveal>
+        </div>
+        <FootingLadder active={active} onSelect={setActive} />
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={DISCIPLINES[active].id}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className="mt-7 max-w-2xl border-l-2 pl-5 text-base leading-relaxed text-white/60"
+            style={{ borderColor: DISCIPLINES[active].accent }}
+          >
+            <span className="font-semibold text-white/80">{DISCIPLINES[active].tag}:</span>{' '}
+            {DISCIPLINES[active].footing}
+          </motion.p>
+        </AnimatePresence>
       </section>
 
       {/* THE CONSTANT — a small statement band that ties it together. */}
