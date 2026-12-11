@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The now page says which of it will outlast the date',
+    summary:
+      'A now page is honest because it decays. So a new "What survives the staleness" reading places each current focus, by feel, on a spectrum from true only this stretch to true long past this revision — the open workbench and Guided near the lasting end, the iOS push and school down where the lines expire first. It de-centres Guided by construction: the most decay-proof thing on the page is a practice, not a product. Self-awareness, not any one project.',
+    tag: 'Component',
+  },
+  {
     title: 'The range now says where I actually stand',
     summary:
       'The page argues the five disciplines are real; a new "Where I stand" section refuses to flatten them into one confident line. An honest footing ladder groups them by how settled I am — two home ground, two fluent, one still learning — drawn straight from each discipline\'s own admission, with the rung made visible as pips and wired to the same selection as the rest of the page. Self-awareness, not any one product.',
@@ -79,12 +85,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The Decisions page: fourteen calls, now filterable',
     summary:
       'The honest trade-offs page grew to fourteen real calls made building this site — content kept as data not baked into views, no analytics or tracking of any kind, and self-hosting only the display serif while body text borrows a system sans. An area filter above the index narrows the growing list by the kind of call, with live per-area counts. Judgement, not any one product.',
-    tag: 'Polish',
-  },
-  {
-    title: 'A new essay: the names are half the work',
-    summary:
-      'The writing grows: a Craft piece on naming — why every component here is named for the real thing it is, a linkage after the engineer who drew it, a curve after the problem it solves, and why a vague name is usually a bug you have not found yet. About the craft, not any one product.',
     tag: 'Polish',
   },
 ]
