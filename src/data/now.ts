@@ -16,7 +16,7 @@
 import { COMPONENT_COUNT } from './stats'
 
 /** ISO date (YYYY-MM-DD) the entries below were last revised. */
-export const LAST_UPDATED = '2026-12-08'
+export const LAST_UPDATED = '2026-12-11'
 
 /** Where Arseniy is, for the little dateline under the title. */
 export const LOCATION = 'Berlin'
@@ -41,6 +41,18 @@ export interface NowItem {
   toLabel?: string
   /** Marks an item as a prompt to fill in later, not a current claim. */
   placeholder?: boolean
+  /**
+   * How well this focus survives the page going stale, by feel — 0 means "true
+   * only for this stretch, distrust it first once the date is old", 1 means
+   * "a standing thing that will still be true long past this revision". This is
+   * the now-page's defining honesty made into a reading: a now page is honest
+   * because it decays, so this says, per line, which parts are decay-proof and
+   * which are the first to lie as the snapshot ages. A self-report, not a
+   * tracked figure — the component says so on its face. Placeholders omit it.
+   */
+  staying?: number
+  /** One honest line on WHY this focus lasts, or doesn't. Pairs with `staying`. */
+  stayNote?: string
 }
 
 /**
@@ -118,6 +130,9 @@ export const NOW_ITEMS: readonly NowItem[] = [
     ],
     to: '/work/guided',
     toLabel: 'See the project',
+    staying: 0.82,
+    stayNote:
+      'I co-founded it. This is not a stretch that ends on a date — it will still be here, in some form, when this snapshot is long stale.',
   },
   {
     label: 'Learning',
@@ -127,6 +142,9 @@ export const NOW_ITEMS: readonly NowItem[] = [
       'The web comes easily to me now; the phone is the deliberate stretch. I am learning SwiftUI the slow way — building the real screens, not tutorials — so I understand the layout system and the gesture model rather than fighting them.',
       'The aim is an app that feels made for the platform: the transitions, the touch targets, the quiet conventions a native user never notices until they are missing.',
     ],
+    staying: 0.3,
+    stayNote:
+      'A deliberate push, not a fixture. It ends the day SwiftUI stops being the hard part — then it quietly drops off this page and becomes just a thing I know.',
   },
   {
     label: 'Sharpening',
@@ -138,6 +156,9 @@ export const NOW_ITEMS: readonly NowItem[] = [
     ],
     to: '/playground',
     toLabel: 'Wander the playground',
+    staying: 0.88,
+    stayNote:
+      'The practice, not a project. It predates this stretch by a long way and I expect it to outlast it by years — the most decay-proof line here.',
   },
   {
     label: 'Thinking about',
@@ -149,6 +170,9 @@ export const NOW_ITEMS: readonly NowItem[] = [
     ],
     to: '/craft',
     toLabel: 'Read the craft notes',
+    staying: 0.72,
+    stayNote:
+      'A question, not a task. The specifics will move, but I expect to still be turning this one over long after this snapshot is gone.',
   },
   {
     label: 'Studying',
@@ -160,6 +184,9 @@ export const NOW_ITEMS: readonly NowItem[] = [
     ],
     to: '/about',
     toLabel: 'Read the long story',
+    staying: 0.45,
+    stayNote:
+      'True until I graduate, then gone from this page for good — honestly the line here with the firmest expiry date on it.',
   },
   {
     label: 'Reading',
@@ -168,3 +195,53 @@ export const NOW_ITEMS: readonly NowItem[] = [
     placeholder: true,
   },
 ]
+
+/**
+ * The line between a focus that survives this page going stale and one that is
+ * true only for this stretch. A focus at or above this reading is read as
+ * "lasting"; below it, "passing" — the first lines to distrust once the dateline
+ * is old. Kept as one named constant so the summary count and the per-row tint
+ * can never disagree about where the line sits.
+ */
+export const STAYING_THRESHOLD = 0.6
+
+/** A real focus (never a placeholder) that carries a staying reading. */
+export interface StayingFocus {
+  label: string
+  title: string
+  staying: number
+  stayNote: string
+  /** Derived: at or above the threshold, this focus is read as lasting. */
+  lasting: boolean
+}
+
+/**
+ * The honest "what survives the staleness" reading for the /now page, derived
+ * live from NOW_ITEMS so it can never drift from the focuses themselves. Returns
+ * the real focuses that carry a reading (placeholders and any unrated line are
+ * dropped), ordered most-lasting first, plus the plain counts the summary line
+ * reads out. Nothing is scored or invented here: `staying` is the by-feel value
+ * already written on each item, and `lasting` is only that value compared to the
+ * single shared threshold.
+ */
+export function getStayingReading(): {
+  focuses: StayingFocus[]
+  lasting: number
+  passing: number
+} {
+  const focuses: StayingFocus[] = NOW_ITEMS.filter(
+    (item): item is NowItem & { staying: number; stayNote: string } =>
+      !item.placeholder && typeof item.staying === 'number' && !!item.stayNote,
+  )
+    .map((item) => ({
+      label: item.label,
+      title: item.title,
+      staying: item.staying,
+      stayNote: item.stayNote,
+      lasting: item.staying >= STAYING_THRESHOLD,
+    }))
+    .sort((a, b) => b.staying - a.staying)
+
+  const lasting = focuses.filter((f) => f.lasting).length
+  return { focuses, lasting, passing: focuses.length - lasting }
+}
