@@ -4,9 +4,11 @@ import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
 import { Eyebrow } from '../components/Eyebrow'
 import { SplitText } from '../components/SplitText'
+import { GradientText } from '../components/GradientText'
 import { PullQuote } from '../components/PullQuote'
 import { ScrollReveal } from '../components/ScrollReveal'
 import { Permalink } from '../components/Permalink'
+import { BeliefCost } from '../components/BeliefCost'
 import { Seo } from '../components/Seo'
 import { PRINCIPLES, PRINCIPLE_COUNT } from '../data/principles'
 
@@ -193,6 +195,38 @@ export default function Principles() {
           ))}
         </div>
       </div>
+
+      {/* WHAT EACH BELIEF COSTS — the honest counterweight to the manifesto. A
+          principle only counts if you keep it when it is expensive, so here each
+          belief is set against the real pull on it and how I hold it anyway.
+          Reads the person (self-aware about trade-offs), not any product. */}
+      <section className="mx-auto w-full max-w-5xl px-6 pb-8 pt-16 sm:pt-24">
+        <Reveal>
+          <div className="mx-auto max-w-2xl text-center">
+            <Eyebrow>The cost</Eyebrow>
+            <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
+              What each belief <GradientText>costs.</GradientText>
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-white/55">
+              A principle is only real if you keep it when it is expensive. Here is
+              the honest pull against each one — the force that makes it hard to
+              hold — and how I hold it anyway.
+            </p>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <BeliefCost
+            className="mt-12"
+            items={PRINCIPLES.map((p) => ({
+              id: p.id,
+              n: p.n,
+              title: p.title,
+              pull: p.pull,
+              hold: p.hold,
+            }))}
+          />
+        </Reveal>
+      </section>
 
       {/* CLOSE — the manifesto's own last word, pulled out as an editorial
           quote that sets itself under the scroll. His line, not a project. */}
