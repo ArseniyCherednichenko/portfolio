@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The range now says where I actually stand',
+    summary:
+      'The page argues the five disciplines are real; a new "Where I stand" section refuses to flatten them into one confident line. An honest footing ladder groups them by how settled I am — two home ground, two fluent, one still learning — drawn straight from each discipline\'s own admission, with the rung made visible as pips and wired to the same selection as the rest of the page. Self-awareness, not any one product.',
+    tag: 'Component',
+  },
+  {
     title: 'The principles page admits what each one costs',
     summary:
       'The manifesto states eight beliefs; a new section says the harder thing — a principle only counts if you keep it when it is expensive. Pick a belief to read the honest pull against it (ship vs sweat, breadth vs depth, build-by-hand vs speed) and how I hold it anyway. Self-awareness about trade-offs, not any one product.',
@@ -80,17 +86,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The writing grows: a Craft piece on naming — why every component here is named for the real thing it is, a linkage after the engineer who drew it, a curve after the problem it solves, and why a vague name is usually a bug you have not found yet. About the craft, not any one product.',
     tag: 'Polish',
-  },
-  {
-    title: 'A new essay: the discipline of one accent',
-    summary:
-      'The writing grows: a Craft piece on why the whole site is near-black, off-white, and one lime green — and why spending that colour everywhere would make it worthless. Restraint as the rule that keeps it calm. About the craft, not any one product.',
-    tag: 'Polish',
-  },
-  {
-    title: 'A Mancala board you can play',
-    summary:
-      'The oldest board game there is, rebuilt from scratch — and the Playground\'s first two-sided game of position, where everything else is a thing you act on alone. Sow a cup of seeds counter-clockwise, land in your store to move again, land in an empty cup to capture across the board. Play the simple greedy opponent or a friend. Enforced by one honest rule set that can\'t cheat.',
-    tag: 'Component',
   },
 ]
