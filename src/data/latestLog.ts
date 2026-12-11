@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The principles page admits what each one costs',
+    summary:
+      'The manifesto states eight beliefs; a new section says the harder thing — a principle only counts if you keep it when it is expensive. Pick a belief to read the honest pull against it (ship vs sweat, breadth vs depth, build-by-hand vs speed) and how I hold it anyway. Self-awareness about trade-offs, not any one product.',
+    tag: 'Component',
+  },
+  {
     title: 'The range now says how its disciplines meet',
     summary:
       'The five disciplines were drawn as a web; now the site says what each connection is. An honest overlaps table (motion inside the frontend, the iOS app and web on one shared backend, the tutor reaching a student only through the interface) feeds the detail pages\' "leans on" cards and a new "Where they meet" section on the range overview. No invented synergy, only the joins the work already has.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The oldest board game there is, rebuilt from scratch — and the Playground\'s first two-sided game of position, where everything else is a thing you act on alone. Sow a cup of seeds counter-clockwise, land in your store to move again, land in an empty cup to capture across the board. Play the simple greedy opponent or a friend. Enforced by one honest rule set that can\'t cheat.',
     tag: 'Component',
-  },
-  {
-    title: 'A new essay: no kit, every piece by hand',
-    summary:
-      'The writing grows: a Craft piece on why every component here is built from scratch over installing a UI kit — the understanding and the taste a kit quietly makes for you, and when I would still reach for one. About the craft, not any one product.',
-    tag: 'Polish',
   },
 ]
