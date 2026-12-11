@@ -9,6 +9,7 @@ import { ShinyText } from '../components/ShinyText'
 import { Ribbons } from '../components/Ribbons'
 import { DayArc } from '../components/DayArc'
 import { AttentionBar } from '../components/AttentionBar'
+import { StayingPower } from '../components/StayingPower'
 import { FocusRotator } from '../components/FocusRotator'
 import { Modal } from '../components/Modal'
 import { Seo } from '../components/Seo'
@@ -304,6 +305,27 @@ export default function Now() {
           </div>
         )}
       </Modal>
+
+      {/* WHAT SURVIVES THE STALENESS — the honest companion to the grid. The
+          dateline up top admits the page decays; this says, line by line, which
+          focuses are decay-proof and which are true only for this stretch. It
+          reads the same NOW_ITEMS, so it de-centres Guided by construction: the
+          most durable thing on the page is a practice, not a product. */}
+      <section className="mx-auto w-full max-w-4xl px-6 py-8">
+        <Reveal>
+          <Eyebrow>The honest part of a dated page</Eyebrow>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h2 className="mt-5 max-w-xl font-display text-2xl font-semibold leading-snug tracking-tight text-white/85 sm:text-3xl">
+            Which of these outlast the date.
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="mt-7">
+            <StayingPower />
+          </div>
+        </Reveal>
+      </section>
 
       {/* CLOSING */}
       <section className="mx-auto w-full max-w-4xl px-6 py-16">
