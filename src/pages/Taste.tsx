@@ -8,6 +8,7 @@ import { SplitText } from '../components/SplitText'
 import { Reveal } from '../components/Reveal'
 import { Squares } from '../components/Squares'
 import { DetailStack } from '../components/DetailStack'
+import { TasteBlind, type BlindRound } from '../components/TasteBlind'
 import { useContact } from '../components/ContactDialog'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -656,6 +657,49 @@ export default function Taste() {
   const { open: openContact } = useContact()
   const [mode, setMode] = useState<Mode>('considered')
 
+  // The blind test reuses the live demos above as its specimens — no new
+  // claims, no new art. Each note is the same care the grid describes, said in
+  // one line. Deliberately a varied five: an action, an empty screen, a figure,
+  // a control, a moment in time. The field demo is left out on purpose: it
+  // carries a DOM id already rendered in the grid.
+  const blindRounds: BlindRound[] = [
+    {
+      id: 'button',
+      title: 'The button',
+      note: 'Weight, a radius, a hover that lifts and a focus ring you can actually find — the same action, now worth reaching for.',
+      plain: <PlainButton />,
+      considered: <ConsideredButton reduce={reduce} />,
+    },
+    {
+      id: 'empty',
+      title: 'The empty state',
+      note: 'An empty screen is the best chance to reassure someone and point them at the next step — not a flat grey line that reads as a dead end.',
+      plain: <PlainEmpty />,
+      considered: <ConsideredEmpty reduce={reduce} />,
+    },
+    {
+      id: 'number',
+      title: 'The number',
+      note: 'Tabular figures that hold still, thousands grouped, the currency stepped back, and a label so you know what you are reading before you read the digits.',
+      plain: <PlainNumber />,
+      considered: <ConsideredNumber />,
+    },
+    {
+      id: 'toggle',
+      title: 'The toggle',
+      note: 'A bare checkbox tells you nothing about what it did. A switch that springs over, colours to the accent and says in words what is now on is a small moment of certainty.',
+      plain: <PlainToggle />,
+      considered: <ConsideredToggle reduce={reduce} />,
+    },
+    {
+      id: 'date',
+      title: 'The timestamp',
+      note: 'A machine timestamp makes a person do the arithmetic. "Two hours ago" is read at a glance, with the exact time kept right beneath it for when precision actually matters.',
+      plain: <PlainDate />,
+      considered: <ConsideredDate />,
+    },
+  ]
+
   return (
     <>
       <Seo
@@ -805,6 +849,24 @@ export default function Taste() {
           plain={<PlainSave />}
           considered={<ConsideredSave reduce={reduce} />}
         />
+      </section>
+
+      {/* THE BLIND TEST — now without the labels. */}
+      <section className="mx-auto w-full max-w-4xl px-6 py-10">
+        <Reveal>
+          <div className="mb-7 max-w-2xl">
+            <p className="font-display text-2xl font-semibold leading-snug tracking-tight text-white/85 sm:text-[2rem]">
+              But can you <GradientText>feel it</GradientText> with the labels off?
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-white/55">
+              Easy to nod along when a switch tells you which side had the care. So here it is the
+              other way round: two versions, no labels, no order you can trust. Commit to the one that
+              feels more considered — then see whether your gut matched the version that actually
+              shipped.
+            </p>
+          </div>
+          <TasteBlind rounds={blindRounds} />
+        </Reveal>
       </section>
 
       {/* THE STACK — considered is never one switch. */}
