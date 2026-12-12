@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Reveal } from '../components/Reveal'
@@ -24,6 +24,7 @@ const SECTIONS: SectionLink[] = [
   { id: 'button', label: 'The button' },
   { id: 'field', label: 'The field' },
   { id: 'data', label: 'The data' },
+  { id: 'toggle', label: 'The toggle' },
   { id: 'done', label: 'The done' },
 ]
 
@@ -514,6 +515,142 @@ function DoneSpecimen() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Specimen 5 — the toggle, and the rollback almost nobody draws       */
+/* ------------------------------------------------------------------ */
+
+// A switch that commits the UI the instant you touch it — the optimistic bet
+// every snappy interface makes — and then has to live with the answer. When the
+// save succeeds the bet was free. When it fails, the state nobody designs is the
+// honest rollback: the control puts itself back the way it was and says so,
+// rather than lying that the change stuck. You pick the outcome so both paths are
+// drivable, because the failure path is the whole point.
+
+type Outcome = 'succeeds' | 'fails'
+type TogglePhase = 'idle' | 'pending' | 'rolledback'
+
+const OUTCOMES: ReadonlyArray<{ value: Outcome; label: string }> = [
+  { value: 'succeeds', label: 'Save succeeds' },
+  { value: 'fails', label: 'Save fails' },
+]
+
+function ToggleSpecimen() {
+  const reduce = useReducedMotion()
+  const [outcome, setOutcome] = useState<Outcome>('succeeds')
+  const [on, setOn] = useState(false) // the shown value — committed optimistically
+  const [phase, setPhase] = useState<TogglePhase>('idle')
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const labelId = useId()
+
+  // Never leave a timer running past unmount.
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current) }, [])
+
+  function flip() {
+    if (phase === 'pending') return // one request in flight at a time
+    if (timer.current) clearTimeout(timer.current)
+    const prev = on
+    setOn(!prev) // optimistic: the UI commits now, before the server has spoken
+    setPhase('pending')
+    timer.current = setTimeout(() => {
+      if (outcome === 'succeeds') {
+        setPhase('idle') // the bet paid off; nothing has to move
+      } else {
+        setOn(prev) // the honest rollback — back to exactly where we were
+        setPhase('rolledback')
+      }
+    }, reduce ? 420 : 900)
+  }
+
+  const status =
+    phase === 'pending'
+      ? 'Saving your choice'
+      : phase === 'rolledback'
+        ? "That didn't save — put back the way it was"
+        : on
+          ? 'Notifications on'
+          : 'Notifications off'
+
+  return (
+    <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <span className="text-sm font-semibold text-white/50">What the server does</span>
+        <Segmented
+          options={OUTCOMES}
+          value={outcome}
+          onChange={(v) => {
+            setOutcome(v)
+            setPhase('idle')
+          }}
+          label="Choose whether the save succeeds or fails"
+          idBase="toggle-outcome"
+        />
+      </div>
+
+      <div className="flex items-center gap-5">
+        {/* The switch itself — a real toggle you drive */}
+        <button
+          type="button"
+          role="switch"
+          aria-checked={on}
+          aria-labelledby={labelId}
+          aria-busy={phase === 'pending'}
+          onClick={flip}
+          className="relative inline-flex h-10 w-[4.5rem] shrink-0 items-center rounded-full border border-white/10 p-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] focus-visible:ring-[#DCF87C]/70"
+          style={{ backgroundColor: on ? LIME : 'rgba(255,255,255,0.08)' }}
+        >
+          {/* a quiet pending ring, so the optimistic flip still admits it is unsettled */}
+          <AnimatePresence>
+            {phase === 'pending' && !reduce && (
+              <motion.span
+                className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-[#DCF87C]/50"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: [0.2, 0.7, 0.2] }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.1, ease: 'easeInOut', repeat: Infinity }}
+                aria-hidden
+              />
+            )}
+          </AnimatePresence>
+          <motion.span
+            layout
+            className="relative z-10 h-8 w-8 rounded-full bg-[#0A0A0A] shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+            style={{ marginLeft: on ? 'auto' : 0 }}
+            transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 34 }}
+          />
+        </button>
+
+        <div className="min-w-0">
+          <span id={labelId} className="block text-base font-semibold text-white/90">
+            Email notifications
+          </span>
+          <div className="mt-1 h-5" aria-live="polite">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={status}
+                className={`block text-sm ${phase === 'rolledback' ? 'text-[#F4A896]' : 'text-white/45'}`}
+                initial={reduce ? false : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.2 }}
+              >
+                {status}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+
+      <p className="mt-8 text-[0.95rem] leading-relaxed text-white/60">
+        The flip is instant &mdash; the control trusts the save will land, because waiting on a spinner for a one-bit
+        change feels broken. That optimism is cheap when it is right. When it is wrong, the state most work skips is this
+        one: the switch slides back to exactly where it was and says plainly that the change did not stick, rather than
+        sitting in a lie. A quiet ring marks the in-flight moment so the bet is never hidden. Under reduced motion the
+        knob and the message settle at once &mdash; still honest, just without the travel.
+      </p>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 
 const SPECIMENS: ReadonlyArray<{
   id: string
@@ -544,8 +681,15 @@ const SPECIMENS: ReadonlyArray<{
     render: () => <DataSpecimen />,
   },
   {
-    id: 'done',
+    id: 'toggle',
     num: '04',
+    title: 'The rollback almost nobody draws',
+    lede: 'A switch that commits the instant you touch it, then has to live with the answer. Pick what the server does and drive both paths — the free win, and the honest put-it-back when the optimistic bet loses.',
+    render: () => <ToggleSpecimen />,
+  },
+  {
+    id: 'done',
+    num: '05',
     title: 'Confirm it where it happened',
     lede: 'The smallest state of all, and the easiest to fumble. Success belongs on the control you pressed, not in a banner somewhere else.',
     render: () => <DoneSpecimen />,
@@ -581,9 +725,9 @@ export default function States() {
           className="mt-7 max-w-xl text-lg leading-relaxed text-white/55"
         >
           A control is designed when its default is drawn, and finished only when every one of its other states is too
-          &mdash; the hover, the focus ring, the press, the wait, the empty, the error, the done. The gap between fine and
-          finished is almost always in the states nobody thinks to draw. Here are four, each a live thing you can drive,
-          each with the plain reason it matters.
+          &mdash; the hover, the focus ring, the press, the wait, the empty, the error, the rollback, the done. The gap
+          between fine and finished is almost always in the states nobody thinks to draw. Here are five, each a live thing
+          you can drive, each with the plain reason it matters.
         </motion.p>
         <motion.p
           initial={{ opacity: 0, y: 24 }}
