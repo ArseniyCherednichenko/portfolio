@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The taste page turns the labels off and tests you',
+    summary:
+      'The page proved its thesis with one switch, then let you rebuild the care choice by choice. Now it takes the labels away: two unmarked versions of the same small interface, no order you can trust, and you have to commit a gut call for which feels more considered before anything is revealed. Then it names the one that shipped, shows the honest note behind the delta, and keeps a tally of how often your eye matched mine. A new kind of instrument — the measured gap between a visitor and me, not a spectrum to drag. About the craft, not any one product.',
+    tag: 'Component',
+  },
+  {
     title: 'The taste page lets you build the care back',
     summary:
       'The page proved its thesis with one switch — plain on the left, considered on the right. But considered is never one decision, so a new instrument takes the humble button and lets you rebuild it choice by choice: weight and shape, the accent fill, a hint of depth, the hover lift, the press, a keyboard focus ring, the easing curve. Each is wired straight into one live button; tick them in any order and watch the care accrue, or strip them off and feel which one you miss. About the craft, not any one product.',
@@ -80,17 +86,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'An overview sits atop the build log: one proportioned bar of every entry by kind — components, pages, motion, polish, plumbing — derived straight from the chapters so it can never drift, and doubling as a filter that drives the same selection as the tabs. The craft of the site itself, made legible at a glance, not any one product.',
     tag: 'Component',
-  },
-  {
-    title: 'A new essay: why I build toys',
-    summary:
-      'The writing grows: a Craft piece on why most of the playground has no reason to exist — the toy as the honest unit of practice, with no brief and nowhere to hide, and how the techniques trained on a kalimba or a pinball table feed the real work. About the craft, not any one product.',
-    tag: 'Polish',
-  },
-  {
-    title: 'The Status board now reads the day and the writing',
-    summary:
-      'The live instrument panel grew two tiles: a split-flap that flips the Berlin date over at local midnight with a day-progress meter ticking beneath it, and a counter rolling the published-essay count and total reading minutes into the board. A page about the person and the craft, read off honest live data, not any one product.',
-    tag: 'Polish',
   },
 ]
