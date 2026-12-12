@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The states page draws the rollback nobody designs',
+    summary:
+      'The tour of interface states most work ships as an afterthought grew a fifth live specimen: an optimistic toggle that commits the instant you touch it, then has to live with the answer. Pick what the server does and drive both paths — the free win, and the state almost everyone skips, the honest rollback that slides the switch back to exactly where it was and admits the change did not stick rather than sitting in a lie. About the fabric under all the work, not any one product.',
+    tag: 'Component',
+  },
+  {
     title: 'The now page says which of it will outlast the date',
     summary:
       'A now page is honest because it decays. So a new "What survives the staleness" reading places each current focus, by feel, on a spectrum from true only this stretch to true long past this revision — the open workbench and Guided near the lasting end, the iOS push and school down where the lines expire first. It de-centres Guided by construction: the most decay-proof thing on the page is a practice, not a product. Self-awareness, not any one project.',
