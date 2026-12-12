@@ -7,6 +7,7 @@ import { GradientText } from '../components/GradientText'
 import { SplitText } from '../components/SplitText'
 import { Reveal } from '../components/Reveal'
 import { Squares } from '../components/Squares'
+import { DetailStack } from '../components/DetailStack'
 import { useContact } from '../components/ContactDialog'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -804,6 +805,24 @@ export default function Taste() {
           plain={<PlainSave />}
           considered={<ConsideredSave reduce={reduce} />}
         />
+      </section>
+
+      {/* THE STACK — considered is never one switch. */}
+      <section className="mx-auto w-full max-w-4xl px-6 py-10">
+        <Reveal>
+          <div className="mb-7 max-w-2xl">
+            <p className="font-display text-2xl font-semibold leading-snug tracking-tight text-white/85 sm:text-[2rem]">
+              But <GradientText>considered is never one switch.</GradientText>
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-white/55">
+              The toggle above makes the delta look like a single decision. It is not. Take the first
+              demo — the button — and build it back from nothing. Each choice below is cheap on its
+              own and wired straight into the button; tick them in any order and watch the care
+              accrue, or strip them off and feel exactly which one you miss.
+            </p>
+          </div>
+          <DetailStack />
+        </Reveal>
       </section>
 
       {/* CLOSING */}
