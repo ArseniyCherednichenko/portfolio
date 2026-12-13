@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The craft page lets you hold the easing curve still',
+    summary:
+      'The motion notes already play the signature curve at speed; a new companion demo stops it and hands you the play head. Stand anywhere in the move and read the gap between the clock and the output — the lesson you just felt, now a number: at a fifth of the time, the eased distance is already three-quarters done. The first scrubbable instrument on the site, a new kind alongside the spectrums, and honest by construction — the curve is the real cubic-bezier this whole site is built on, no invented metric. About the craft, not any one product.',
+    tag: 'Motion',
+  },
+  {
     title: 'The taste page turns the labels off and tests you',
     summary:
       'The page proved its thesis with one switch, then let you rebuild the care choice by choice. Now it takes the labels away: two unmarked versions of the same small interface, no order you can trust, and you have to commit a gut call for which feels more considered before anything is revealed. Then it names the one that shipped, shows the honest note behind the delta, and keeps a tally of how often your eye matched mine. A new kind of instrument — the measured gap between a visitor and me, not a spectrum to drag. About the craft, not any one product.',
