@@ -9,6 +9,7 @@ import { SegmentedControl } from '../components/SegmentedControl'
 import { Threads } from '../components/Threads'
 import { Copy } from '../components/Copy'
 import { HoverIndex, type HoverIndexItem } from '../components/HoverIndex'
+import { FactMark } from '../components/FactMark'
 import { useToast } from '../components/Toast'
 import { useBerlinTime } from '../hooks/useBerlinTime'
 import { Seo } from '../components/Seo'
@@ -255,6 +256,27 @@ export default function Bio() {
               </div>
             </SpotlightCard>
           </div>
+        </Reveal>
+      </section>
+
+      {/* THE MARK — the fast facts, drawn as a generative fingerprint */}
+      <section className="mx-auto w-full max-w-4xl px-6 py-8">
+        <Reveal>
+          <div className="flex items-baseline justify-between gap-4">
+            <Eyebrow>The mark</Eyebrow>
+            <span className="text-xs uppercase tracking-[0.22em] text-white/35">Derived, not random</span>
+          </div>
+          <p className="mt-3 max-w-xl text-lg leading-relaxed text-white/60">
+            The same facts, drawn as a shape. A small proof that the page is honest all the way down —
+            the glyph is computed from the text above, so it cannot say anything the facts do not.
+          </p>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <SpotlightCard className="mt-6">
+            <div className="p-6 sm:p-8">
+              <FactMark facts={FAST_FACTS.map((f) => ({ label: f.label, value: f.value }))} />
+            </div>
+          </SpotlightCard>
         </Reveal>
       </section>
 
