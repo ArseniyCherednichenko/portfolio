@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The bio page draws itself from its own facts',
+    summary:
+      'The fast facts are a copyable list; now they are also a shape. A new mark takes the same lines — name, city, role, the build, the stack, the two channels — and hashes each into a fixed point on a ring, then draws a closed glyph through them. The first generative instrument tied to the person rather than to abstract art, and honest by construction: there is no randomness anywhere in it, so reloading the page returns the exact same fingerprint, and toggling a fact off always reshapes it the same way. A proof the page is honest all the way down. About the person, not any one product.',
+    tag: 'Component',
+  },
+  {
     title: 'The craft page lets you hold the easing curve still',
     summary:
       'The motion notes already play the signature curve at speed; a new companion demo stops it and hands you the play head. Stand anywhere in the move and read the gap between the clock and the output — the lesson you just felt, now a number: at a fifth of the time, the eased distance is already three-quarters done. The first scrubbable instrument on the site, a new kind alongside the spectrums, and honest by construction — the curve is the real cubic-bezier this whole site is built on, no invented metric. About the craft, not any one product.',
@@ -80,17 +86,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The five disciplines were drawn as a web; now the site says what each connection is. An honest overlaps table (motion inside the frontend, the iOS app and web on one shared backend, the tutor reaching a student only through the interface) feeds the detail pages\' "leans on" cards and a new "Where they meet" section on the range overview. No invented synergy, only the joins the work already has.',
     tag: 'Polish',
-  },
-  {
-    title: 'The journey page admits the line was never straight',
-    summary:
-      'A new section glosses the clean spine it draws: one route that morphs between how it felt (a tangled line that loops and doubles back) and how it reads now (a steady rise), sharing a pinned start and now. Pull it between the two readings. An honest shape for learning by building, not any one product.',
-    tag: 'Motion',
-  },
-  {
-    title: 'The changelog now shows its own shape',
-    summary:
-      'An overview sits atop the build log: one proportioned bar of every entry by kind — components, pages, motion, polish, plumbing — derived straight from the chapters so it can never drift, and doubling as a filter that drives the same selection as the tabs. The craft of the site itself, made legible at a glance, not any one product.',
-    tag: 'Component',
   },
 ]
