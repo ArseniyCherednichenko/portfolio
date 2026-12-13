@@ -9,6 +9,7 @@ import { CompareSlider } from '../components/CompareSlider'
 import { Permalink } from '../components/Permalink'
 import { SectionNav, type SectionLink } from '../components/SectionNav'
 import { TracingBeam } from '../components/TracingBeam'
+import { EasingScrub } from '../components/EasingScrub'
 import { Seo } from '../components/Seo'
 import { COMPONENT_COUNT } from '../data/stats'
 
@@ -21,6 +22,7 @@ const LIME = '#DCF87C'
 // long inner pages already are, de-centering nothing in particular.
 const SECTIONS: SectionLink[] = [
   { id: 'easing', label: 'Easing' },
+  { id: 'scrub', label: 'Scrub' },
   { id: 'springs', label: 'Spring' },
   { id: 'stagger', label: 'Stagger' },
   { id: 'reduced-motion', label: 'Reduced' },
@@ -408,7 +410,7 @@ export default function Craft() {
     <>
       <Seo
         title="On motion"
-        description="Notes on interface motion — five small, playable demonstrations of the craft behind the animation on this site: easing, springs, stagger, respecting reduced motion, and structure before surface."
+        description="Notes on interface motion — small, playable demonstrations of the craft behind the animation on this site: easing (played at speed and held still to scrub), springs, stagger, respecting reduced motion, and structure before surface."
       />
       <SectionNav sections={SECTIONS} />
       <div className="mx-auto w-full max-w-4xl px-6 py-24 sm:py-32">
@@ -464,8 +466,18 @@ export default function Craft() {
           </Demo>
 
           <Demo
-            id="springs"
+            id="scrub"
             n="02"
+            title="The curve, held still"
+            claim="The demo above plays the curve at speed; this one stops it. Take the play head anywhere in the move and read the gap between the clock and the output — the lesson felt a moment ago, now a number. Time runs even; the eased distance does not. The curve is the real one this whole site is built on."
+            controls={null}
+          >
+            <EasingScrub />
+          </Demo>
+
+          <Demo
+            id="springs"
+            n="03"
             title="Spring, not snap"
             claim="Real things have weight. When an element returns to rest, a spring carries a little of that physics — it overshoots and settles — where a fixed tween just arrives. Drag the tile and feel both."
             controls={null}
@@ -475,7 +487,7 @@ export default function Craft() {
 
           <Demo
             id="stagger"
-            n="03"
+            n="04"
             title="Stagger guides the eye"
             claim="When a group of things appears all at once, the eye has nowhere to land. Offset each one by a beat and you hand the viewer an order to read them in. The group stops feeling dumped and starts feeling composed."
             controls={null}
@@ -485,7 +497,7 @@ export default function Craft() {
 
           <Demo
             id="reduced-motion"
-            n="04"
+            n="05"
             title="Respect the still"
             claim="Motion is a choice, and not everyone wants it. Every effect on this site has a calm path for anyone who asks their system to reduce motion — nothing essential lives in the animation. You can stand in both here."
             controls={null}
@@ -495,7 +507,7 @@ export default function Craft() {
 
           <Demo
             id="structure"
-            n="05"
+            n="06"
             title="Structure, then surface"
             claim="Nothing here is styled into existence. The layout is right first — the frame, the order, the spacing — and only then does the finish go on: type, colour, a little motion. Slide the seam and trade one for the other; the bones underneath are the same."
             controls={null}
