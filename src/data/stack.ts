@@ -146,3 +146,141 @@ export const STACK_LAYERS: readonly StackLayer[] = [
 /** How many layers the cross-section has — for the little "N layers, one pair
  * of hands" line on the page. */
 export const STACK_LAYER_COUNT = STACK_LAYERS.length
+
+// ─────────────────────────────────────────────────────────────────────────────
+// THE TRACE: a single request, followed end to end.
+//
+// The cross-section above is the still anatomy; this is the same stack with the
+// blood moving. A real read request starts at the surface a person touches,
+// descends through each layer to the data, turns around once at the foundation,
+// and the answer rises back up the same spine. Following it hop by hop is the
+// most literal possible argument for why owning the whole stack matters: the
+// seams only stay invisible because one pair of hands shaped every handoff.
+//
+// HONESTY: every hop is a truthful account of how this kind of product actually
+// works — React/SwiftUI on the surface, a deep-linkable route, a Supabase
+// session with a row-level policy, Postgres reading (not inventing) the row,
+// and an optimistic client reconciling the real answer. No metric, no latency
+// number, no invented endpoint. The point the page keeps making — one backend,
+// two surfaces — is made STRUCTURALLY here: the web and native traces differ
+// ONLY at the endpoints; the contract and data hops are the exact same objects
+// in both, so the shared middle is shared in the data too, not just the copy.
+
+export type TracePhase = 'down' | 'turn' | 'up'
+
+export interface TraceHop {
+  /** Matches a StackLayer id, so the hop borrows that layer's name + accent. */
+  layerId: string
+  /** Descending to the data, turning at the foundation, or rising back up. */
+  phase: TracePhase
+  /** A short step name, e.g. "The request crosses the contract". */
+  label: string
+  /** One honest line on what happens at this hop. No metrics. */
+  detail: string
+}
+
+// The contract and data hops — identical for every surface, because there is
+// only ever one backend. Defined once and spread into each surface's trace so
+// the shared middle is literally shared, not copied.
+const CONTRACT_DOWN: TraceHop = {
+  layerId: 'api',
+  phase: 'down',
+  label: 'The request crosses the contract',
+  detail:
+    'Supabase attaches the signed-in session, and a row-level policy decides — per row, not per page — whether this person is even allowed to ask.',
+}
+
+const DATA_TURN: TraceHop = {
+  layerId: 'data',
+  phase: 'turn',
+  label: 'Postgres answers once',
+  detail:
+    'The query runs against the one relational model every surface shares. The row is read, never invented — this is the single source of truth the whole product rests on.',
+}
+
+const CONTRACT_UP: TraceHop = {
+  layerId: 'api',
+  phase: 'up',
+  label: 'Only the cleared rows come back',
+  detail:
+    'The contract returns exactly what the policy allowed, in the shape that was asked for. Nothing the person may not see ever leaves the boundary.',
+}
+
+export interface TraceSurface {
+  /** Stable id for the toggle and selection state. */
+  id: 'web' | 'native'
+  /** The label on the surface toggle. */
+  name: string
+  /** One line framing what this surface is, shown under the toggle. */
+  note: string
+  /** The round trip, surface-first: down to the data, turn, back up. */
+  hops: readonly TraceHop[]
+}
+
+// Two surfaces, one spine. The web trace runs through the client-logic layer
+// (routing, state); the native trace reaches the shared backend through its own
+// surface. The api + data hops are the SAME three objects in both.
+export const STACK_TRACE: readonly TraceSurface[] = [
+  {
+    id: 'web',
+    name: 'Web',
+    note: 'React on the surface, a deep-linkable route underneath.',
+    hops: [
+      {
+        layerId: 'interface',
+        phase: 'down',
+        label: 'You touch the surface',
+        detail:
+          'React captures the interaction and shows an optimistic, loading state at once — the surface never freezes while it waits for an answer.',
+      },
+      {
+        layerId: 'logic',
+        phase: 'down',
+        label: 'The client decides what it needs',
+        detail:
+          'React Router has already resolved the URL to a real address, so the client knows exactly which slice of data this view is asking for.',
+      },
+      CONTRACT_DOWN,
+      DATA_TURN,
+      CONTRACT_UP,
+      {
+        layerId: 'logic',
+        phase: 'up',
+        label: 'The client reconciles',
+        detail:
+          'The real answer replaces the optimistic guess. If they disagree, the UI corrects itself rather than holding a comfortable lie.',
+      },
+      {
+        layerId: 'interface',
+        phase: 'up',
+        label: 'The surface tells the truth',
+        detail:
+          'The loading state resolves into the real content. What you see now matches the store exactly — the round trip is closed.',
+      },
+    ],
+  },
+  {
+    id: 'native',
+    name: 'Native iOS',
+    note: 'A SwiftUI surface onto the exact same backend.',
+    hops: [
+      {
+        layerId: 'native',
+        phase: 'down',
+        label: 'You touch the phone',
+        detail:
+          'SwiftUI captures the gesture and shows its own optimistic, loading state — a second surface, with the same refusal to freeze while it waits.',
+      },
+      CONTRACT_DOWN,
+      DATA_TURN,
+      CONTRACT_UP,
+      {
+        layerId: 'native',
+        phase: 'up',
+        label: 'The phone shows the same truth',
+        detail:
+          'The SwiftUI view settles from the very answer the web received. The two surfaces never drift, because they just read one backend — that is the whole point.',
+      },
+    ],
+  },
+] as const
