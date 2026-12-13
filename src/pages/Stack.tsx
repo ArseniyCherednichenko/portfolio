@@ -8,6 +8,7 @@ import { SplitText } from '../components/SplitText'
 import { MagneticButton } from '../components/MagneticButton'
 import { Aurora } from '../components/Aurora'
 import { useContact } from '../components/ContactDialog'
+import { RequestTrace } from '../components/RequestTrace'
 import { Seo } from '../components/Seo'
 import { STACK_LAYERS, STACK_LAYER_COUNT, type StackLayer } from '../data/stack'
 
@@ -257,6 +258,28 @@ export default function Stack() {
               ))}
             </div>
           </div>
+        </Reveal>
+      </section>
+
+      {/* THE TRACE — the still anatomy above, now with the blood moving. One
+          read request followed hop by hop from the surface to the data and back,
+          with the web and native surfaces sharing the same contract and data. */}
+      <section className="mx-auto w-full max-w-4xl px-6 py-16">
+        <Reveal>
+          <div className="mb-7 flex flex-col gap-3">
+            <Eyebrow>The trace</Eyebrow>
+            <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl">
+              Follow one request <GradientText>end to end.</GradientText>
+            </h2>
+            <p className="max-w-2xl text-base leading-relaxed text-white/55">
+              The cross-section is the still anatomy. This is the same stack with the blood moving:
+              a single read request, down through each layer to the data, turning once at the
+              foundation, and the answer rising back up the spine. Switch the surface to see the
+              one thing this page keeps claiming — the web and the phone differ only at the top; the
+              contract and the data they share are the very same hops.
+            </p>
+          </div>
+          <RequestTrace />
         </Reveal>
       </section>
 
