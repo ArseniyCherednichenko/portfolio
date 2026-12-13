@@ -195,6 +195,10 @@ export function RequestTrace() {
 
   const phaseWord =
     hop.phase === 'down' ? 'Descending' : hop.phase === 'up' ? 'Rising back' : 'At the foundation'
+  // A cleaner movement clause for the spoken announcement, so it never reads
+  // "at the foundation at the Data layer".
+  const srMove =
+    hop.phase === 'down' ? 'descending to' : hop.phase === 'up' ? 'rising back to' : 'reading'
 
   const captionId = `${baseId}-caption`
 
@@ -376,8 +380,8 @@ export function RequestTrace() {
 
       {/* Announce the current hop for assistive tech, without visual noise. */}
       <p className="sr-only" aria-live="polite" id={captionId}>
-        Step {step + 1} of {hops.length}, {phaseWord.toLowerCase()} at the {hopLayer.name} layer:{' '}
-        {hop.label}. {hop.detail}
+        Step {step + 1} of {hops.length}, {srMove} the {hopLayer.name} layer: {hop.label}.{' '}
+        {hop.detail}
       </p>
     </div>
   )
