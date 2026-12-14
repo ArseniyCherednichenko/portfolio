@@ -61,6 +61,60 @@ type Command = {
   run: () => void
 }
 
+// The site's pages, as a single data table — the one place the palette learns
+// what pages exist. Each row is a route plus its search metadata (the hint shown
+// on the row, and keywords folded into the fuzzy match). Keeping this as data,
+// rather than inline command objects buried in a hook, lets the dev-time guard
+// in Palette cross-check it against the sitemap index (data/contents, the
+// maintained source of truth for what pages exist) so a newly-added page can
+// never quietly fall out of reach of Cmd+K again — which is exactly how /stack
+// and /states had drifted out of the palette while living in the index.
+type PageCommand = { id: string; label: string; hint?: string; keywords?: string; to: string }
+
+const PAGES: PageCommand[] = [
+  { id: 'home', label: 'Home', hint: '/', keywords: 'start landing', to: '/' },
+  { id: 'start', label: 'Start here', hint: 'where to begin', keywords: 'start here begin guide orientation new first time where to go paths hiring craft quick wander welcome introduction', to: '/start' },
+  { id: 'work', label: 'Work', hint: 'all projects', keywords: 'projects portfolio case studies', to: '/work' },
+  { id: 'range', label: 'The range', hint: 'disciplines I work across', keywords: 'range disciplines frontend ios backend applied ai motion skills capabilities multi disciplinary full stack breadth', to: '/range' },
+  { id: 'stack', label: 'The stack', hint: 'one product in cross-section', keywords: 'stack architecture layers interface client logic api data layer native app backend supabase postgres cross section systems view range anatomy of a product frontend ios one backend two surfaces request trace spine', to: '/stack' },
+  { id: 'about', label: 'About', hint: 'story, path', keywords: 'bio story timeline principles', to: '/about' },
+  { id: 'journey', label: 'The way here', hint: 'the path, not a resume', keywords: 'journey path way here story arc through line how i got here biography timeline waypoints milestones learning building berlin guided student in the open career trajectory', to: '/journey' },
+  { id: 'now', label: 'Now', hint: 'current focus', keywords: 'now current focus building learning today snapshot status', to: '/now' },
+  { id: 'status', label: 'Status', hint: 'the live state of things', keywords: 'status live now present berlin time clock nixie word clock presence awake building resting instrument panel dashboard board latest components count pulse heartbeat ticking real time', to: '/status' },
+  { id: 'berlin', label: 'From Berlin', hint: 'the place, live', keywords: 'berlin germany location where city home place local time clock sky skyline night day timezone cet from desk map daylight', to: '/berlin' },
+  { id: 'uses', label: 'Uses', hint: 'the setup', keywords: 'uses setup gear tools daily drivers desk machine editor terminal browser stack environment what i use dev setup', to: '/uses' },
+  { id: 'toolkit', label: 'Toolkit', hint: 'tools and stack', keywords: 'tools stack skills tech react typescript swift supabase', to: '/toolkit' },
+  { id: 'playground', label: 'Playground', hint: 'experiments', keywords: 'motion experiments demos', to: '/playground' },
+  { id: 'collections', label: 'Collections', hint: 'curated favourites', keywords: 'collections curated favourites favorites picks shortlist taste editor picks best of start here guided tour playground highlights grouped themed what to see first', to: '/collections' },
+  { id: 'reel', label: 'The reel', hint: 'a full-screen showreel', keywords: 'reel showreel scenes cinematic full screen motion manifesto craft point of view backdrops sequence', to: '/reel' },
+  { id: 'studio', label: 'The studio', hint: 'make a generative poster', keywords: 'studio generative poster art canvas seed motif palette bloom flow rings download png export make create take away shareable seeded random', to: '/studio' },
+  { id: 'writing', label: 'Writing', hint: 'notes, in progress', keywords: 'writing notes blog essays journal articles thoughts', to: '/writing' },
+  { id: 'contact-page', label: 'Contact', hint: 'reach me', keywords: 'contact email hire reach availability', to: '/contact' },
+  { id: 'colophon', label: 'Colophon', hint: 'how it is built', keywords: 'colophon stack build source open source craft typography fonts', to: '/colophon' },
+  { id: 'thanks', label: 'With thanks', hint: 'the open-source shoulders', keywords: 'thanks credits acknowledgements acknowledgments colophon dependencies open source react router framer motion tailwind vite typescript fraunces inter react bits 21st dev inspiration standing on shoulders libraries licence license', to: '/thanks' },
+  { id: 'principles', label: 'Principles', hint: 'the manifesto', keywords: 'principles manifesto beliefs values ethos philosophy how i build craft process convictions statement rules', to: '/principles' },
+  { id: 'answers', label: 'Answers', hint: 'questions people ask', keywords: 'answers faq questions about who what ask frequently help', to: '/answers' },
+  { id: 'craft', label: 'On motion', hint: 'notes on craft, playable', keywords: 'craft motion animation easing spring stagger reduced motion interactive demos notes principles', to: '/craft' },
+  { id: 'anatomy', label: 'Anatomy', hint: 'read the source', keywords: 'anatomy source code read the source component internals verbatim raw real code how it works demo beside code made not assembled open source magnetic tilt reveal counter gradient text specimen dissect under the hood', to: '/anatomy' },
+  { id: 'process', label: 'In the making', hint: 'the method, as a loop', keywords: 'process method making how the work gets made loop pipeline understand sketch prototype build refine ship stages steps workflow way of working craft repeatable', to: '/process' },
+  { id: 'decisions', label: 'Decisions', hint: 'the trade-offs behind the site', keywords: 'decisions calls trade-offs tradeoffs judgement judgment choices chose over alternative why reason cost forks picked this not that honest craft taste reasoning', to: '/decisions' },
+  { id: 'taste', label: 'Taste', hint: 'plain vs considered', keywords: 'taste details polish craft difference plain considered before after care design judgement small moments button empty state number field interface quality', to: '/taste' },
+  { id: 'states', label: 'States', hint: 'the states work forgets', keywords: 'states interface ui hover focus press active loading empty error done disabled success specimens micro states edge cases feedback forms buttons fields toggles the states most work forgets afterthought', to: '/states' },
+  { id: 'design', label: 'Design language', hint: 'the style guide', keywords: 'design language style guide system palette colours colors tokens type typography fraunces inter scale motion easing swatch hex copy', to: '/design' },
+  { id: 'specimen', label: 'Type specimen', hint: 'the type, in your hands', keywords: 'type specimen typography fraunces inter variable font axis weight optical size opsz wght glyphs alphabet scale letters tester', to: '/specimen' },
+  { id: 'resume', label: 'Résumé', hint: 'one-page CV, printable', keywords: 'resume cv curriculum vitae print pdf download experience hire', to: '/resume' },
+  { id: 'bio', label: 'Bio', hint: 'the short version, copyable', keywords: 'bio biography about short version press kit introduce introduction copy paste blurb byline speaker fast facts who is arseniy', to: '/bio' },
+  { id: 'terminal', label: 'Terminal', hint: 'drive the site by typing', keywords: 'terminal shell command line console type cli bash prompt play interactive', to: '/terminal' },
+  { id: 'changelog', label: 'Changelog', hint: 'the build log', keywords: 'changelog build log history releases updates commits shipped open source what changed', to: '/changelog' },
+  { id: 'contents', label: 'Index', hint: 'every page in one place', keywords: 'index contents sitemap map directory all pages everything table of contents overview', to: '/contents' },
+  { id: 'atlas', label: 'Atlas', hint: 'the site as a constellation', keywords: 'atlas map constellation graph network nodes sitemap shape structure visual index force directed stars galaxy overview', to: '/atlas' },
+  { id: 'arcade', label: 'The arcade', hint: 'games, built by hand', keywords: 'arcade games play fun simon lights out mastermind minesweeper nonogram tic tac toe slide puzzle 2048 peg solitaire puzzle logic deduction recall built from scratch no engine interactive toys', to: '/arcade' },
+  { id: 'wander', label: 'Wander', hint: 'a random page, dealt', keywords: 'wander random shuffle surprise me serendipity discover explore roam lucky dip deck lose the map chance', to: '/wander' },
+  { id: 'library', label: 'The library', hint: 'every component, catalogued', keywords: 'library components catalogue catalog gallery parts made by hand ui kit built no template list showcase', to: '/library' },
+  { id: 'numbers', label: 'By the numbers', hint: 'the site, counted', keywords: 'numbers stats statistics metrics measured counts data dashboard breakdown charts bars components pages made by hand', to: '/numbers' },
+  { id: 'keyboard', label: 'Keyboard', hint: 'the go-chords, playable', keywords: 'keyboard keys shortcuts chords hotkeys map press play typing navigation go to interactive', to: '/keyboard' },
+]
+
 // --- Recents: a small most-recently-used list persisted per browser. ---
 const RECENT_KEY = 'pf:cmdk:recent'
 const RECENT_MAX = 5
@@ -155,48 +209,34 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
     c.run()
   }, [])
 
+  // Dev-only drift guard. Every page in the sitemap index (data/contents — the
+  // maintained source of truth for what pages the site has) should be reachable
+  // from the palette; if one isn't, warn loudly in development so the omission
+  // is caught at the keyboard, not by a visitor who can't find a page. This is
+  // the safety net that would have flagged /stack and /states the day they were
+  // added. Stripped from production builds (the branch folds away when DEV).
+  useEffect(() => {
+    if (!import.meta.env.DEV) return
+    const reachable = new Set(PAGES.map((p) => p.to))
+    const missing = ALL_CONTENT_ENTRIES.filter((e) => !reachable.has(e.to)).map((e) => e.to)
+    if (missing.length) {
+      console.warn(
+        `[CommandPalette] ${missing.length} page(s) in the sitemap index have no command — unreachable by Cmd+K: ${missing.join(', ')}`,
+      )
+    }
+  }, [])
+
   const commands = useMemo<Command[]>(() => {
-    const pages: Command[] = [
-      { id: 'home', label: 'Home', group: 'Pages', hint: '/', keywords: 'start landing', run: () => go('/') },
-      { id: 'start', label: 'Start here', group: 'Pages', hint: 'where to begin', keywords: 'start here begin guide orientation new first time where to go paths hiring craft quick wander welcome introduction', run: () => go('/start') },
-      { id: 'work', label: 'Work', group: 'Pages', hint: 'all projects', keywords: 'projects portfolio case studies', run: () => go('/work') },
-      { id: 'range', label: 'The range', group: 'Pages', hint: 'disciplines I work across', keywords: 'range disciplines frontend ios backend applied ai motion skills capabilities multi disciplinary full stack breadth', run: () => go('/range') },
-      { id: 'about', label: 'About', group: 'Pages', hint: 'story, path', keywords: 'bio story timeline principles', run: () => go('/about') },
-      { id: 'journey', label: 'The way here', group: 'Pages', hint: 'the path, not a resume', keywords: 'journey path way here story arc through line how i got here biography timeline waypoints milestones learning building berlin guided student in the open career trajectory', run: () => go('/journey') },
-      { id: 'now', label: 'Now', group: 'Pages', hint: 'current focus', keywords: 'now current focus building learning today snapshot status', run: () => go('/now') },
-      { id: 'status', label: 'Status', group: 'Pages', hint: 'the live state of things', keywords: 'status live now present berlin time clock nixie word clock presence awake building resting instrument panel dashboard board latest components count pulse heartbeat ticking real time', run: () => go('/status') },
-      { id: 'berlin', label: 'From Berlin', group: 'Pages', hint: 'the place, live', keywords: 'berlin germany location where city home place local time clock sky skyline night day timezone cet from desk map', run: () => go('/berlin') },
-      { id: 'uses', label: 'Uses', group: 'Pages', hint: 'the setup', keywords: 'uses setup gear tools daily drivers desk machine editor terminal browser stack environment what i use dev setup', run: () => go('/uses') },
-      { id: 'toolkit', label: 'Toolkit', group: 'Pages', hint: 'tools and stack', keywords: 'tools stack skills tech react typescript swift supabase', run: () => go('/toolkit') },
-      { id: 'playground', label: 'Playground', group: 'Pages', hint: 'experiments', keywords: 'motion experiments demos', run: () => go('/playground') },
-      { id: 'collections', label: 'Collections', group: 'Pages', hint: 'curated favourites', keywords: 'collections curated favourites favorites picks shortlist taste editor picks best of start here guided tour playground highlights grouped themed what to see first', run: () => go('/collections') },
-      { id: 'reel', label: 'The reel', group: 'Pages', hint: 'a full-screen showreel', keywords: 'reel showreel scenes cinematic full screen motion manifesto craft point of view backdrops sequence', run: () => go('/reel') },
-      { id: 'studio', label: 'The studio', group: 'Pages', hint: 'make a generative poster', keywords: 'studio generative poster art canvas seed motif palette bloom flow rings download png export make create take away shareable seeded random', run: () => go('/studio') },
-      { id: 'writing', label: 'Writing', group: 'Pages', hint: 'notes, in progress', keywords: 'writing notes blog essays journal articles thoughts', run: () => go('/writing') },
-      { id: 'contact-page', label: 'Contact', group: 'Pages', hint: 'reach me', keywords: 'contact email hire reach availability', run: () => go('/contact') },
-      { id: 'colophon', label: 'Colophon', group: 'Pages', hint: 'how it is built', keywords: 'colophon stack build source open source craft typography fonts', run: () => go('/colophon') },
-      { id: 'thanks', label: 'With thanks', group: 'Pages', hint: 'the open-source shoulders', keywords: 'thanks credits acknowledgements acknowledgments colophon dependencies open source react router framer motion tailwind vite typescript fraunces inter react bits 21st dev inspiration standing on shoulders libraries licence license', run: () => go('/thanks') },
-      { id: 'principles', label: 'Principles', group: 'Pages', hint: 'the manifesto', keywords: 'principles manifesto beliefs values ethos philosophy how i build craft process convictions statement rules', run: () => go('/principles') },
-      { id: 'answers', label: 'Answers', group: 'Pages', hint: 'questions people ask', keywords: 'answers faq questions about who what ask frequently help', run: () => go('/answers') },
-      { id: 'craft', label: 'On motion', group: 'Pages', hint: 'notes on craft, playable', keywords: 'craft motion animation easing spring stagger reduced motion interactive demos notes principles', run: () => go('/craft') },
-      { id: 'anatomy', label: 'Anatomy', group: 'Pages', hint: 'read the source', keywords: 'anatomy source code read the source component internals verbatim raw real code how it works demo beside code made not assembled open source magnetic tilt reveal counter gradient text specimen dissect under the hood', run: () => go('/anatomy') },
-      { id: 'process', label: 'In the making', group: 'Pages', hint: 'the method, as a loop', keywords: 'process method making how the work gets made loop pipeline understand sketch prototype build refine ship stages steps workflow way of working craft repeatable', run: () => go('/process') },
-      { id: 'decisions', label: 'Decisions', group: 'Pages', hint: 'the trade-offs behind the site', keywords: 'decisions calls trade-offs tradeoffs judgement judgment choices chose over alternative why reason cost forks picked this not that honest craft taste reasoning', run: () => go('/decisions') },
-      { id: 'taste', label: 'Taste', group: 'Pages', hint: 'plain vs considered', keywords: 'taste details polish craft difference plain considered before after care design judgement small moments button empty state number field interface quality', run: () => go('/taste') },
-      { id: 'design', label: 'Design language', group: 'Pages', hint: 'the style guide', keywords: 'design language style guide system palette colours colors tokens type typography fraunces inter scale motion easing swatch hex copy', run: () => go('/design') },
-      { id: 'specimen', label: 'Type specimen', group: 'Pages', hint: 'the type, in your hands', keywords: 'type specimen typography fraunces inter variable font axis weight optical size opsz wght glyphs alphabet scale letters tester', run: () => go('/specimen') },
-      { id: 'resume', label: 'Résumé', group: 'Pages', hint: 'one-page CV, printable', keywords: 'resume cv curriculum vitae print pdf download experience hire', run: () => go('/resume') },
-      { id: 'bio', label: 'Bio', group: 'Pages', hint: 'the short version, copyable', keywords: 'bio biography about short version press kit introduce introduction copy paste blurb byline speaker fast facts who is arseniy', run: () => go('/bio') },
-      { id: 'terminal', label: 'Terminal', group: 'Pages', hint: 'drive the site by typing', keywords: 'terminal shell command line console type cli bash prompt play interactive', run: () => go('/terminal') },
-      { id: 'changelog', label: 'Changelog', group: 'Pages', hint: 'the build log', keywords: 'changelog build log history releases updates commits shipped open source what changed', run: () => go('/changelog') },
-      { id: 'contents', label: 'Index', group: 'Pages', hint: 'every page in one place', keywords: 'index contents sitemap map directory all pages everything table of contents overview', run: () => go('/contents') },
-      { id: 'atlas', label: 'Atlas', group: 'Pages', hint: 'the site as a constellation', keywords: 'atlas map constellation graph network nodes sitemap shape structure visual index force directed stars galaxy overview', run: () => go('/atlas') },
-      { id: 'arcade', label: 'The arcade', group: 'Pages', hint: 'games, built by hand', keywords: 'arcade games play fun simon lights out mastermind minesweeper nonogram tic tac toe slide puzzle 2048 peg solitaire puzzle logic deduction recall built from scratch no engine interactive toys', run: () => go('/arcade') },
-      { id: 'wander', label: 'Wander', group: 'Pages', hint: 'a random page, dealt', keywords: 'wander random shuffle surprise me serendipity discover explore roam lucky dip deck lose the map chance', run: () => go('/wander') },
-      { id: 'library', label: 'The library', group: 'Pages', hint: 'every component, catalogued', keywords: 'library components catalogue catalog gallery parts made by hand ui kit built no template list showcase', run: () => go('/library') },
-      { id: 'numbers', label: 'By the numbers', group: 'Pages', hint: 'the site, counted', keywords: 'numbers stats statistics metrics measured counts data dashboard breakdown charts bars components pages made by hand', run: () => go('/numbers') },
-      { id: 'keyboard', label: 'Keyboard', group: 'Pages', hint: 'the go-chords, playable', keywords: 'keyboard keys shortcuts chords hotkeys map press play typing navigation go to interactive', run: () => go('/keyboard') },
-    ]
+    // Pages come straight from the PAGES data table (the single place the palette
+    // learns what pages exist); the run closure is attached here where `go` lives.
+    const pages: Command[] = PAGES.map((p) => ({
+      id: p.id,
+      label: p.label,
+      group: 'Pages',
+      hint: p.hint,
+      keywords: p.keywords,
+      run: () => go(p.to),
+    }))
 
     // The Playground's five families, each a jump straight to that section from
     // anywhere on the site. The anchors are stable ids the Playground renders,
