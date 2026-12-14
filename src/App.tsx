@@ -18,6 +18,7 @@ const Studio = lazy(() => import('./pages/Studio'))
 const Reel = lazy(() => import('./pages/Reel'))
 const Writing = lazy(() => import('./pages/Writing'))
 const WritingDetail = lazy(() => import('./pages/WritingDetail'))
+const Reading = lazy(() => import('./pages/Reading'))
 const Now = lazy(() => import('./pages/Now'))
 const Uses = lazy(() => import('./pages/Uses'))
 const Toolkit = lazy(() => import('./pages/Toolkit'))
@@ -68,6 +69,7 @@ export default function App() {
         <Route path="reel" element={<Reel />} />
         <Route path="writing" element={<Writing />} />
         <Route path="writing/:slug" element={<WritingDetail />} />
+        <Route path="reading" element={<Reading />} />
         <Route path="now" element={<Now />} />
         <Route path="uses" element={<Uses />} />
         <Route path="toolkit" element={<Toolkit />} />
