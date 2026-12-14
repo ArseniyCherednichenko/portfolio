@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A reading page — the shelf, built in the open',
+    summary:
+      'A new /reading page, the honest companion to now and uses: the handful of real questions the reading circles come first, each linked back to where that thinking already lives on the site, and the specific titles are deliberately still filling — honest open slots, not invented books. It also discharges the old "shelf to fill in" line on the now page into a real destination. About the person, not any one product.',
+    tag: 'Page',
+  },
+  {
     title: 'The command palette can reach every page again',
     summary:
       'Two pages — the stack cross-section and the states tour — had quietly slipped out of Cmd+K: they lived in the index and the nav, but a visitor searching the palette could not find them. Rather than just adding the two rows, the page list now reads from one data table and a development-time guard cross-checks it against the site index, so it warns the moment a new page is unreachable. A fix to the thing that finds everything, with a trip-wire so it can never drift silently again.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The now page says which of it will outlast the date',
     summary:
       'A now page is honest because it decays. So a new "What survives the staleness" reading places each current focus, by feel, on a spectrum from true only this stretch to true long past this revision — the open workbench and Guided near the lasting end, the iOS push and school down where the lines expire first. It de-centres Guided by construction: the most decay-proof thing on the page is a practice, not a product. Self-awareness, not any one project.',
-    tag: 'Component',
-  },
-  {
-    title: 'The range now says where I actually stand',
-    summary:
-      'The page argues the five disciplines are real; a new "Where I stand" section refuses to flatten them into one confident line. An honest footing ladder groups them by how settled I am — two home ground, two fluent, one still learning — drawn straight from each discipline\'s own admission, with the rung made visible as pips and wired to the same selection as the rest of the page. Self-awareness, not any one product.',
     tag: 'Component',
   },
 ]
