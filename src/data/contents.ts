@@ -77,6 +77,7 @@ export const CONTENTS: ContentSection[] = [
     entries: [
       { to: '/principles', title: 'Principles', blurb: 'The manifesto — eight beliefs behind how the work gets made.', chord: 'v' },
       { to: '/writing', title: 'Writing', blurb: 'Notes and essays, honestly still in progress.', chord: 'j' },
+      { to: '/reading', title: 'Reading', blurb: 'The shelf — the questions the reading circles, and the specific titles still filling in the open.' },
       { to: '/answers', title: 'Answers', blurb: 'The questions people ask, answered plainly.', chord: 'q' },
     ],
   },

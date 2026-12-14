@@ -89,6 +89,7 @@ const PAGES: PageCommand[] = [
   { id: 'reel', label: 'The reel', hint: 'a full-screen showreel', keywords: 'reel showreel scenes cinematic full screen motion manifesto craft point of view backdrops sequence', to: '/reel' },
   { id: 'studio', label: 'The studio', hint: 'make a generative poster', keywords: 'studio generative poster art canvas seed motif palette bloom flow rings download png export make create take away shareable seeded random', to: '/studio' },
   { id: 'writing', label: 'Writing', hint: 'notes, in progress', keywords: 'writing notes blog essays journal articles thoughts', to: '/writing' },
+  { id: 'reading', label: 'Reading', hint: 'the shelf', keywords: 'reading shelf books reading list influences currents what i read questions themes bookshelf library reads nownownow companion to fill in honest in progress', to: '/reading' },
   { id: 'contact-page', label: 'Contact', hint: 'reach me', keywords: 'contact email hire reach availability', to: '/contact' },
   { id: 'colophon', label: 'Colophon', hint: 'how it is built', keywords: 'colophon stack build source open source craft typography fonts', to: '/colophon' },
   { id: 'thanks', label: 'With thanks', hint: 'the open-source shoulders', keywords: 'thanks credits acknowledgements acknowledgments colophon dependencies open source react router framer motion tailwind vite typescript fraunces inter react bits 21st dev inspiration standing on shoulders libraries licence license', to: '/thanks' },
