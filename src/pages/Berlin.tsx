@@ -51,6 +51,50 @@ const DAY_MARKS: { label: string; min: number }[] = [
   { label: 'Night', min: 22 * 60 + 30 },
 ]
 
+// Berlin sits at 52.52° N — far enough north that the length of the day swings
+// hard across the year. Nothing below is invented: each month's daylight is
+// computed from the standard astronomical day-length formula (the sunrise
+// equation) for that latitude, using roughly the 15th of the month as a
+// representative date. It leaves out atmospheric refraction and the exact
+// horizon, so it is a close approximation rather than an almanac to the minute.
+const BERLIN_LAT_RAD = (52.52 * Math.PI) / 180
+
+// Day-of-year for ~the 15th of each month (non-leap; the ≈1-day drift sits well
+// inside the approximation already baked in).
+const MONTHS: { name: string; short: string; doy: number }[] = [
+  { name: 'January', short: 'Jan', doy: 15 },
+  { name: 'February', short: 'Feb', doy: 46 },
+  { name: 'March', short: 'Mar', doy: 74 },
+  { name: 'April', short: 'Apr', doy: 105 },
+  { name: 'May', short: 'May', doy: 135 },
+  { name: 'June', short: 'Jun', doy: 166 },
+  { name: 'July', short: 'Jul', doy: 196 },
+  { name: 'August', short: 'Aug', doy: 227 },
+  { name: 'September', short: 'Sep', doy: 258 },
+  { name: 'October', short: 'Oct', doy: 288 },
+  { name: 'November', short: 'Nov', doy: 319 },
+  { name: 'December', short: 'Dec', doy: 349 },
+]
+
+// Hours of daylight for a given day-of-year at Berlin's latitude. Declination
+// from the usual cosine approximation; the hour angle from the sunrise equation.
+function dayLengthHours(doy: number): number {
+  const decl = -23.44 * Math.cos(((2 * Math.PI) / 365) * (doy + 10))
+  const declRad = (decl * Math.PI) / 180
+  const cosH = -Math.tan(BERLIN_LAT_RAD) * Math.tan(declRad)
+  const clamped = Math.max(-1, Math.min(1, cosH))
+  const halfDay = Math.acos(clamped) // half the day's arc, in radians
+  return (2 * halfDay * 24) / (2 * Math.PI)
+}
+
+// "7h 39m" from a fractional hour count, rounding minutes and carrying 60 → +1h.
+function fmtHours(h: number): string {
+  const whole = Math.floor(h)
+  const mins = Math.round((h - whole) * 60)
+  if (mins === 60) return `${whole + 1}h 00m`
+  return `${whole}h ${String(mins).padStart(2, '0')}m`
+}
+
 // "A day over the city" — the playful capstone of the page. The hero scene above
 // follows the real local hour; this lets a visitor run the whole day by hand,
 // scrubbing a second SkylineScene through dawn, day, golden hour and dusk. It
@@ -168,6 +212,97 @@ function DayScrubber() {
             </p>
           </div>
         </div>
+      </Reveal>
+    </section>
+  )
+}
+
+// "The long swing of the year" — a quiet, honest companion to the live hero.
+// The scene upstairs is about *this* hour; this zooms all the way out to the
+// whole year, showing how far the day stretches and shrinks at Berlin's
+// latitude. It is content, not a toy: a read-only daylight ribbon, twelve
+// months of computed day length, with the current month picked out in lime so
+// the page still feels rooted in today.
+function YearLight() {
+  const reduce = useReducedMotion()
+  const { dateLabel } = useBerlinTime()
+  // dateLabel reads like "14 DEC"; the month token drives the highlight.
+  const currentShort = (dateLabel.split(' ')[1] || '').toUpperCase()
+
+  const rows = MONTHS.map((m) => ({ ...m, hours: dayLengthHours(m.doy) }))
+  const longest = rows.reduce((a, b) => (b.hours > a.hours ? b : a))
+  const shortest = rows.reduce((a, b) => (b.hours < a.hours ? b : a))
+  const swing = longest.hours - shortest.hours
+
+  return (
+    <section className="mx-auto w-full max-w-5xl px-6 pb-20 sm:pb-28">
+      <Reveal>
+        <Eyebrow>The long swing of the year</Eyebrow>
+      </Reveal>
+      <Reveal delay={0.05}>
+        <h2 className="mt-4 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          The city keeps very different hours in <GradientText>December and June</GradientText>.
+        </h2>
+      </Reveal>
+      <Reveal delay={0.1}>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/55">
+          Berlin sits at 52.5° north, far enough up that the day stretches and shrinks hard across the
+          year. Around midwinter the light is a short grey window; by midsummer the evening runs on and
+          on — about{' '}
+          <span className="text-white/85">{fmtHours(swing)} more daylight</span> on the longest day
+          than the shortest.
+        </p>
+      </Reveal>
+
+      <Reveal delay={0.14}>
+        <div className="mt-10 space-y-2.5 rounded-[2rem] border border-white/10 bg-white/[0.02] p-5 sm:p-8">
+          {rows.map((r, i) => {
+            const pct = (r.hours / 24) * 100
+            const active = r.short.toUpperCase() === currentShort
+            return (
+              <div
+                key={r.name}
+                className="grid grid-cols-[2.5rem_1fr_4.25rem] items-center gap-3 sm:grid-cols-[3.25rem_1fr_5rem] sm:gap-5"
+              >
+                <span
+                  className={`text-sm font-semibold uppercase tracking-[0.12em] ${
+                    active ? 'text-[#DCF87C]' : 'text-white/45'
+                  }`}
+                >
+                  {r.short}
+                </span>
+                <div className="relative h-3 overflow-hidden rounded-full bg-white/[0.06]">
+                  <motion.div
+                    className={`absolute inset-y-0 left-0 rounded-full ${
+                      active ? 'bg-[#DCF87C]' : 'bg-gradient-to-r from-white/20 to-white/50'
+                    }`}
+                    initial={reduce ? false : { width: 0 }}
+                    whileInView={reduce ? undefined : { width: `${pct}%` }}
+                    style={reduce ? { width: `${pct}%` } : undefined}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.8, delay: 0.03 * i, ease: EASE }}
+                  />
+                </div>
+                <span
+                  className={`text-right text-sm tabular-nums ${
+                    active ? 'font-semibold text-[#DCF87C]' : 'text-white/60'
+                  }`}
+                >
+                  {fmtHours(r.hours)}
+                </span>
+              </div>
+            )
+          })}
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.18}>
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/40">
+          Each bar is the share of the 24-hour day that is light, for the middle of that month,
+          computed from the standard day-length formula at Berlin's latitude. It leaves out
+          atmospheric refraction and the exact horizon, so read it as a close approximation, not an
+          almanac to the minute. This month is picked out in lime.
+        </p>
       </Reveal>
     </section>
   )
@@ -322,6 +457,9 @@ export default function Berlin() {
           </Reveal>
         </div>
       </section>
+
+      {/* THE LONG SWING OF THE YEAR — zoom out from this hour to the whole year */}
+      <YearLight />
 
       {/* A DAY OVER THE CITY — run the whole day by hand */}
       <DayScrubber />
