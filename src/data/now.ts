@@ -16,7 +16,7 @@
 import { COMPONENT_COUNT } from './stats'
 
 /** ISO date (YYYY-MM-DD) the entries below were last revised. */
-export const LAST_UPDATED = '2026-12-11'
+export const LAST_UPDATED = '2026-12-14'
 
 /** Where Arseniy is, for the little dateline under the title. */
 export const LOCATION = 'Berlin'
@@ -190,9 +190,17 @@ export const NOW_ITEMS: readonly NowItem[] = [
   },
   {
     label: 'Reading',
-    title: 'A shelf to fill in',
-    body: 'This is where the books and essays shaping how I think about craft and AI will go. Ask me in person for now — I would rather leave it blank than list something I only skimmed.',
-    placeholder: true,
+    title: 'A shelf, filling in the open',
+    body: 'The reading now has a page of its own: the handful of real questions it circles, and the specific titles still filling honestly rather than all at once. I would rather leave a shelf empty than list something I only skimmed.',
+    detail: [
+      'The shelf page leads with what the reading actually circles — restraint in software that teaches, why a thing moves the way it does, keeping the seams invisible, learning a platform the slow way, working in the open. Those are real and linked back to where they already live on the site.',
+      'The specific books come one at a time, as they earn the space. The open slots are honest blanks in the same convention the uses page uses, not invented reading — the one part of this focus that is a promise rather than a claim.',
+    ],
+    to: '/reading',
+    toLabel: 'See the shelf',
+    staying: 0.66,
+    stayNote:
+      'The questions are decay-proof; the specific shelf is the opposite — deliberately unfinished, so this is the line to watch fill rather than trust as settled.',
   },
 ]
 
