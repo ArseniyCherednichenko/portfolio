@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The Berlin page shows the year\'s long swing of light',
+    summary:
+      'The scene at the top of the page follows this hour; a new section zooms all the way out to the whole year. Twelve months of daylight, computed from the standard sunrise equation at Berlin\'s latitude rather than invented, drawn as a quiet read-only ribbon — a short grey window in December, an evening that runs on and on in June, about nine hours between them — with the current month picked out in lime so the page still sits in today. About the place the work is made from, not any one product.',
+    tag: 'Page',
+  },
+  {
     title: 'The stack page lets you follow a request end to end',
     summary:
       'The cross-section shows the product\'s layers held still; now a companion trace sets them moving. Follow one read request down the spine from the surface you touch to the data it rests on, watch it turn once at Postgres where the row is read and not invented, then ride the answer back up through the contract and the client. A web/native toggle proves the page\'s one claim structurally: switch surfaces and the endpoints change, but the contract and data hops are the very same steps — one backend, two doors. Play it, or step it hop by hop. About the architecture one pair of hands holds, not any one product.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The manifesto states eight beliefs; a new section says the harder thing — a principle only counts if you keep it when it is expensive. Pick a belief to read the honest pull against it (ship vs sweat, breadth vs depth, build-by-hand vs speed) and how I hold it anyway. Self-awareness about trade-offs, not any one product.',
     tag: 'Component',
-  },
-  {
-    title: 'The range now says how its disciplines meet',
-    summary:
-      'The five disciplines were drawn as a web; now the site says what each connection is. An honest overlaps table (motion inside the frontend, the iOS app and web on one shared backend, the tutor reaching a student only through the interface) feeds the detail pages\' "leans on" cards and a new "Where they meet" section on the range overview. No invented synergy, only the joins the work already has.',
-    tag: 'Polish',
   },
 ]
