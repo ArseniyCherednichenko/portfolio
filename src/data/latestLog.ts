@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The command palette can reach every page again',
+    summary:
+      'Two pages — the stack cross-section and the states tour — had quietly slipped out of Cmd+K: they lived in the index and the nav, but a visitor searching the palette could not find them. Rather than just adding the two rows, the page list now reads from one data table and a development-time guard cross-checks it against the site index, so it warns the moment a new page is unreachable. A fix to the thing that finds everything, with a trip-wire so it can never drift silently again.',
+    tag: 'Polish',
+  },
+  {
     title: 'The Berlin page shows the year\'s long swing of light',
     summary:
       'The scene at the top of the page follows this hour; a new section zooms all the way out to the whole year. Twelve months of daylight, computed from the standard sunrise equation at Berlin\'s latitude rather than invented, drawn as a quiet read-only ribbon — a short grey window in December, an evening that runs on and on in June, about nine hours between them — with the current month picked out in lime so the page still sits in today. About the place the work is made from, not any one product.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The range now says where I actually stand',
     summary:
       'The page argues the five disciplines are real; a new "Where I stand" section refuses to flatten them into one confident line. An honest footing ladder groups them by how settled I am — two home ground, two fluent, one still learning — drawn straight from each discipline\'s own admission, with the rung made visible as pips and wired to the same selection as the rest of the page. Self-awareness, not any one product.',
-    tag: 'Component',
-  },
-  {
-    title: 'The principles page admits what each one costs',
-    summary:
-      'The manifesto states eight beliefs; a new section says the harder thing — a principle only counts if you keep it when it is expensive. Pick a belief to read the honest pull against it (ship vs sweat, breadth vs depth, build-by-hand vs speed) and how I hold it anyway. Self-awareness about trade-offs, not any one product.',
     tag: 'Component',
   },
 ]
