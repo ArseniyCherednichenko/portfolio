@@ -21,6 +21,24 @@ import { StructuredData } from './StructuredData'
 
 const PAGE_EASE = [0.16, 1, 0.3, 1] as const
 
+// The route transition, as named variants so the reduced-motion branch is a
+// first-class alternative rather than an afterthought. The full motion path is
+// a brief rise into place on enter and a small lift away on exit; the reduced
+// path is a plain opacity crossfade with NO translate — honouring a reader's
+// stated preference the same way every other always-on chrome component on the
+// site already does.
+const pageVariants = {
+  initial: { opacity: 0, y: 12 },
+  enter: { opacity: 1, y: 0, transition: { duration: 0.4, ease: PAGE_EASE } },
+  exit: { opacity: 0, y: -12, transition: { duration: 0.4, ease: PAGE_EASE } },
+}
+
+const reducedVariants = {
+  initial: { opacity: 0 },
+  enter: { opacity: 1, transition: { duration: 0.2, ease: 'linear' as const } },
+  exit: { opacity: 0, transition: { duration: 0.12, ease: 'linear' as const } },
+}
+
 // On every navigation: scroll to a hash target if present, else to the top.
 // Anchors (e.g. /#work, /playground#type) work from any page. The subtlety is
 // that most routes are code-split, so the target section isn't in the DOM the
@@ -70,6 +88,7 @@ function ScrollManager() {
 
 export function Layout() {
   const location = useLocation()
+  const reduce = useReducedMotion()
   // Capture the outlet so AnimatePresence can keep the exiting page mounted
   // through its exit animation while the new one enters.
   const outlet = useOutlet()
@@ -95,10 +114,10 @@ export function Layout() {
               id="main-content"
               tabIndex={-1}
               className="outline-none"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.4, ease: PAGE_EASE }}
+              variants={reduce ? reducedVariants : pageVariants}
+              initial="initial"
+              animate="enter"
+              exit="exit"
             >
               {/* Lazy route chunks stream in here; the branded fallback shows
                   only if a page's code hasn't loaded yet (Home is eager, so the
