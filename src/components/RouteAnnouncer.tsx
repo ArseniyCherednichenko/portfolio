@@ -116,7 +116,13 @@ export function RouteAnnouncerProvider({ children }: { children: ReactNode }) {
   return (
     <RouteAnnouncerContext.Provider value={{ onRouteMount }}>
       {children}
-      <div aria-live="polite" aria-atomic="true" role="status" className="sr-only">
+      <div
+        data-route-announcer=""
+        aria-live="polite"
+        aria-atomic="true"
+        role="status"
+        className="sr-only"
+      >
         {message}
       </div>
     </RouteAnnouncerContext.Provider>
