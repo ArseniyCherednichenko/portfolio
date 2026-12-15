@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Changing pages now speaks, and moves focus',
+    summary:
+      'Following a link moves keyboard focus to the new page and announces its name, so the swap is never silent for assistive tech.',
+    tag: 'Polish',
+  },
+  {
     title: 'A tenth game in the arcade: Sokoban, by hand',
     summary:
       'The arcade of hand-built games grew its one that is pure foresight: push every crate onto a target, but you can only ever push, never pull, so a box in a corner is stuck for good and the game is really about the dead ends you have to see coming. Three hand-made levels, an undo that replays the real move history backwards, and a "fewest" that is the true optimum for each board, found offline by exhaustive search — the same honest par Lights Out chases. About the craft, not any one product.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The taste page turns the labels off and tests you',
     summary:
       'The page proved its thesis with one switch, then let you rebuild the care choice by choice. Now it takes the labels away: two unmarked versions of the same small interface, no order you can trust, and you have to commit a gut call for which feels more considered before anything is revealed. Then it names the one that shipped, shows the honest note behind the delta, and keeps a tally of how often your eye matched mine. A new kind of instrument — the measured gap between a visitor and me, not a spectrum to drag. About the craft, not any one product.',
-    tag: 'Component',
-  },
-  {
-    title: 'The taste page lets you build the care back',
-    summary:
-      'The page proved its thesis with one switch — plain on the left, considered on the right. But considered is never one decision, so a new instrument takes the humble button and lets you rebuild it choice by choice: weight and shape, the accent fill, a hint of depth, the hover lift, the press, a keyboard focus ring, the easing curve. Each is wired straight into one live button; tick them in any order and watch the care accrue, or strip them off and feel which one you miss. About the craft, not any one product.',
     tag: 'Component',
   },
 ]
