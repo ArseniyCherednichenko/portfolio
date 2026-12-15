@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A tenth game in the arcade: Sokoban, by hand',
+    summary:
+      'The arcade of hand-built games grew its one that is pure foresight: push every crate onto a target, but you can only ever push, never pull, so a box in a corner is stuck for good and the game is really about the dead ends you have to see coming. Three hand-made levels, an undo that replays the real move history backwards, and a "fewest" that is the true optimum for each board, found offline by exhaustive search — the same honest par Lights Out chases. About the craft, not any one product.',
+    tag: 'Component',
+  },
+  {
     title: 'Moving between pages is quicker, and can hold still',
     summary:
       'Switching pages now honours reduced motion like the rest of the chrome, and a quicker exit stops each navigation stalling for most of a second.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The taste page lets you build the care back',
     summary:
       'The page proved its thesis with one switch — plain on the left, considered on the right. But considered is never one decision, so a new instrument takes the humble button and lets you rebuild it choice by choice: weight and shape, the accent fill, a hint of depth, the hover lift, the press, a keyboard focus ring, the easing curve. Each is wired straight into one live button; tick them in any order and watch the care accrue, or strip them off and feel which one you miss. About the craft, not any one product.',
-    tag: 'Component',
-  },
-  {
-    title: 'The states page draws the rollback nobody designs',
-    summary:
-      'The tour of interface states most work ships as an afterthought grew a fifth live specimen: an optimistic toggle that commits the instant you touch it, then has to live with the answer. Pick what the server does and drive both paths — the free win, and the state almost everyone skips, the honest rollback that slides the switch back to exactly where it was and admits the change did not stick rather than sitting in a lie. About the fabric under all the work, not any one product.',
     tag: 'Component',
   },
 ]
