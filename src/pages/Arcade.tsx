@@ -14,6 +14,7 @@ import { TicTacToe } from '../components/TicTacToe'
 import { SlidePuzzle } from '../components/SlidePuzzle'
 import { Game2048 } from '../components/Game2048'
 import { PegSolitaire } from '../components/PegSolitaire'
+import { Sokoban } from '../components/Sokoban'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -99,6 +100,13 @@ const CABINETS: Cabinet[] = [
     line: 'Jump a peg over its neighbour to remove it. Finish with a single peg left.',
     render: () => <PegSolitaire />,
   },
+  {
+    id: 'sokoban',
+    name: 'Sokoban',
+    kind: 'Foresight',
+    line: 'Push every crate onto a target. You can only push, never pull, so plan the dead ends.',
+    render: () => <Sokoban />,
+  },
 ]
 
 export default function Arcade() {
@@ -145,7 +153,7 @@ export default function Arcade() {
     <>
       <Seo
         title="The arcade"
-        description="A small arcade of games Arseniy Cherednichenko built by hand — Simon, Lights Out, Mastermind, Minesweeper, a nonogram, a slide puzzle, 2048 and more. No game engine, every one coded from scratch."
+        description="A small arcade of games Arseniy Cherednichenko built by hand — Simon, Lights Out, Mastermind, Minesweeper, a nonogram, a slide puzzle, 2048, Sokoban and more. No game engine, every one coded from scratch."
       />
 
       {/* INTRO */}
@@ -171,9 +179,9 @@ export default function Arcade() {
           transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
           className="mt-8 max-w-xl text-lg leading-relaxed text-white/60"
         >
-          Nine small games, each a different kind of thinking &mdash; recall, deduction, parity,
-          order. Every one is a component written from scratch, no game engine underneath. Pick a
-          cabinet and play.
+          Ten small games, each a different kind of thinking &mdash; recall, deduction, parity,
+          order, foresight. Every one is a component written from scratch, no game engine
+          underneath. Pick a cabinet and play.
         </motion.p>
       </header>
 
