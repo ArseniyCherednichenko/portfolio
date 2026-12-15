@@ -9,6 +9,7 @@ import { ContactProvider } from './ContactDialog'
 import { KeyboardProvider } from './Keyboard'
 import { ToastProvider } from './Toast'
 import { PreferencesProvider } from './Preferences'
+import { RouteAnnouncerProvider, RouteMountSignal } from './RouteAnnouncer'
 import { ScrollProgress } from './ScrollProgress'
 import { BackToTop } from './BackToTop'
 import { Cursor } from './Cursor'
@@ -106,6 +107,7 @@ export function Layout() {
       <ContactProvider>
       <KeyboardProvider>
         <CommandPaletteProvider>
+        <RouteAnnouncerProvider>
         <div id="top" className="relative min-h-screen bg-[#0A0A0A] text-white">
           {/* First focusable element on the page — a keyboard jump past the
               chrome, straight to the content. */}
@@ -127,6 +129,9 @@ export function Layout() {
               animate="enter"
               exit="exit"
             >
+              {/* Mount-only signal that moves focus to this fresh <main> and
+                  announces the new page to assistive tech on every navigation. */}
+              <RouteMountSignal />
               {/* Lazy route chunks stream in here; the branded fallback shows
                   only if a page's code hasn't loaded yet (Home is eager, so the
                   landing never flashes it). The boundary lives inside the
@@ -145,6 +150,7 @@ export function Layout() {
           <ClickSpark />
           <Preloader />
         </div>
+        </RouteAnnouncerProvider>
         </CommandPaletteProvider>
       </KeyboardProvider>
       </ContactProvider>
