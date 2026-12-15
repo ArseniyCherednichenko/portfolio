@@ -27,10 +27,18 @@ const PAGE_EASE = [0.16, 1, 0.3, 1] as const
 // path is a plain opacity crossfade with NO translate — honouring a reader's
 // stated preference the same way every other always-on chrome component on the
 // site already does.
+//
+// Timing is deliberately asymmetric. AnimatePresence runs mode="wait", so a
+// navigation costs exit + enter back to back; a symmetric 0.4s each made every
+// page change feel like it stalled for the better part of a second before the
+// new content showed. So the exit is clipped to a quick 0.22s lift-away on an
+// ease-in (the old page gets out of the way fast, which also shrinks the window
+// where it sits scrolled to top mid-exit), and the enter keeps an unhurried
+// 0.42s rise on the signature ease-out curve so arriving still feels composed.
 const pageVariants = {
-  initial: { opacity: 0, y: 12 },
-  enter: { opacity: 1, y: 0, transition: { duration: 0.4, ease: PAGE_EASE } },
-  exit: { opacity: 0, y: -12, transition: { duration: 0.4, ease: PAGE_EASE } },
+  initial: { opacity: 0, y: 14 },
+  enter: { opacity: 1, y: 0, transition: { duration: 0.42, ease: PAGE_EASE } },
+  exit: { opacity: 0, y: -10, transition: { duration: 0.22, ease: 'easeIn' as const } },
 }
 
 const reducedVariants = {
