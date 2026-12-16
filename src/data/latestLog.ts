@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A membrane that folds itself into coral',
+    summary:
+      'A new generative piece: a closed loop that only ever gains length and, unable to cross itself, folds the slack into brain-coral. Set the fold, or drag to carve a channel.',
+    tag: 'Component',
+  },
+  {
     title: "The build log's own summary reads cleanly again",
     summary:
       'A chapter frame had swollen into a 21,000-character run-on; it is a sentence or two again, and drift-proofed.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The stack page lets you follow a request end to end',
     summary:
       'The cross-section shows the product\'s layers held still; now a companion trace sets them moving. Follow one read request down the spine from the surface you touch to the data it rests on, watch it turn once at Postgres where the row is read and not invented, then ride the answer back up through the contract and the client. A web/native toggle proves the page\'s one claim structurally: switch surfaces and the endpoints change, but the contract and data hops are the very same steps — one backend, two doors. Play it, or step it hop by hop. About the architecture one pair of hands holds, not any one product.',
-    tag: 'Component',
-  },
-  {
-    title: 'The bio page draws itself from its own facts',
-    summary:
-      'The fast facts are a copyable list; now they are also a shape. A new mark takes the same lines — name, city, role, the build, the stack, the two channels — and hashes each into a fixed point on a ring, then draws a closed glyph through them. The first generative instrument tied to the person rather than to abstract art, and honest by construction: there is no randomness anywhere in it, so reloading the page returns the exact same fingerprint, and toggling a fact off always reshapes it the same way. A proof the page is honest all the way down. About the person, not any one product.',
     tag: 'Component',
   },
 ]
