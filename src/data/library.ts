@@ -511,3 +511,24 @@ export const ALL_LIBRARY_ITEMS: LibraryItem[] = LIBRARY.flatMap((g) => g.items)
 
 /** Total hand-built components catalogued here. Kept equal to COMPONENT_COUNT. */
 export const LIBRARY_COUNT = ALL_LIBRARY_ITEMS.length
+
+// Dev-only invariant. COMPONENT_COUNT (in stats.ts) is a hand-kept literal so
+// it can be read by the eager Home chunk without dragging this whole catalogue
+// in; this catalogue is the real source of truth for the figure. This file only
+// loads on the lazy /library route, so the import below costs the eager bundle
+// nothing — but it lets a drift between the two surface loudly in development
+// the moment a component is added here without bumping the literal (or vice
+// versa), instead of silently under- or over-reporting on every stat surface.
+if (import.meta.env?.DEV) {
+  // Lazy, dev-only require-style import kept out of the module's static graph
+  // so production never evaluates it.
+  void import('./stats').then(({ COMPONENT_COUNT }) => {
+    if (COMPONENT_COUNT !== LIBRARY_COUNT) {
+      console.warn(
+        `[library] COMPONENT_COUNT (${COMPONENT_COUNT}) has drifted from the ` +
+          `real catalogue total LIBRARY_COUNT (${LIBRARY_COUNT}). Update ` +
+          `COMPONENT_COUNT in src/data/stats.ts to ${LIBRARY_COUNT}.`,
+      )
+    }
+  })
+}
