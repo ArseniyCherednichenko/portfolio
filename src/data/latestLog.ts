@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: "The build log's own summary reads cleanly again",
+    summary:
+      'A chapter frame had swollen into a 21,000-character run-on; it is a sentence or two again, and drift-proofed.',
+    tag: 'Polish',
+  },
+  {
     title: 'The page count no longer contradicts itself',
     summary:
       'The contents index and the stat tiles disagreed on how many pages the site has; it now derives from one source, so it can never drift.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The fast facts are a copyable list; now they are also a shape. A new mark takes the same lines — name, city, role, the build, the stack, the two channels — and hashes each into a fixed point on a ring, then draws a closed glyph through them. The first generative instrument tied to the person rather than to abstract art, and honest by construction: there is no randomness anywhere in it, so reloading the page returns the exact same fingerprint, and toggling a fact off always reshapes it the same way. A proof the page is honest all the way down. About the person, not any one product.',
     tag: 'Component',
-  },
-  {
-    title: 'The craft page lets you hold the easing curve still',
-    summary:
-      'The motion notes already play the signature curve at speed; a new companion demo stops it and hands you the play head. Stand anywhere in the move and read the gap between the clock and the output — the lesson you just felt, now a number: at a fifth of the time, the eased distance is already three-quarters done. The first scrubbable instrument on the site, a new kind alongside the spectrums, and honest by construction — the curve is the real cubic-bezier this whole site is built on, no invented metric. About the craft, not any one product.',
-    tag: 'Motion',
   },
 ]
