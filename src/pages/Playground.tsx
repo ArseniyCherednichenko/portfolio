@@ -330,6 +330,7 @@ import { Aggregate } from '../components/Aggregate'
 import { BarnsleyFern } from '../components/BarnsleyFern'
 import { ChaosGame } from '../components/ChaosGame'
 import { DragonCurve } from '../components/DragonCurve'
+import { DifferentialGrowth } from '../components/DifferentialGrowth'
 import { Superformula } from '../components/Superformula'
 import { TimesTable } from '../components/TimesTable'
 import { StickerPeel } from '../components/StickerPeel'
@@ -9776,6 +9777,46 @@ export default function Playground() {
                 tail to a lime head so the order of travel reads along the curve. One canvas, one rAF loop that runs only
                 while a fold is in flight and then stops, DPR-capped and resize-driven. Reduced motion paints the dragon
                 whole at full fold and the toggle snaps between the flat strip and the finished curve with nothing moving.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* DIFFERENTIAL GROWTH — a closed membrane that gains length it has no room for and folds into coral */}
+        <Reveal>
+          <div id="differential-growth" data-experiment="Differential growth" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Emergence</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  A loop that only ever gains length, and folds the slack into coral because it cannot cross itself.
+                </p>
+              </div>
+              <DifferentialGrowth className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Differential growth</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The emergence toy the family was missing on the other side of its growth models &mdash; where the
+                diffusion crystal freezes wandering walkers into a branching cluster and the Morphogen grows a leopard's
+                spots out of two reacting chemicals, this grows a <em>boundary</em>. The whole engine is three local
+                rules no one of which mentions a shape: a closed loop of points, each held to its two neighbours by a
+                short spring, each pushing off every other point near it with a soft repulsion, and &mdash; the one rule
+                that makes it alive &mdash; any edge that stretches past a limit is split, a new point inserted at its
+                midpoint. So the loop only ever gains perimeter, never area, and a curve with more length than its space
+                can hold has no choice but to buckle; because the repulsion forbids it from ever crossing itself, the
+                slack has to fold back against the slack beside it. What falls out is not drawn by any hand: the
+                meandering, brain-coral, fingerprint convolutions that real growing tissue, lichen margins and wrinkling
+                membranes make. It is an instrument, not a fixed figure &mdash; the fold reach sets how far a point feels
+                its neighbours, so a wide reach grows a few broad lobes and a tight one a dense fine mesh, and smoothing
+                trades a rounded coral for a crinkled one. A soft disc holds the membrane off the walls so the folding
+                fills the frame, and dragging across it presses the tissue like a blunt finger, carving a channel the
+                folds grow around. The symmetry-breaking jitter is seeded, a fixed mulberry32, so a cast grows the same
+                coral every load and the loop never touches Math.random or the wall clock; each point is coloured by when
+                it was born, a teal core out to a bright lime growth front, so the order the tissue laid itself down
+                reads straight off the line. One canvas, a cell grid keeping the repulsion near-linear so it stays smooth
+                as the line passes a thousand points, DPR-capped and resize-stable. Reduced motion relaxes a whole
+                membrane in one bounded pass and holds it still, with no jitter and no pointer.
               </p>
             </div>
           </div>
