@@ -9,21 +9,30 @@
 // without pulling a whole page component into its bundle. Pages that showed
 // these numbers first (Colophon, Contents, Changelog) re-import from here.
 
+import { ALL_CONTENT_ENTRIES } from './contents'
+
 /** Hand-built components in `src/components`. Nothing off the shelf. This is
  * the literal count of files there, catalogued one by one on the /library
- * page (LIBRARY in src/data/library.ts) — keep the two in step. */
+ * page (LIBRARY in src/data/library.ts) — keep the two in step. Still a plain
+ * literal on purpose: the full LIBRARY catalogue lives in a lazy, /library-only
+ * chunk, so deriving this from `LIBRARY_COUNT` would drag that whole table into
+ * the eager Home bundle. Instead a dev-only invariant in `library.ts` fails
+ * loudly if this ever drifts from the real catalogue total. */
 export const COMPONENT_COUNT = 423
 
 /** Distinct top-level routed pages the site serves — each with its own custom
  * layout and deep-linkable. This is exactly the set the /contents index
- * enumerates, so keep it equal to `ALL_CONTENT_ENTRIES.length` (CONTENTS in
- * src/data/contents.ts) as pages are added: the Numbers radar partitions that
- * same index by section, so the two must agree. Excludes the parameterized
- * detail templates (work/:slug, writing/:slug, range/:id — one layout, many
- * instances) and the 404 fallback, which are routes but not pages in their own
- * right. Kept as a plain literal rather than derived, so the eager Home chunk
- * that reads these figures never has to pull the whole CONTENTS table in. */
-export const PAGE_COUNT = 41
+ * enumerates, so it is *derived* from that index (CONTENTS in
+ * src/data/contents.ts) and can never drift behind it: the Numbers radar
+ * partitions the same index by section, so the two are now equal by
+ * construction. Excludes the parameterized detail templates (work/:slug,
+ * writing/:slug, range/:id — one layout, many instances) and the 404 fallback,
+ * which are routes but not pages in their own right. Deriving this is free for
+ * the eager Home chunk: the CONTENTS table is already in that chunk (the
+ * always-on shell renders Nav -> NavMenu, which reads it), so the earlier
+ * reason to hand-maintain a literal here no longer holds — and that literal had
+ * in fact drifted one behind the real page set. */
+export const PAGE_COUNT = ALL_CONTENT_ENTRIES.length
 
 export interface SiteStat {
   value: number
