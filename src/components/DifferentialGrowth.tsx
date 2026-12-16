@@ -213,18 +213,26 @@ export function DifferentialGrowth({ className = '' }: DifferentialGrowthProps) 
     ctx.lineJoin = 'round'
     ctx.lineCap = 'round'
 
-    // Group each segment into an age band, then stroke one path per band — a
-    // handful of stroke calls instead of one per segment.
+    // Draw the closed loop as a smooth curve rather than straight chords: for
+    // each point, a short quadratic runs from the midpoint of the edge behind it
+    // to the midpoint of the edge ahead, with the point itself as the control —
+    // the standard way to round a polyline into an organic curve. Each little arc
+    // is grouped into an age band by its own point's birth, so a handful of
+    // stroke calls colour the whole membrane from old core to fresh front.
     const paths: Path2D[] = Array.from({ length: BANDS }, () => new Path2D())
     for (let i = 0; i < n; i++) {
-      const a = nodes[i]
-      const b = nodes[(i + 1) % n]
-      const age = ((a.born + b.born) * 0.5) / maxBorn
-      let band = Math.floor(age * BANDS)
+      const prev = nodes[(i - 1 + n) % n]
+      const cur = nodes[i]
+      const next = nodes[(i + 1) % n]
+      const mx0 = (prev.x + cur.x) / 2
+      const my0 = (prev.y + cur.y) / 2
+      const mx1 = (cur.x + next.x) / 2
+      const my1 = (cur.y + next.y) / 2
+      let band = Math.floor((cur.born / maxBorn) * BANDS)
       if (band >= BANDS) band = BANDS - 1
       if (band < 0) band = 0
-      paths[band].moveTo(a.x, a.y)
-      paths[band].lineTo(b.x, b.y)
+      paths[band].moveTo(mx0, my0)
+      paths[band].quadraticCurveTo(cur.x, cur.y, mx1, my1)
     }
 
     // Teal core -> bright lime front. The newest band glows a little.
@@ -263,12 +271,12 @@ export function DifferentialGrowth({ className = '' }: DifferentialGrowthProps) 
     const reach = s * (0.064 - foldRef.current * 0.044) // ~0.064 .. 0.020
     const segLen = reach * 0.46
     const splitLen = reach * 0.92
-    const ka = smoothRef.current ? 0.52 : 0.34 // neighbour spring (smoothing)
-    const kr = 0.62 // repulsion
-    const kj = s * 0.00022 // jitter
+    const ka = smoothRef.current ? 0.64 : 0.4 // neighbour spring (smoothing)
+    const kr = 0.6 // repulsion
+    const kj = s * 0.00012 // jitter — just enough to break symmetry, not spike
     const rBound = s * 0.455 // soft containment disc
     const kc = 0.09
-    const maxDisp = segLen * 0.9 // clamp a step so nothing blows up
+    const maxDisp = segLen * 0.7 // clamp a step so nothing blows up
 
     const fx = fxRef.current
     const fy = fyRef.current
