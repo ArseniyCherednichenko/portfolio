@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A seed that grows its own leaf veins',
+    summary:
+      'A new generative piece: a seed reaches veins toward a cloud of scattered hormone and forks to fill it. Set the density, or drag to feed it toward your hand.',
+    tag: 'Component',
+  },
+  {
     title: 'A membrane that folds itself into coral',
     summary:
       'A new generative piece: a closed loop that only ever gains length and, unable to cross itself, folds the slack into brain-coral. Set the fold, or drag to carve a channel.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The scene at the top of the page follows this hour; a new section zooms all the way out to the whole year. Twelve months of daylight, computed from the standard sunrise equation at Berlin\'s latitude rather than invented, drawn as a quiet read-only ribbon — a short grey window in December, an evening that runs on and on in June, about nine hours between them — with the current month picked out in lime so the page still sits in today. About the place the work is made from, not any one product.',
     tag: 'Page',
-  },
-  {
-    title: 'The stack page lets you follow a request end to end',
-    summary:
-      'The cross-section shows the product\'s layers held still; now a companion trace sets them moving. Follow one read request down the spine from the surface you touch to the data it rests on, watch it turn once at Postgres where the row is read and not invented, then ride the answer back up through the contract and the client. A web/native toggle proves the page\'s one claim structurally: switch surfaces and the endpoints change, but the contract and data hops are the very same steps — one backend, two doors. Play it, or step it hop by hop. About the architecture one pair of hands holds, not any one product.',
-    tag: 'Component',
   },
 ]
