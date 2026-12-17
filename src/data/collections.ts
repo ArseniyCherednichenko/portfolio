@@ -245,6 +245,74 @@ export const COLLECTIONS: Collection[] = [
       },
     ],
   },
+  {
+    id: 'proof-you-can-watch',
+    num: '07',
+    title: 'A proof you can watch',
+    blurb:
+      'A number is an abstract thing until you give it somewhere to go. These are the pieces where a piece of mathematics stops being a line of notation and becomes a shape you can point at.',
+    picks: [
+      {
+        name: "Buffon's needle",
+        anchor: 'buffon-needle',
+        note: 'Drop matchsticks across a ruled floor and count the ones that land on a line. The answer, slowly, is pi. I find that genuinely unreasonable.',
+      },
+      {
+        name: 'Times table',
+        anchor: 'times-table',
+        note: 'Points on a circle, each joined to its multiple, and a cardioid blooms out of plain multiplication. Change the factor and the whole figure breathes.',
+      },
+      {
+        name: "Recamán's sequence",
+        anchor: 'recaman',
+        note: 'Jump back if the spot is free, otherwise jump forward, a little further each time. Drawn as arcs it looks composed, almost scored — but it is only that one rule.',
+      },
+      {
+        name: 'Collatz',
+        anchor: 'collatz',
+        note: 'Halve it if it is even, triple-plus-one if it is odd. Every number anyone has ever tried falls to one, and nobody can say why. Here it is, as coral.',
+      },
+      {
+        name: 'Bifurcation',
+        anchor: 'bifurcation',
+        note: 'Turn one dial on the simplest growth equation and watch a single steady value split, split again, and dissolve into chaos. The road there is the same for everything.',
+      },
+    ],
+  },
+  {
+    id: 'lit-readouts',
+    num: '08',
+    title: 'Lit read-outs',
+    blurb:
+      'Every way a machine showed you a number before it had a screen. A soft spot of mine — the glow, the segments, the audible flip — rebuilt so the light is computed, not photographed.',
+    picks: [
+      {
+        name: 'Nixie tubes',
+        anchor: 'nixie',
+        note: 'Ten numerals stacked as shaped wire in a glass tube, one lit at a time in that warm neon orange. The most beautiful way to tell you the time, and the least practical.',
+      },
+      {
+        name: 'Vacuum-fluorescent display',
+        anchor: 'vfd',
+        note: 'The cyan-green glow from the front of every old hi-fi and microwave. Phosphor, lit segment by segment — I got slightly lost tuning that exact colour.',
+      },
+      {
+        name: 'Seven-segment readout',
+        anchor: 'seven-segment',
+        note: 'Seven bars, every digit there is. The humblest display on the shelf, and the one whose on-off geometry I think about the most.',
+      },
+      {
+        name: 'Flip-dot board',
+        anchor: 'flip-dot',
+        note: 'Electromechanical pixels that physically turn over, matte to bright. You cannot hear this one, but you can almost feel the clatter it should make.',
+      },
+      {
+        name: 'Dot-matrix sign',
+        anchor: 'dot-matrix',
+        note: 'The departure-board grid — characters drawn in a field of dots, scrolling. There is a reason transit signage still feels like the future and the past at once.',
+      },
+    ],
+  },
 ]
 
 /** Total curated picks across every collection — a live count for the intro. */
