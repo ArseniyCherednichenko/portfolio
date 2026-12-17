@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The poster studio has curated starting points',
+    summary:
+      'A row of hand-picked compositions on the studio page — tap one to load it, then turn the dials until it is yours.',
+    tag: 'Page',
+  },
+  {
     title: 'Two new collections, and a rail that tracks you',
     summary:
       'Two new threads — maths made visible and the lit read-outs — and a jump rail that marks the one you are reading.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A new /reading page, the honest companion to now and uses: the handful of real questions the reading circles come first, each linked back to where that thinking already lives on the site, and the specific titles are deliberately still filling — honest open slots, not invented books. It also discharges the old "shelf to fill in" line on the now page into a real destination. About the person, not any one product.',
     tag: 'Page',
-  },
-  {
-    title: 'The command palette can reach every page again',
-    summary:
-      'Two pages — the stack cross-section and the states tour — had quietly slipped out of Cmd+K: they lived in the index and the nav, but a visitor searching the palette could not find them. Rather than just adding the two rows, the page list now reads from one data table and a development-time guard cross-checks it against the site index, so it warns the moment a new page is unreachable. A fix to the thing that finds everything, with a trip-wire so it can never drift silently again.',
-    tag: 'Polish',
   },
 ]
