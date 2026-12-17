@@ -331,6 +331,7 @@ import { BarnsleyFern } from '../components/BarnsleyFern'
 import { ChaosGame } from '../components/ChaosGame'
 import { DragonCurve } from '../components/DragonCurve'
 import { DifferentialGrowth } from '../components/DifferentialGrowth'
+import { Venation } from '../components/Venation'
 import { Superformula } from '../components/Superformula'
 import { TimesTable } from '../components/TimesTable'
 import { StickerPeel } from '../components/StickerPeel'
@@ -9817,6 +9818,51 @@ export default function Playground() {
                 reads straight off the line. One canvas, a cell grid keeping the repulsion near-linear so it stays smooth
                 as the line passes a thousand points, DPR-capped and resize-stable. Reduced motion relaxes a whole
                 membrane in one bounded pass and holds it still, with no jitter and no pointer.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* VENATION — a seed that reaches veins toward a cloud of hormone until the field is drunk */}
+        <Reveal>
+          <div id="venation" data-experiment="Venation" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Emergence</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  A seed reaches veins into the empty space that still holds hormone, and the branches are only the shadow of the emptying field.
+                </p>
+              </div>
+              <Venation className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Venation</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The growth model this family was missing between its others &mdash; where the differential-growth loop
+                grows a <em>boundary</em> that folds because it cannot cross itself, the diffusion crystal freezes
+                wandering walkers into a cluster, and the fractal tree repeats one self-similar rule forever, this grows a{' '}
+                <em>network that reaches</em>. It is space colonization, the Runions model of how a leaf lays down its
+                veins, and it needs only two ingredients: a seed at the base of the blade, and a cloud of scattered
+                &ldquo;auxin&rdquo; sources above it &mdash; the growth hormone a real leaf floods its tissue with. Each
+                step every source looks for the nearest vein tip within its reach and tugs on it; every tip that is wanted
+                grows one short segment toward the average of its sources; and any source a vein has come close enough to
+                touch is spent, and vanishes. So the veins reach up into exactly the empty space that still holds hormone,
+                forking wherever two pockets pull one tip two ways, until the field is drunk &mdash; nothing decides where
+                a branch goes, the branches are only the shadow the emptying field casts. What falls out of those local
+                rules is the thing hands never get right: the fork angles, the taper, the way a trunk commits to a
+                direction while only the twigs fidget &mdash; the venation of a leaf, the arbor of a neuron, the delta of a
+                river. It is an instrument, not a fixed figure: the density dial sets how much hormone the field holds and
+                how fine the veins run, from a few bold boughs to a capillary net, and taper thickens every vein by how
+                much of the tree drinks through it, computed from the real subtree size so the trunk swells and the tips
+                stay hairline, or drops to an even filament. The source cloud is seeded from a fixed mulberry32, never
+                Math.random or the wall clock, so a cast grows the same tree every load and Recast reseeds for a new one;
+                each vein is coloured by when it was laid down, a teal core out to a bright lime growth front, so the order
+                the network reached reads straight off the lines. A tip the sources surround from all sides nets no pull,
+                so rather than orbit the cluster forever it stops and the cluster counts as reached &mdash; the one rule
+                that keeps the field always emptying. One canvas, a cell grid keeping the source-to-tip search near-linear,
+                DPR-capped and resize-stable; drag across it while it grows and your pointer seeds fresh hormone, so the
+                veins turn and reach toward your hand. Reduced motion grows the whole tree to exhaustion in one bounded
+                pass and holds it still, with no pointer.
               </p>
             </div>
           </div>
