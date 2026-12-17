@@ -39,6 +39,32 @@ function freshSeed() {
   return Math.floor(Math.random() * 1_000_000_000)
 }
 
+// A handful of starting points — hand-picked compositions, a taste-led way in
+// for a visitor who would rather begin from something than from a blank default.
+// Each is just the four values the poster is a pure function of, so a preset is
+// nothing more than a nice place on the same map everyone drives; tapping one
+// loads it into the studio above, where the dials take over. Honest by
+// construction: the names describe the motif and palette, nothing is a claim,
+// and every composition is reproducible from its seed.
+export interface StudioPreset {
+  id: string
+  name: string
+  motif: PosterMotif
+  /** A palette id from POSTER_PALETTES. */
+  palette: string
+  seed: number
+  density: number
+}
+
+export const STUDIO_PRESETS: readonly StudioPreset[] = [
+  { id: 'house', name: 'House bloom', motif: 'bloom', palette: 'lime', seed: 73_501, density: 0.55 },
+  { id: 'graphite', name: 'Graphite seedhead', motif: 'bloom', palette: 'ink', seed: 8_822, density: 0.38 },
+  { id: 'current', name: 'Cold current', motif: 'flow', palette: 'tide', seed: 24_117, density: 0.5 },
+  { id: 'field', name: 'Lime field', motif: 'flow', palette: 'lime', seed: 50_293, density: 0.74 },
+  { id: 'ember', name: 'Ember orbit', motif: 'rings', palette: 'ember', seed: 61_904, density: 0.68 },
+  { id: 'tide-rings', name: 'Tide rings', motif: 'rings', palette: 'tide', seed: 33_150, density: 0.6 },
+]
+
 export default function Studio() {
   const { toast } = useToast()
   const [params, setParams] = useSearchParams()
