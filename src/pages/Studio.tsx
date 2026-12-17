@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Reveal } from '../components/Reveal'
 import { Eyebrow } from '../components/Eyebrow'
 import { GradientText } from '../components/GradientText'
@@ -65,8 +65,55 @@ export const STUDIO_PRESETS: readonly StudioPreset[] = [
   { id: 'tide-rings', name: 'Tide rings', motif: 'rings', palette: 'tide', seed: 33_150, density: 0.6 },
 ]
 
+// One starting-point tile: a live thumbnail of the exact composition, drawn by
+// the same pure renderer as the main stage, inside a button that loads it. The
+// poster canvas is inert (no animation loop), so a grid of these costs one paint
+// each and is reduced-motion-safe by construction; the only motion is the hover
+// lift, which is dropped when motion is reduced.
+function PresetCard({
+  preset,
+  active,
+  reduce,
+  onPick,
+}: {
+  preset: StudioPreset
+  active: boolean
+  reduce: boolean
+  onPick: (p: StudioPreset) => void
+}) {
+  const palette = paletteById(preset.palette)
+  const options: PosterOptions = {
+    seed: preset.seed,
+    motif: preset.motif,
+    palette,
+    density: preset.density,
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => onPick(preset)}
+      aria-label={`Open the ${preset.name} poster in the studio`}
+      aria-current={active ? 'true' : undefined}
+      className={`group relative overflow-hidden rounded-2xl border bg-black text-left outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60 ${
+        active ? 'border-[#DCF87C]/60' : 'border-white/10 hover:border-white/25'
+      } ${reduce ? '' : 'hover:-translate-y-1'}`}
+    >
+      <div className="aspect-[4/5] w-full">
+        <GenerativePoster options={options} className="h-full w-full" />
+      </div>
+      <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-black/40 px-3 py-2.5">
+        <span className="truncate text-sm font-medium text-white/80">{preset.name}</span>
+        <span className="shrink-0 text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-white/35 transition-colors group-hover:text-[#DCF87C]">
+          {active ? 'Open' : 'Use'}
+        </span>
+      </div>
+    </button>
+  )
+}
+
 export default function Studio() {
   const { toast } = useToast()
+  const reduce = useReducedMotion()
   const [params, setParams] = useSearchParams()
 
   // The whole composition lives in the URL, so a poster you like is a link you
@@ -129,6 +176,35 @@ export default function Studio() {
     setSeed(s)
     sync({ seed: s })
   }
+
+  // Load a curated starting point into the studio: set all four values at once
+  // (so this does not lean on `sync`'s merge of stale closure state) and glide
+  // the stage back into view so the big poster visibly updates under the dials.
+  const applyPreset = (p: StudioPreset) => {
+    setSeed(p.seed)
+    setMotif(p.motif)
+    setPaletteId(p.palette)
+    setDensity(p.density)
+    setParams(
+      { seed: String(p.seed), motif: p.motif, palette: p.palette, d: p.density.toFixed(2) },
+      { replace: true },
+    )
+    if (typeof document !== 'undefined') {
+      document
+        .getElementById('studio')
+        ?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    }
+  }
+
+  // The preset the studio currently sits on, if any — lights that tile so a
+  // visitor can see where a shared link or a tapped card landed them.
+  const activePreset = STUDIO_PRESETS.find(
+    (p) =>
+      p.seed === seed &&
+      p.motif === motif &&
+      p.palette === paletteId &&
+      p.density.toFixed(2) === density.toFixed(2),
+  )
 
   // The export: paint the identical composition onto a large offscreen canvas
   // and hand it over as a PNG. Not a screenshot of the preview — the same pure
@@ -211,7 +287,7 @@ export default function Studio() {
       </header>
 
       {/* THE STUDIO — poster left, controls right (stacked on small screens) */}
-      <section className="mx-auto w-full max-w-6xl px-6 pb-16">
+      <section id="studio" className="mx-auto w-full max-w-6xl px-6 pb-16 scroll-mt-28">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           {/* PREVIEW */}
           <Reveal>
@@ -339,6 +415,33 @@ export default function Studio() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* STARTING POINTS — a curated, taste-led way in */}
+      <section className="mx-auto w-full max-w-6xl px-6 pb-20">
+        <Reveal>
+          <div className="flex items-end justify-between gap-4">
+            <Eyebrow>Starting points</Eyebrow>
+            <span className="hidden font-mono text-xs text-white/30 sm:inline">
+              {STUDIO_PRESETS.length} to start from
+            </span>
+          </div>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/50">
+            A few compositions I like, as a way in. Tap one to load it into the studio above, then
+            turn the dials until it is yours — each is just a seed on the same map.
+          </p>
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {STUDIO_PRESETS.map((p) => (
+              <PresetCard
+                key={p.id}
+                preset={p}
+                active={activePreset?.id === p.id}
+                reduce={!!reduce}
+                onPick={applyPreset}
+              />
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* HOW IT IS MADE — an honest footnote */}
