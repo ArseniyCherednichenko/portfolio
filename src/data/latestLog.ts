@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Two new collections, and a rail that tracks you',
+    summary:
+      'Two new threads — maths made visible and the lit read-outs — and a jump rail that marks the one you are reading.',
+    tag: 'Page',
+  },
+  {
     title: 'A seed that grows its own leaf veins',
     summary:
       'A new generative piece: a seed reaches veins toward a cloud of scattered hormone and forks to fill it. Set the density, or drag to feed it toward your hand.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Two pages — the stack cross-section and the states tour — had quietly slipped out of Cmd+K: they lived in the index and the nav, but a visitor searching the palette could not find them. Rather than just adding the two rows, the page list now reads from one data table and a development-time guard cross-checks it against the site index, so it warns the moment a new page is unreachable. A fix to the thing that finds everything, with a trip-wire so it can never drift silently again.',
     tag: 'Polish',
-  },
-  {
-    title: 'The Berlin page shows the year\'s long swing of light',
-    summary:
-      'The scene at the top of the page follows this hour; a new section zooms all the way out to the whole year. Twelve months of daylight, computed from the standard sunrise equation at Berlin\'s latitude rather than invented, drawn as a quiet read-only ribbon — a short grey window in December, an evening that runs on and on in June, about nine hours between them — with the current month picked out in lime so the page still sits in today. About the place the work is made from, not any one product.',
-    tag: 'Page',
   },
 ]
