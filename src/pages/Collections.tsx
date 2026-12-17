@@ -1,11 +1,12 @@
-import { motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
 import { Eyebrow } from '../components/Eyebrow'
 import { GradientText } from '../components/GradientText'
 import { AnimatedCounter } from '../components/AnimatedCounter'
 import { Seo } from '../components/Seo'
-import { COLLECTIONS, PICK_COUNT, type Pick } from '../data/collections'
+import { COLLECTIONS, PICK_COUNT, type Collection, type Pick } from '../data/collections'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -41,6 +42,106 @@ function PickCard({ pick }: { pick: Pick }) {
         Open in the playground
       </span>
     </Link>
+  )
+}
+
+// The sticky jump rail, now with a live sense of place. An IntersectionObserver
+// watches every collection section and marks the chip for whichever one is
+// crossing the upper band of the viewport, so the rail reads as a scroll-spy
+// rather than a dumb anchor list — it matters more now the page runs eight
+// collections deep. The active chip is also kept centred inside the horizontal
+// rail, so on a phone the current thread is always in view. A shared lime pill
+// springs between chips (layoutId); reduced motion drops the pill's slide and
+// the auto-scroll's easing to an instant jump, changing nothing about where
+// things land.
+function ChipRail({ collections }: { collections: Collection[] }) {
+  const reduce = useReducedMotion() ?? false
+  const [active, setActive] = useState<string>(collections[0]?.id ?? '')
+  const railRef = useRef<HTMLDivElement>(null)
+  const chipRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
+
+  // Mark the chip for the section crossing the upper third of the viewport.
+  // The asymmetric rootMargin (a dead band from 28% down to the bottom) keeps
+  // exactly one section "active" at a time and flips it as the next heading
+  // rises past the band, which tracks the reader far more honestly than a plain
+  // "topmost visible" test would on a page of tall, generously-spaced sections.
+  useEffect(() => {
+    const sections = collections
+      .map((c) => document.getElementById(c.id))
+      .filter((el): el is HTMLElement => Boolean(el))
+    if (!sections.length) return
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+        if (hit) setActive(hit.target.id)
+      },
+      { rootMargin: '-28% 0px -60% 0px', threshold: 0 },
+    )
+    sections.forEach((s) => io.observe(s))
+    return () => io.disconnect()
+  }, [collections])
+
+  // Keep the active chip centred within the rail as it changes — scrolling the
+  // rail itself by a measured delta, never the window, so following the page
+  // never yanks the reader sideways or up.
+  useEffect(() => {
+    const rail = railRef.current
+    const chip = chipRefs.current[active]
+    if (!rail || !chip) return
+    const railRect = rail.getBoundingClientRect()
+    const chipRect = chip.getBoundingClientRect()
+    const delta = chipRect.left - railRect.left - (rail.clientWidth - chip.clientWidth) / 2
+    rail.scrollBy({ left: delta, behavior: reduce ? 'auto' : 'smooth' })
+  }, [active, reduce])
+
+  return (
+    <motion.nav
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
+      aria-label="Jump to a collection"
+      className="sticky top-16 z-20 mt-12 border-y border-white/5 bg-[#0A0A0A]/80 backdrop-blur-md"
+    >
+      <div
+        ref={railRef}
+        className="mx-auto flex w-full max-w-4xl gap-2 overflow-x-auto px-6 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {collections.map((c) => {
+          const isActive = active === c.id
+          return (
+            <a
+              key={c.id}
+              ref={(el) => {
+                chipRefs.current[c.id] = el
+              }}
+              href={`#${c.id}`}
+              aria-current={isActive ? 'true' : undefined}
+              className={`relative shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#DCF87C]/50 ${
+                isActive
+                  ? 'border-[#DCF87C]/60 text-[#DCF87C]'
+                  : 'border-white/10 text-white/60 hover:border-[#DCF87C]/50 hover:text-[#DCF87C]'
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId={reduce ? undefined : 'collection-chip-active'}
+                  aria-hidden
+                  transition={{ type: 'spring', stiffness: 450, damping: 36 }}
+                  className="absolute inset-0 -z-10 rounded-full bg-[#DCF87C]/10"
+                />
+              )}
+              <span className={`mr-1.5 tabular-nums ${isActive ? 'text-[#DCF87C]/60' : 'text-white/30'}`}>
+                {c.num}
+              </span>
+              {c.title}
+            </a>
+          )
+        })}
+      </div>
+    </motion.nav>
   )
 }
 
@@ -106,28 +207,10 @@ export default function Collections() {
         </motion.div>
       </header>
 
-      {/* CHIP RAIL — jump to any collection. Sticky under the nav, scrollable on
-          small screens so it never wraps into a block. */}
-      <motion.nav
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
-        aria-label="Jump to a collection"
-        className="sticky top-16 z-20 mt-12 border-y border-white/5 bg-[#0A0A0A]/80 backdrop-blur-md"
-      >
-        <div className="mx-auto flex w-full max-w-4xl gap-2 overflow-x-auto px-6 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {COLLECTIONS.map((c) => (
-            <a
-              key={c.id}
-              href={`#${c.id}`}
-              className="shrink-0 rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/60 transition-colors hover:border-[#DCF87C]/50 hover:text-[#DCF87C]"
-            >
-              <span className="mr-1.5 tabular-nums text-white/30">{c.num}</span>
-              {c.title}
-            </a>
-          ))}
-        </div>
-      </motion.nav>
+      {/* CHIP RAIL — jump to any collection, with a live scroll-spy that marks
+          the thread you are reading. Sticky under the nav, scrollable on small
+          screens so it never wraps into a block. */}
+      <ChipRail collections={COLLECTIONS} />
 
       {/* THE COLLECTIONS */}
       <div className="mx-auto w-full max-w-4xl px-6 pb-8">
