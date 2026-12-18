@@ -14,6 +14,8 @@
 import gradientTextSrc from '../components/GradientText.tsx?raw'
 import shinyTextSrc from '../components/ShinyText.tsx?raw'
 import rotatingWordSrc from '../components/RotatingWord.tsx?raw'
+import splitTextSrc from '../components/SplitText.tsx?raw'
+import decryptedTextSrc from '../components/DecryptedText.tsx?raw'
 import revealSrc from '../components/Reveal.tsx?raw'
 import animatedCounterSrc from '../components/AnimatedCounter.tsx?raw'
 import magneticButtonSrc from '../components/MagneticButton.tsx?raw'
@@ -73,6 +75,28 @@ export const SPECIMENS: Specimen[] = [
     tags: ['AnimatePresence', 'layout stability', 'a11y'],
     source: rotatingWordSrc,
     highlightLines: [56, 57, 58],
+  },
+  {
+    id: 'split',
+    name: 'SplitText',
+    filename: 'SplitText.tsx',
+    tagline: 'The per-character entrance that opens almost every page.',
+    idea: 'Release each glyph on a stagger, but keep whole words unbreakable.',
+    note: 'The site\'s signature entrance — the same component drew the title at the top of this page. Each character is its own motion span that lifts half an em and fades in, but they are released on a stagger from one parent variant, so the glyphs arrive in sequence instead of all at once. Words are kept whole inside inline-block wrappers, so a line only ever wraps between words, never mid-word. The real string rides on the container as its accessible label and every split span is hidden from assistive tech, so a screen reader hears one clean line while the eye watches it assemble. Under reduced motion the finished line simply renders — no stagger, no loop.',
+    tags: ['staggerChildren', 'word-safe wrap', 'a11y label'],
+    source: splitTextSrc,
+    highlightLines: [65, 68, 69],
+  },
+  {
+    id: 'decrypted',
+    name: 'DecryptedText',
+    filename: 'DecryptedText.tsx',
+    tagline: 'Text that resolves out of random glyphs, one character at a time.',
+    idea: 'Reveal left to right while scrambling everything not yet reached.',
+    note: 'Where SplitText moves finished letters into place, this resolves them out of noise. A timer scrambles the whole string from a fixed glyph set, then walks a reveal pointer left to right: every character before the pointer is already its true letter, everything after it keeps flickering, until the pointer passes the end and the real text locks in. It plays once when it scrolls into view and again on hover, so it reads as something you can re-trigger. Spaces stay spaces, never noise, so the word shape is legible the whole way through — and reduced motion skips straight to the final text.',
+    tags: ['setInterval', 'reveal pointer', 'reduced-motion'],
+    source: decryptedTextSrc,
+    highlightLines: [34, 38, 39, 40],
   },
   {
     id: 'reveal',
