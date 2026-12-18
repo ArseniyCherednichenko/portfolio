@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import { useFinePointer } from '../hooks/useFinePointer'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 
 // An editorial index of large rows where hovering a row floats a generative
@@ -72,20 +73,6 @@ function previewBlobs(label: string): Blob[] {
     x: random() * 72,
     y: random() * 58,
   }))
-}
-
-// True only for a real mouse/trackpad. Touch users keep the clean static list.
-function useFinePointer() {
-  const [fine, setFine] = useState(false)
-  useEffect(() => {
-    if (!window.matchMedia) return
-    const m = window.matchMedia('(pointer: fine)')
-    const on = () => setFine(m.matches)
-    on()
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return fine
 }
 
 const PREVIEW_W = 264

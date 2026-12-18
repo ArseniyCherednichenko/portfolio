@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
+import { useFinePointer } from '../hooks/useFinePointer'
 import { motion, useMotionValue, useMotionTemplate, useSpring, useReducedMotion } from 'framer-motion'
 
 interface Props {
@@ -11,21 +12,6 @@ interface Props {
   /** Optional small prompt shown under the text — only on fine pointers with motion allowed. */
   hint?: string
   className?: string
-}
-
-// True only for a real mouse/trackpad with motion allowed. Touch and
-// reduced-motion users get the statement fully lit and legible instead.
-function useFinePointer() {
-  const [fine, setFine] = useState(false)
-  useEffect(() => {
-    if (!window.matchMedia) return
-    const m = window.matchMedia('(pointer: fine)')
-    const on = () => setFine(m.matches)
-    on()
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return fine
 }
 
 function words(text: string, highlight: string[], lit: boolean) {
