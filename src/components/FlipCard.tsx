@@ -1,4 +1,5 @@
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
+import { useFinePointer } from '../hooks/useFinePointer'
 import { motion, useReducedMotion } from 'framer-motion'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -49,18 +50,10 @@ export function FlipCard({
 }: Props) {
   const reduce = useReducedMotion()
   const [flipped, setFlipped] = useState(false)
-  const [fine, setFine] = useState(false)
   const backId = useId()
 
   // Hover-to-flip is a fine-pointer affordance only; touch/keyboard toggle.
-  useEffect(() => {
-    if (!window.matchMedia) return
-    const m = window.matchMedia('(pointer: fine)')
-    const on = () => setFine(m.matches)
-    on()
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
+  const fine = useFinePointer()
 
   const hoverFlips = trigger === 'hover' && fine && !reduce
   const rot = axis === 'y' ? 'rotateY' : 'rotateX'

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react'
+import { useRef, type ReactNode, type PointerEvent } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { useFinePointer } from '../hooks/useFinePointer'
 
 // Link/button that gently pulls toward the cursor (magnetic effect). Renders an
 // anchor when given `href`, otherwise a real <button> (for in-app actions like
@@ -35,22 +36,12 @@ export function MagneticButton({
 }: MagneticButtonProps) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
-  const [finePointer, setFinePointer] = useState(false)
+  // Only lean toward the cursor on a device that actually has one.
+  const finePointer = useFinePointer()
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const sx = useSpring(x, { stiffness: 220, damping: 16, mass: 0.4 })
   const sy = useSpring(y, { stiffness: 220, damping: 16, mass: 0.4 })
-
-  // Only lean toward the cursor on a device that actually has one, and keep in
-  // step if the input situation changes (e.g. a tablet gaining a trackpad).
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return
-    const fine = window.matchMedia('(pointer: fine)')
-    const update = () => setFinePointer(fine.matches)
-    update()
-    fine.addEventListener('change', update)
-    return () => fine.removeEventListener('change', update)
-  }, [])
 
   const magnetic = finePointer && !reduce
 

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react'
+import { useRef, type ReactNode, type MouseEvent } from 'react'
 import { motion, useMotionValue, useMotionTemplate, useReducedMotion } from 'framer-motion'
+import { useFinePointer } from '../hooks/useFinePointer'
 
 // Card with a lime radial glow that follows the cursor on hover.
 //
@@ -13,19 +14,10 @@ import { motion, useMotionValue, useMotionTemplate, useReducedMotion } from 'fra
 export function SpotlightCard({ children, className = '' }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
-  const [finePointer, setFinePointer] = useState(false)
+  const finePointer = useFinePointer()
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const background = useMotionTemplate`radial-gradient(440px circle at ${x}px ${y}px, rgba(220,248,124,0.12), transparent 60%)`
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return
-    const fine = window.matchMedia('(pointer: fine)')
-    const update = () => setFinePointer(fine.matches)
-    update()
-    fine.addEventListener('change', update)
-    return () => fine.removeEventListener('change', update)
-  }, [])
 
   const tracking = finePointer && !reduce
 
