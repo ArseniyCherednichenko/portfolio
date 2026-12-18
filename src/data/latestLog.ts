@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The anatomy page dissects two more components',
+    summary:
+      'Two more of its own pieces run live beside their exact source: the per-letter stagger and the scramble-from-noise reveal.',
+    tag: 'Page',
+  },
+  {
     title: 'One shared hook behind the cursor-aware effects',
     summary:
       'The magnetic buttons, glow cards and hover previews now read one shared hook to tell a mouse from a touch screen.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Following a link moves keyboard focus to the new page and announces its name, so the swap is never silent for assistive tech.',
     tag: 'Polish',
-  },
-  {
-    title: 'A tenth game in the arcade: Sokoban, by hand',
-    summary:
-      'The arcade of hand-built games grew its one that is pure foresight: push every crate onto a target, but you can only ever push, never pull, so a box in a corner is stuck for good and the game is really about the dead ends you have to see coming. Three hand-made levels, an undo that replays the real move history backwards, and a "fewest" that is the true optimum for each board, found offline by exhaustive search — the same honest par Lights Out chases. About the craft, not any one product.',
-    tag: 'Component',
   },
 ]
