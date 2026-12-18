@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'One shared hook behind the cursor-aware effects',
+    summary:
+      'The magnetic buttons, glow cards and hover previews now read one shared hook to tell a mouse from a touch screen.',
+    tag: 'Polish',
+  },
+  {
     title: 'The magnetic buttons and glow cards now rest when asked',
     summary:
       'The cursor-leaning buttons and the glow that follows your pointer now hold still under reduced motion and on touch.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The arcade of hand-built games grew its one that is pure foresight: push every crate onto a target, but you can only ever push, never pull, so a box in a corner is stuck for good and the game is really about the dead ends you have to see coming. Three hand-made levels, an undo that replays the real move history backwards, and a "fewest" that is the true optimum for each board, found offline by exhaustive search — the same honest par Lights Out chases. About the craft, not any one product.',
     tag: 'Component',
-  },
-  {
-    title: 'Moving between pages is quicker, and can hold still',
-    summary:
-      'Switching pages now honours reduced motion like the rest of the chrome, and a quicker exit stops each navigation stalling for most of a second.',
-    tag: 'Motion',
   },
 ]
