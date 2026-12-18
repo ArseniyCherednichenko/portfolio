@@ -14,6 +14,7 @@ import { COMPONENT_COUNT } from '../data/stats'
 // page renders the real thing, never a picture of it.
 import { ShinyText } from '../components/ShinyText'
 import { RotatingWord } from '../components/RotatingWord'
+import { DecryptedText } from '../components/DecryptedText'
 import { Reveal as RevealDemo } from '../components/Reveal'
 import { AnimatedCounter } from '../components/AnimatedCounter'
 import { MagneticButton } from '../components/MagneticButton'
@@ -51,6 +52,25 @@ function Demo({ id, nonce }: { id: string; nonce: number }) {
           Built for{' '}
           <RotatingWord words={['the device', 'the browser', 'the details', 'people']} />
         </span>
+      )
+    case 'split':
+      return (
+        <SplitText
+          key={nonce}
+          as="span"
+          text="Made character by character"
+          trigger="mount"
+          gradient
+          className="block text-center font-display text-3xl font-semibold leading-tight sm:text-4xl"
+        />
+      )
+    case 'decrypted':
+      return (
+        <DecryptedText
+          key={nonce}
+          text="RESOLVING FROM NOISE"
+          className="font-mono text-2xl font-semibold tracking-tight text-[#DCF87C] sm:text-3xl"
+        />
       )
     case 'reveal':
       return (
@@ -91,7 +111,7 @@ function Demo({ id, nonce }: { id: string; nonce: number }) {
 }
 
 // Which demos reward a replay (they animate on mount / scroll-in).
-const REPLAYABLE = new Set(['reveal', 'counter'])
+const REPLAYABLE = new Set(['reveal', 'counter', 'split', 'decrypted'])
 
 function TagChips({ tags }: { tags: string[] }) {
   return (
