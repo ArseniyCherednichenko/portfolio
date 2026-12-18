@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The magnetic buttons and glow cards now rest when asked',
+    summary:
+      'The cursor-leaning buttons and the glow that follows your pointer now hold still under reduced motion and on touch.',
+    tag: 'Polish',
+  },
+  {
     title: 'The poster studio has curated starting points',
     summary:
       'A row of hand-picked compositions on the studio page — tap one to load it, then turn the dials until it is yours.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Switching pages now honours reduced motion like the rest of the chrome, and a quicker exit stops each navigation stalling for most of a second.',
     tag: 'Motion',
-  },
-  {
-    title: 'A reading page — the shelf, built in the open',
-    summary:
-      'A new /reading page, the honest companion to now and uses: the handful of real questions the reading circles come first, each linked back to where that thinking already lives on the site, and the specific titles are deliberately still filling — honest open slots, not invented books. It also discharges the old "shelf to fill in" line on the now page into a real destination. About the person, not any one product.',
-    tag: 'Page',
   },
 ]
