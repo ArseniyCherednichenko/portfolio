@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The home build-log feed, tidied and truer',
+    summary:
+      'The landing feed is trimmed back to glanceable lines, and arrowing through it now steps from the row that has focus.',
+    tag: 'Polish',
+  },
+  {
     title: 'Two more ways into the playground',
     summary:
       'Collections grows to ten: a thread for type set in motion, and one for shapes a single rule draws exactly.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A new generative piece: a closed loop that only gains length and, unable to cross itself, folds into brain-coral.',
     tag: 'Component',
-  },
-  {
-    title: "The build log's own summary reads cleanly again",
-    summary:
-      'A chapter frame had swollen into a 21,000-character run-on; it is a sentence or two again, and drift-proofed.',
-    tag: 'Polish',
   },
 ]
