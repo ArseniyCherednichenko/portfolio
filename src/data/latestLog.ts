@@ -48,7 +48,7 @@ export const LATEST_LOG: LogHeadline[] = [
   {
     title: 'The anatomy page dissects two more components',
     summary:
-      'Two more of its own pieces run live beside their exact source: the per-letter stagger and the scramble-from-noise reveal.',
+      'Two more of its own pieces run live beside their source: the per-letter stagger and the scramble-from-noise reveal.',
     tag: 'Page',
   },
   {
@@ -78,13 +78,13 @@ export const LATEST_LOG: LogHeadline[] = [
   {
     title: 'A seed that grows its own leaf veins',
     summary:
-      'A new generative piece: a seed reaches veins toward a cloud of scattered hormone and forks to fill it. Set the density, or drag to feed it toward your hand.',
+      'A new generative piece: a seed reaches veins into a cloud of scattered hormone, forking to fill it. Drag to feed it.',
     tag: 'Component',
   },
   {
     title: 'A membrane that folds itself into coral',
     summary:
-      'A new generative piece: a closed loop that only ever gains length and, unable to cross itself, folds the slack into brain-coral. Set the fold, or drag to carve a channel.',
+      'A new generative piece: a closed loop that only gains length and, unable to cross itself, folds into brain-coral.',
     tag: 'Component',
   },
   {
