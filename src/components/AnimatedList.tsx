@@ -67,17 +67,27 @@ export function AnimatedList({
     rowRefs.current[next]?.focus()
   }
 
+  // The row the keyboard should step from is the one that actually holds focus,
+  // not whichever row the mouse last hovered — `active` tracks hover OR focus,
+  // so reading it here would let a stray hover hijack arrow navigation. The
+  // keydown only bubbles up while a row is focused, so the active element is a
+  // row; fall back to `active` only if that lookup ever misses.
+  const focusedIndex = () => {
+    const i = rowRefs.current.findIndex((el) => el === document.activeElement)
+    return i >= 0 ? i : active
+  }
+
   const onKeyDown = (e: KeyboardEvent) => {
     switch (e.key) {
       case 'ArrowDown':
       case 'ArrowRight':
         e.preventDefault()
-        moveFocus(active + 1)
+        moveFocus(focusedIndex() + 1)
         break
       case 'ArrowUp':
       case 'ArrowLeft':
         e.preventDefault()
-        moveFocus(active - 1)
+        moveFocus(focusedIndex() - 1)
         break
       case 'Home':
         e.preventDefault()
