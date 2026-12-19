@@ -18,7 +18,7 @@ import { ALL_CONTENT_ENTRIES } from './contents'
  * chunk, so deriving this from `LIBRARY_COUNT` would drag that whole table into
  * the eager Home bundle. Instead a dev-only invariant in `library.ts` fails
  * loudly if this ever drifts from the real catalogue total. */
-export const COMPONENT_COUNT = 425
+export const COMPONENT_COUNT = 426
 
 /** Distinct top-level routed pages the site serves — each with its own custom
  * layout and deep-linkable. This is exactly the set the /contents index
