@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Two more ways into the playground',
+    summary:
+      'Collections grows to ten: a thread for type set in motion, and one for shapes a single rule draws exactly.',
+    tag: 'Page',
+  },
+  {
     title: 'A cell field that drifts, divides and heals',
     summary:
       'A new generative piece: a continuous cellular automaton whose soft cells grow and divide. Drag to sow new ones.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A chapter frame had swollen into a 21,000-character run-on; it is a sentence or two again, and drift-proofed.',
     tag: 'Polish',
-  },
-  {
-    title: 'The page count no longer contradicts itself',
-    summary:
-      'The contents index and the stat tiles disagreed on how many pages the site has; it now derives from one source, so it can never drift.',
-    tag: 'Infra',
   },
 ]
