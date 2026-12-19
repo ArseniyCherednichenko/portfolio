@@ -332,6 +332,7 @@ import { ChaosGame } from '../components/ChaosGame'
 import { DragonCurve } from '../components/DragonCurve'
 import { DifferentialGrowth } from '../components/DifferentialGrowth'
 import { Venation } from '../components/Venation'
+import { Lenia } from '../components/Lenia'
 import { Superformula } from '../components/Superformula'
 import { TimesTable } from '../components/TimesTable'
 import { StickerPeel } from '../components/StickerPeel'
@@ -9863,6 +9864,52 @@ export default function Playground() {
                 DPR-capped and resize-stable; drag across it while it grows and your pointer seeds fresh hormone, so the
                 veins turn and reach toward your hand. Reduced motion grows the whole tree to exhaustion in one bounded
                 pass and holds it still, with no pointer.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* LENIA — a continuous cellular automaton: soft solitons that drift, divide and heal */}
+        <Reveal>
+          <div id="lenia" data-experiment="Lenia" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Emergence</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  Conway&rsquo;s Life with every hard edge dissolved &mdash; smooth states, smooth time, a smooth ring of
+                  neighbours &mdash; and out of that, soft blobs that look alive.
+                </p>
+              </div>
+              <Lenia className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Lenia</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The one whole kind of life the shelf&rsquo;s other automata were missing. Conway&rsquo;s Life and its
+                neighbours here &mdash; the elementary rules, the cyclic field, Langton&rsquo;s ant &mdash; all live on a
+                hard grid: a cell is on or off, a step is a tick, a neighbour is one of eight. Lenia (Bert Chan, 2018)
+                dissolves all three of those edges at once. The state is a real number between nought and one, not a bit;
+                the step is a small slice of continuous time, not a tick; and a cell&rsquo;s neighbourhood is a smooth ring
+                that reaches several cells out, weighted by distance. Out of that smoothness it grows the thing the
+                discrete automata never quite manage: soft, rounded, self-maintaining blobs &mdash; <em>solitons</em>
+                {' '}&mdash; that hold their shape, drift, divide and heal, the closest a cellular automaton comes to looking
+                alive. The whole engine is two functions and nothing else: a fixed ring <em>kernel</em> says how much each
+                neighbour within reach counts &mdash; a Gaussian shell peaking half-way out, so a cell feels an annulus
+                around it, not a disc &mdash; and convolving the field with it gives every cell a smooth neighbourhood
+                reading; then a bell-shaped <em>growth</em> map feeds a cell whose reading sits at the sweet spot and
+                starves one too empty or too crowded. One update is add the growth, clamp to nought-to-one, run forward a
+                slice of time &mdash; no special-cased births or deaths, no table of rules; the lifelike behaviour is
+                entirely emergent from a ring and a bell. Left alone the field relaxes into a standing lattice, so this one
+                slowly drifts the growth centre back and forth across a narrow climate band &mdash; the field never quite at
+                rest, forever loosening and re-knitting as the sweet spot shifts, the same trick the Ising magnet plays with
+                temperature. The growth dial sets that climate, from a sparse scatter of cells to a dense living field, and
+                drift can be switched off to let it settle and hold. The seed is a fixed mulberry32, never Math.random or
+                the wall clock, so a cast seeds the same world every load and Recast reseeds for a new one; the sim runs on
+                a downscaled float grid wrapped toroidally and is drawn into a small ImageData the browser scales up, which
+                gives the soft biological edges for free. A cell is inked by how full it is, a dark rest warming through
+                teal to a bright lime wherever it is actively growing, so the living front reads straight off the field.
+                Drag across it and your pointer sows a soft dose of matter, so new solitons bloom in your wake. Reduced
+                motion runs the field forward to a settled lattice and holds it, with no loop, no drift and no pointer.
               </p>
             </div>
           </div>
