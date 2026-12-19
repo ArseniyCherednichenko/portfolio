@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A cell field that drifts, divides and heals',
+    summary:
+      'A new generative piece: a continuous cellular automaton whose soft cells grow and divide. Drag to sow new ones.',
+    tag: 'Component',
+  },
+  {
     title: 'The anatomy page dissects two more components',
     summary:
       'Two more of its own pieces run live beside their exact source: the per-letter stagger and the scramble-from-noise reveal.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The contents index and the stat tiles disagreed on how many pages the site has; it now derives from one source, so it can never drift.',
     tag: 'Infra',
-  },
-  {
-    title: 'Changing pages now speaks, and moves focus',
-    summary:
-      'Following a link moves keyboard focus to the new page and announces its name, so the swap is never silent for assistive tech.',
-    tag: 'Polish',
   },
 ]
