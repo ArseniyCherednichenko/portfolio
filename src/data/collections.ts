@@ -313,6 +313,74 @@ export const COLLECTIONS: Collection[] = [
       },
     ],
   },
+  {
+    id: 'letters-set-moving',
+    num: '09',
+    title: 'Letters, set moving',
+    blurb:
+      'Type is the thing I touch most, so these are the pieces where the words themselves are the motion — not the frame around them. The one family on the shelf you read, and sometimes rearrange, rather than just watch.',
+    picks: [
+      {
+        name: 'Particle type',
+        anchor: 'particle-type',
+        note: 'A word that precipitates out of a cloud of drifting particles, holds, then scatters when you push the cursor through it and pulls itself back together. The letters are only targets; the swarm finds them.',
+      },
+      {
+        name: 'Typing thread',
+        anchor: 'typing-thread',
+        note: 'The one beat every chat and assistant interface rides on — the three dots holding the pause, then a reply streaming in behind a caret. The subject is the turn-taking, not a typewriter.',
+      },
+      {
+        name: 'Text reveal card',
+        anchor: 'text-reveal',
+        note: 'Drag across it and the top line wipes aside to uncover a second one underneath. A small joke that only lands because the seam tracks your cursor exactly.',
+      },
+      {
+        name: 'Letterpress',
+        anchor: 'letterpress',
+        note: 'Type pressed into the surface instead of laid on top — the deep bite and the catch of light a real press leaves in paper. All inset and shadow, nothing photographed in.',
+      },
+      {
+        name: 'Magnetic poetry',
+        anchor: 'magnetic-poetry',
+        note: 'The fridge-magnet kit — a loose scatter of word tiles you pick up and slide into a line. The one piece here you compose with rather than read.',
+      },
+    ],
+  },
+  {
+    id: 'one-rule-drawn-out',
+    num: '10',
+    title: 'One rule, drawn out',
+    blurb:
+      'No randomness anywhere in these — each is a single rule or equation followed exactly, and the figure is whatever that rule was always going to make. The opposite of the emergence shelf: nothing is left to chance, and the shape still surprises you.',
+    picks: [
+      {
+        name: 'Space-filling curve',
+        anchor: 'hilbert-curve',
+        note: 'One unbroken line that bends to visit every cell of the grid without ever crossing itself, folding tighter each time it subdivides. A one-dimensional thread that fills a two-dimensional square.',
+      },
+      {
+        name: 'Aperiodic tiling',
+        anchor: 'penrose',
+        note: 'Two rhombus tiles that cover the plane edge to edge and never once repeat — slide the whole thing any distance and it will not line back up. The picture behind quasicrystals, which took a Nobel to be believed.',
+      },
+      {
+        name: 'Superformula',
+        anchor: 'superformula',
+        note: 'One equation of Gielis\u2019s — a radius for each angle — and a couple of numbers that walk it from a circle through triangles, flowers, gears and stars without a seam. A whole zoo from a single line of maths.',
+      },
+      {
+        name: 'Guilloché',
+        anchor: 'guilloche',
+        note: 'The interwoven engine-turned lattice on a watch dial or a banknote border, drawn by the same two-wheel geometry the real rose engine turns. Security you were meant to stop and admire.',
+      },
+      {
+        name: 'Curve stitching',
+        anchor: 'curve-stitch',
+        note: 'Straight thread after straight thread between two rays, and a clean parabola appears in the gaps they leave. No curve is ever drawn — the eye assembles it from the crossings.',
+      },
+    ],
+  },
 ]
 
 /** Total curated picks across every collection — a live count for the intro. */
