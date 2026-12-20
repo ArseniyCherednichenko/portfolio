@@ -265,7 +265,10 @@ export function Platonic({ className = '' }: { className?: string }) {
       // Vertices as small warm points, same near weighting.
       for (let k = 0; k < verts.length; k++) {
         const t = (proj[k].z - minZ) / span
-        const rad = (1.1 + t * 2.7) * (0.7 + 0.3 * fade)
+        // fade is clamped to [0,1] at integration, so this stays positive; the
+        // Math.max(0, …) is a last-ditch guard so a bad frame can never hand
+        // arc() a negative radius (which throws IndexSizeError and kills the page).
+        const rad = Math.max(0, (1.1 + t * 2.7) * (0.7 + 0.3 * fade))
         ctx!.fillStyle = `rgba(${Math.round(ar + (255 - ar) * t)},${Math.round(
           ag + (255 - ag) * t * 0.7,
         )},${Math.round(ab)},${((0.3 + t * 0.6) * fade).toFixed(3)})`
@@ -340,9 +343,13 @@ export function Platonic({ className = '' }: { className?: string }) {
     let last = performance.now()
     const CAP = 6 // clamp a wild throw
     function tick(now: number) {
-      const dt = Math.min(0.05, (now - last) / 1000)
+      // Clamp the delta to [0, 0.05]: under heavy load the rAF timestamp can
+      // arrive non-monotonic (now < last), and a negative dt would run the intro
+      // ease away from 1 — unbounded — turning `fade` negative and poisoning every
+      // radius/alpha downstream. Time never moves backward here.
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000))
       last = now
-      intro += (1 - intro) * Math.min(1, dt * 4)
+      intro = Math.min(1, intro + (1 - intro) * Math.min(1, dt * 4))
       if (!dragging) {
         // Inertia from the throw, bleeding off over a quiet idle drift.
         velYaw *= Math.pow(0.12, dt)
