@@ -333,6 +333,7 @@ import { DragonCurve } from '../components/DragonCurve'
 import { DifferentialGrowth } from '../components/DifferentialGrowth'
 import { Venation } from '../components/Venation'
 import { Lenia } from '../components/Lenia'
+import { Percolation } from '../components/Percolation'
 import { Superformula } from '../components/Superformula'
 import { TimesTable } from '../components/TimesTable'
 import { StickerPeel } from '../components/StickerPeel'
@@ -9910,6 +9911,47 @@ export default function Playground() {
                 teal to a bright lime wherever it is actively growing, so the living front reads straight off the field.
                 Drag across it and your pointer sows a soft dose of matter, so new solitons bloom in your wake. Reduced
                 motion runs the field forward to a settled lattice and holds it, with no loop, no drift and no pointer.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH PERCOLATION — the geometric phase transition: the giant cluster snaps across at p_c */}
+        <Reveal>
+          <div id="percolation" data-experiment="Percolation" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Emergence</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  Fill each cell of a grid at random, and ask whether the filled ones join up edge to edge. Below one
+                  sharp density they never do; above it, almost always, they do.
+                </p>
+              </div>
+              <Percolation className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Percolation</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The geometric phase transition the shelf&rsquo;s physics was still missing. The Ising magnet beside it has
+                a transition too, but a different kind &mdash; there a temperature drives spins to agree, and the order
+                lives in the energy. Here there is no energy and no dynamics at all, only geometry: fill each cell of the
+                square lattice, each independently, with probability <em>p</em>, and ask one question &mdash; do the
+                filled cells join into a cluster that reaches clear across the field? The astonishing answer is that the
+                crossing does not come on gradually. Below a sharp critical probability the filled cells sit in small,
+                separate islands, and no patience connects them; above it, almost certainly, one giant cluster spans the
+                whole grid edge to edge. The switch happens at a single value &mdash; for sites on the square lattice,{' '}
+                <em>p</em><sub>c</sub> = 0.5927&hellip;, a number found only by computation and never solved in closed
+                form. It is the cleanest phase transition there is, driven by nothing but connectivity: a coffee filter
+                that suddenly lets water through, a forest fire that suddenly jumps the whole stand, a gel that suddenly
+                sets, are all this one number. Each cell is given a fixed random threshold once, so raising <em>p</em>
+                {' '}only ever opens more cells &mdash; sweeping it is a smooth flood, not a flicker &mdash; and the field
+                slowly drifts <em>p</em> back and forth across the critical band, so you watch the giant cluster snap into
+                being as <em>p</em> climbs past <em>p</em><sub>c</sub> and dissolve back into islands as it falls. Every
+                frame a union-find pass joins the open cells; the one cluster that reaches from the top edge to the bottom
+                is lit in lime, the rest held in teal and dimmed by how small they are. The density dial sets the climate,
+                drift can be switched off to hold a single <em>p</em>, the lattice is seeded from a fixed mulberry32 so a
+                cast is the same every load and Recast reseeds, and dragging wets a disc of cells open so you can bridge
+                two islands by hand. Reduced motion computes the field once at the set density and holds it still.
               </p>
             </div>
           </div>
