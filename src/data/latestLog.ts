@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The moment a grid suddenly connects edge to edge',
+    summary:
+      'A new generative piece: fill a grid at random, and one giant cluster snaps across at a single critical density.',
+    tag: 'Component',
+  },
+  {
     title: 'The home build-log feed, tidied and truer',
     summary:
       'The landing feed is trimmed back to glanceable lines, and arrowing through it now steps from the row that has focus.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'A seed that grows its own leaf veins',
     summary:
       'A new generative piece: a seed reaches veins into a cloud of scattered hormone, forking to fill it. Drag to feed it.',
-    tag: 'Component',
-  },
-  {
-    title: 'A membrane that folds itself into coral',
-    summary:
-      'A new generative piece: a closed loop that only gains length and, unable to cross itself, folds into brain-coral.',
     tag: 'Component',
   },
 ]
