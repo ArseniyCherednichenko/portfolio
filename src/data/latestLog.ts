@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A tree that cuts space to follow a moving crowd',
+    summary:
+      'A new piece: a quadtree rebuilds around drifting points every frame. Hover to range-query it, or herd the points.',
+    tag: 'Component',
+  },
+  {
     title: 'The moment a grid suddenly connects edge to edge',
     summary:
       'A new generative piece: fill a grid at random, and one giant cluster snaps across at a single critical density.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Two new threads — maths made visible and the lit read-outs — and a jump rail that marks the one you are reading.',
     tag: 'Page',
-  },
-  {
-    title: 'A seed that grows its own leaf veins',
-    summary:
-      'A new generative piece: a seed reaches veins into a cloud of scattered hormone, forking to fill it. Drag to feed it.',
-    tag: 'Component',
   },
 ]
