@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The tumbling solids survive a stuttering frame',
+    summary:
+      'Hunted a crash on the playground: a backward frame-time poisoned the Platonic solids. Clamped time, held the fade.',
+    tag: 'Polish',
+  },
+  {
     title: 'A tree that cuts space to follow a moving crowd',
     summary:
       'A new piece: a quadtree rebuilds around drifting points every frame. Hover to range-query it, or herd the points.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The poster studio has curated starting points',
     summary:
       'A row of hand-picked compositions on the studio page — tap one to load it, then turn the dials until it is yours.',
-    tag: 'Page',
-  },
-  {
-    title: 'Two new collections, and a rail that tracks you',
-    summary:
-      'Two new threads — maths made visible and the lit read-outs — and a jump rail that marks the one you are reading.',
     tag: 'Page',
   },
 ]
