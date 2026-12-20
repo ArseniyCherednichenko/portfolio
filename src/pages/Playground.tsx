@@ -334,6 +334,7 @@ import { DifferentialGrowth } from '../components/DifferentialGrowth'
 import { Venation } from '../components/Venation'
 import { Lenia } from '../components/Lenia'
 import { Percolation } from '../components/Percolation'
+import { Quadtree } from '../components/Quadtree'
 import { Superformula } from '../components/Superformula'
 import { TimesTable } from '../components/TimesTable'
 import { StickerPeel } from '../components/StickerPeel'
@@ -9952,6 +9953,47 @@ export default function Playground() {
                 drift can be switched off to hold a single <em>p</em>, the lattice is seeded from a fixed mulberry32 so a
                 cast is the same every load and Recast reseeds, and dragging wets a disc of cells open so you can bridge
                 two islands by hand. Reduced motion computes the field once at the set density and holds it still.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH QUADTREE — the first spatial data structure: detail follows the density */}
+        <Reveal>
+          <div id="quadtree" data-experiment="Quadtree" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Structure</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  A cloud of points, and the space around them cut into four again and again until no box holds more than
+                  a handful. Detail goes wherever the points are.
+                </p>
+              </div>
+              <Quadtree className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Quadtree</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The first spatial <em>data structure</em> on the shelf. The physics toys beside it move points and the
+                fractals draw them; this one organises them. A cloud of points drifts across the field, and every single
+                frame the space is re-partitioned around wherever they happen to be: the whole field is one box, and any
+                box holding more than the set capacity splits into four, each quarter splitting again by the same rule,
+                until no box holds too many. It is the structure that makes spatial work fast &mdash; collision checks,
+                nearest-neighbour lookups, the Barnes&ndash;Hut approximation the three-body toy would need to scale
+                &mdash; because the tree already knows which points are near which, without ever comparing all pairs. The
+                point of it reads straight off the field: detail goes where the points are, so empty stretches stay one
+                large box while a tight knot shatters into a fine mosaic, the boxes tinted by depth from dim teal to
+                bright lime so the tree&rsquo;s shape draws a contour of density. Two ways to drive it, one switch apart.
+                In <em>query</em> mode the pointer is a range search &mdash; a box tracks your cursor, the tree is walked
+                to answer which points fall inside, and only the boxes whose bounds overlap the query are visited and lit,
+                the rest pruned and dimmed, so you watch the search touch a handful of boxes rather than the whole cloud,
+                with the readout naming how few. In <em>pull</em> mode the pointer becomes an attractor: points gather
+                under your cursor, the local density climbs, and the tree subdivides deeper and deeper right where you
+                point. The tree is a real quadtree, built top-down every frame with a non-allocating bump allocator and an
+                in-place four-way partition of a shared index array, and the query is a real recursive walk that prunes on
+                bounds; the cloud is seeded from a fixed mulberry32 so a cast is the same every load, the capacity dial
+                sets how many points a box may hold before it splits, and Recast reseeds. Reduced motion seeds the cloud
+                once and draws the subdivision still &mdash; the structure itself is the thing to see.
               </p>
             </div>
           </div>
