@@ -179,7 +179,13 @@ export function Oscilloscope({ className = '' }: { className?: string }) {
     }
 
     function tick(now: number) {
-      const dt = Math.min(0.05, (now - last) / 1000)
+      // Floor the delta at 0: under the full Playground's load the browser can
+      // hand rAF a timestamp behind the previous one (non-monotonic), and a
+      // negative dt would run the lean/speed eases below backward until they
+      // diverge — a runaway `speed` then explodes `steps` into a tab-freezing
+      // loop and a runaway `leanX` indexes RATIOS out of bounds (NaN). Time
+      // never moves backward here, so clamp it.
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000))
       last = now
 
       // Ease pointer lean home so the figure is calm when untouched.
