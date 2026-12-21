@@ -237,6 +237,19 @@ export const DECISIONS: readonly Decision[] = [
       'A handful of dependencies to track, update, and trust, and a judgement call at every fork about which side of the line a problem falls on — a rule with a grey edge rather than a clean “never install anything.”',
     evidence: { label: 'The open-source shoulders', to: '/thanks' },
   },
+  {
+    id: 'seeded-random',
+    index: '16',
+    area: 'Craft',
+    chose: 'Seeded, reproducible randomness in the generative work',
+    over: 'Reaching for Math.random wherever a piece needs chance',
+    claim: 'The same seed always draws the same thing.',
+    body:
+      'The generative pieces — the fields, the posters, the scattered points — never call the language’s built-in Math.random. Each runs on a small seeded generator, so a given seed always redraws the exact same frame, and the still a moving piece settles to under reduced motion is a chosen, stable image rather than whatever the dice happened to roll on that paint. Chance you cannot reproduce is chance you cannot compose with or debug; a seed turns a random-looking result into a deterministic one you can return to, link to, and trust to look the same tomorrow.',
+    cost:
+      'Every generative component carries its own generator and has to thread a seed through, instead of reaching for the one already in the language, and genuine entropy — a thing meant to differ on every run — has to be opted into on purpose rather than being the default.',
+    evidence: { label: 'A poster, reproducible from its seed', to: '/studio' },
+  },
 ]
 
 export const DECISION_COUNT = DECISIONS.length
