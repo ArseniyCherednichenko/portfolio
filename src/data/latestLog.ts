@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Points scattered evenly, yet with no grid to see',
+    summary:
+      'A new generative piece: an even-but-random scatter grows outward, no two points ever closer than a set distance.',
+    tag: 'Component',
+  },
+  {
     title: 'The playground toys hold steady when a frame slips',
     summary:
       'Hardened nine canvas pieces against a backward frame-time: their motion eases now refuse to run in reverse under load.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'One shared hook behind the cursor-aware effects',
     summary:
       'The magnetic buttons, glow cards and hover previews now read one shared hook to tell a mouse from a touch screen.',
-    tag: 'Polish',
-  },
-  {
-    title: 'The magnetic buttons and glow cards now rest when asked',
-    summary:
-      'The cursor-leaning buttons and the glow that follows your pointer now hold still under reduced motion and on touch.',
     tag: 'Polish',
   },
 ]
