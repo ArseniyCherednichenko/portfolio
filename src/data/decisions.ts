@@ -224,6 +224,19 @@ export const DECISIONS: readonly Decision[] = [
       'Body text is not pixel-identical for every visitor — someone without Inter installed reads a near-neighbour system sans instead. That is the deliberate trade: perfect body type everywhere would mean shipping and blocking on a second font the page reads fine without.',
     evidence: { label: 'Both faces, up close', to: '/specimen' },
   },
+  {
+    id: 'load-bearing-deps',
+    index: '15',
+    area: 'Scope',
+    chose: 'Lean on a few load-bearing libraries, hand-build the rest',
+    over: 'Either zero dependencies or a full framework',
+    claim: 'Borrow the runtime; write the interface.',
+    body:
+      'The runtime rests on a short list — React for the component model, React Router for the URL, Framer Motion for the spring physics — and almost nothing else; every piece of interface above them is written in this repo. “Build it by hand” was never a vow to reinvent a rendering library or a physics solver from first principles — that is not craft, it is pride. The line is drawn at the few load-bearing primitives a lifetime of effort would not improve on, and everything expressive above them — the components, the motion choices, the layout — is mine.',
+    cost:
+      'A handful of dependencies to track, update, and trust, and a judgement call at every fork about which side of the line a problem falls on — a rule with a grey edge rather than a clean “never install anything.”',
+    evidence: { label: 'The open-source shoulders', to: '/thanks' },
+  },
 ]
 
 export const DECISION_COUNT = DECISIONS.length
