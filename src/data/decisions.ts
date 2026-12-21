@@ -250,6 +250,19 @@ export const DECISIONS: readonly Decision[] = [
       'Every generative component carries its own generator and has to thread a seed through, instead of reaching for the one already in the language, and genuine entropy — a thing meant to differ on every run — has to be opted into on purpose rather than being the default.',
     evidence: { label: 'A poster, reproducible from its seed', to: '/studio' },
   },
+  {
+    id: 'honest-placeholders',
+    index: '17',
+    area: 'Honesty',
+    chose: 'Mark the blanks honestly where real content is not ready',
+    over: 'Filling the gaps with plausible invented detail',
+    claim: 'An empty slot is labelled, never faked.',
+    body:
+      'Where a section is built to hold real content that does not exist yet — books not yet on the shelf, a focus not yet written up — the gap renders as a visible “to fill in” slot rather than being papered over with a convincing invention. It would be trivial to fabricate a reading list or a testimonial that reads well; it would also be a lie, and a portfolio that lies about the small things has given a visitor no reason to believe the large ones. A labelled blank is an honest promise to fill it in; invented filler is only a quieter kind of dishonesty.',
+    cost:
+      'The site shows its unfinished edges in plain sight — a shelf with open slots reads as less “complete” than one padded with made-up titles would, and the honest version asks a visitor to accept a visible gap where a fake could have hidden it.',
+    evidence: { label: 'The shelf, with its slots left honest', to: '/reading' },
+  },
 ]
 
 export const DECISION_COUNT = DECISIONS.length
