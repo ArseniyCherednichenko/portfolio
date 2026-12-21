@@ -363,7 +363,7 @@ export function Gears({ className = '', teeth = DEFAULT_TEETH }: GearsProps) {
   const step = useCallback(
     (now: number) => {
       if (!lastRef.current) lastRef.current = now
-      const dt = Math.min((now - lastRef.current) / 1000, 0.05)
+      const dt = Math.min(Math.max(0, (now - lastRef.current) / 1000), 0.05)
       lastRef.current = now
 
       const dragging = !!dragRef.current
