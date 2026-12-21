@@ -326,6 +326,7 @@ import { Pathfinding } from '../components/Pathfinding'
 import { WaveCollapse } from '../components/WaveCollapse'
 import { Voronoi } from '../components/Voronoi'
 import { CirclePacking } from '../components/CirclePacking'
+import { Poisson } from '../components/Poisson'
 import { Aggregate } from '../components/Aggregate'
 import { BarnsleyFern } from '../components/BarnsleyFern'
 import { ChaosGame } from '../components/ChaosGame'
@@ -9636,6 +9637,49 @@ export default function Playground() {
                 field settles; one canvas, one rAF loop, DPR-capped, no per-circle React state and no wall clock. Reduced
                 motion computes a complete packing once, in full, and paints it still — and the cursor does not carve,
                 because there is no regrowth to answer it.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH POISSON — blue-noise sampling: even but random, no two points closer than r */}
+        <Reveal>
+          <div id="poisson" data-experiment="Poisson" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Sampling</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  Scatter points as evenly as possible while keeping them genuinely random &mdash; no two closer than a
+                  set distance, and no grid you can read off.
+                </p>
+              </div>
+              <Poisson className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Poisson</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                Blue-noise sampling, the point distribution that sits between the two extremes the rest of this family
+                lives at. The Circle packing and Aggregate place by pure chance, where points clump and leave holes
+                because independence has no memory of its neighbours; the Phyllotaxis spiral lays them on a perfect
+                golden-angle lattice, even but obviously regular. Blue noise is the thing in between, and the thing most
+                of nature and most good rendering actually want: points as evenly spread as possible while staying
+                genuinely random, no two closer than a minimum distance <em>r</em>, yet with no lattice to read off. It
+                is how a retina spaces its cones, how stippling and dithering hide their seams, how a renderer samples
+                without the aliasing a regular grid would ring with. The trick that makes it cheap is Robert
+                Bridson&rsquo;s (2007): a background grid of cells sized <em>r</em>/&radic;2 holds at most one point each,
+                so &ldquo;is anything within <em>r</em> of here?&rdquo; only ever checks a 5&times;5 block of cells rather
+                than every point placed. Start from one seed on an active list; each step takes a random active point and
+                throws candidates into the ring between <em>r</em> and 2<em>r</em> around it, keeping the first that
+                lands clear and sending it active too; a point that fails every throw is spent and leaves the list. When
+                the list empties the plane is tiled as densely as the minimum distance allows &mdash; a maximal
+                blue-noise set, and provably linear in the number of points. This field grows that set a few dozen steps
+                a frame, so you watch the even front spread outward and flood the space, the newest points glowing lime
+                at the edge and cooling to teal as they settle. The Spacing dial sets <em>r</em>; Discs draws each point
+                as a circle just under <em>r</em>/2 across so the circles crowd right up to one another and never
+                overlap, the minimum-distance rule made visible as a packing; dragging sows fresh seeds under the cursor;
+                and with Auto on a filled field dissolves and regrows from a new seed. The set is seeded from a fixed
+                mulberry32 so a cast is the same every load, and Recast reseeds. Reduced motion samples the full set once
+                and holds it still.
               </p>
             </div>
           </div>
