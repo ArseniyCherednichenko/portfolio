@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The playground toys hold steady when a frame slips',
+    summary:
+      'Hardened nine canvas pieces against a backward frame-time: their motion eases now refuse to run in reverse under load.',
+    tag: 'Polish',
+  },
+  {
     title: 'The tumbling solids survive a stuttering frame',
     summary:
       'Hunted a crash on the playground: a backward frame-time poisoned the Platonic solids. Clamped time, held the fade.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The cursor-leaning buttons and the glow that follows your pointer now hold still under reduced motion and on touch.',
     tag: 'Polish',
-  },
-  {
-    title: 'The poster studio has curated starting points',
-    summary:
-      'A row of hand-picked compositions on the studio page — tap one to load it, then turn the dials until it is yours.',
-    tag: 'Page',
   },
 ]
