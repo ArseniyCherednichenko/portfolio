@@ -210,7 +210,7 @@ export function PinScreen({ className, style, spacing = 15 }: PinScreenProps) {
     let dirty = false
     let last = 0
     const loop = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000)
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000))
       last = now
       const busy = step(dt)
       if (busy || dirty) {

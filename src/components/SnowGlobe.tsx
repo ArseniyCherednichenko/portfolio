@@ -440,7 +440,7 @@ export function SnowGlobe({ className, style, count = 150 }: SnowGlobeProps) {
     let raf = 0
     let last = performance.now()
     const loop = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000)
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000))
       last = now
       step(dt)
       paint()
