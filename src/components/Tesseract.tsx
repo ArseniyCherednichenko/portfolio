@@ -212,7 +212,7 @@ export function Tesseract({ className = '' }: { className?: string }) {
     let last = performance.now()
 
     function tick(now: number) {
-      const dt = Math.min(0.05, (now - last) / 1000)
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000))
       last = now
 
       // Ease the pointer lean home so the figure is calm when untouched.

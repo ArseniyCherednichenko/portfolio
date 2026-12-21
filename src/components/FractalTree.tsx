@@ -225,6 +225,7 @@ export function FractalTree({
       let dt = (now - last) / 1000
       last = now
       if (dt > 0.05) dt = 0.05 // clamp after a tab-away
+      if (dt < 0) dt = 0 // floor: a non-monotonic rAF stamp must not rewind the growth clock or run the lean/amp eases backward
       elapsed += dt * 1000
       t += dt
 

@@ -191,6 +191,7 @@ export function WordSphere({
       let dt = (now - last) / 1000
       last = now
       if (dt > 0.05) dt = 0.05 // clamp after a tab-away
+      if (dt < 0) dt = 0 // floor: a non-monotonic rAF stamp must not run the spin eases backward
 
       // Ease the spin toward its target and apply the read-slow.
       velYaw += (tgtYaw - velYaw) * Math.min(1, dt * 4)
