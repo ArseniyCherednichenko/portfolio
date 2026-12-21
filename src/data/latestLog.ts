@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Three more of the calls behind this site',
+    summary:
+      'The decisions page gains three honest trade-offs: chosen libraries, seeded randomness, and labelled blanks.',
+    tag: 'Page',
+  },
+  {
     title: 'Points scattered evenly, yet with no grid to see',
     summary:
       'A new generative piece: an even-but-random scatter grows outward, no two points ever closer than a set distance.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Two more of its own pieces run live beside their source: the per-letter stagger and the scramble-from-noise reveal.',
     tag: 'Page',
-  },
-  {
-    title: 'One shared hook behind the cursor-aware effects',
-    summary:
-      'The magnetic buttons, glow cards and hover previews now read one shared hook to tell a mouse from a touch screen.',
-    tag: 'Polish',
   },
 ]
