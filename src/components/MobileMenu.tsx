@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { GO_TARGETS } from './Keyboard'
 import { useContact } from './ContactDialog'
 import { usePreferences } from './Preferences'
 import { EMAIL, GITHUB_URL } from '../data/contact'
+import { useFocusTrap } from '../hooks/useFocusTrap'
 
 const PANEL_EASE = [0.16, 1, 0.3, 1] as const
 
@@ -42,6 +43,11 @@ export function MobileMenu() {
   const { open: openContact } = useContact()
   const { open: openPrefs } = usePreferences()
   const { pathname } = useLocation()
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  // Keep Tab within the open drawer and return focus to the hamburger on close,
+  // so a keyboard user can't tab onto the page hidden behind it.
+  useFocusTrap(open, panelRef)
 
   // Close on route change so tapping a link dismisses the drawer.
   useEffect(() => setOpen(false), [pathname])
@@ -80,7 +86,9 @@ export function MobileMenu() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[90] flex flex-col bg-[#0A0A0A]/95 backdrop-blur-xl sm:hidden"
+            ref={panelRef}
+            tabIndex={-1}
+            className="fixed inset-0 z-[90] flex flex-col bg-[#0A0A0A]/95 outline-none backdrop-blur-xl sm:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
