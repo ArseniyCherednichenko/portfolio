@@ -520,6 +520,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
                 aria-label="Search commands"
                 role="combobox"
                 aria-expanded
+                aria-autocomplete="list"
                 aria-controls="command-list"
                 // Canonical ARIA combobox wiring: focus stays in the input while
                 // the arrow keys move a virtual selection, so a screen reader is
@@ -536,7 +537,13 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
               </Kbd>
             </div>
 
-            <div ref={listRef} id="command-list" role="listbox" className="max-h-[min(60vh,360px)] overflow-y-auto p-2">
+            <div
+              ref={listRef}
+              id="command-list"
+              role="listbox"
+              aria-label="Commands"
+              className="max-h-[min(60vh,360px)] overflow-y-auto p-2"
+            >
               {filtered.length === 0 && (
                 <p className="px-3 py-8 text-center text-sm text-white/40">No matches for "{query}".</p>
               )}
