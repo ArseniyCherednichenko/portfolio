@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The command menu now reads right to a screen reader',
+    summary:
+      'Cmd+K announces which result is active, and Home and End jump to the first or last match, matching the site\u2019s other menus.',
+    tag: 'Polish',
+  },
+  {
     title: 'A lamp that can only light what no wall hides',
     summary:
       'A new piece: a light casts hard shadows by raycasting to every corner. Move the cursor and the shadows swing.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Collections grows to ten: a thread for type set in motion, and one for shapes a single rule draws exactly.',
     tag: 'Page',
-  },
-  {
-    title: 'A cell field that drifts, divides and heals',
-    summary:
-      'A new generative piece: a continuous cellular automaton whose soft cells grow and divide. Drag to sow new ones.',
-    tag: 'Component',
   },
 ]
