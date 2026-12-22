@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Open dialogs now keep the keyboard, and hand it back',
+    summary:
+      'The command menu, finder, lightbox and mobile menu trap Tab while open and return focus to whatever opened them.',
+    tag: 'Polish',
+  },
+  {
     title: 'The command menu now reads right to a screen reader',
     summary:
       'Cmd+K announces which result is active, and Home and End jump to the first or last match, matching the site\u2019s other menus.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The landing feed is trimmed back to glanceable lines, and arrowing through it now steps from the row that has focus.',
     tag: 'Polish',
-  },
-  {
-    title: 'Two more ways into the playground',
-    summary:
-      'Collections grows to ten: a thread for type set in motion, and one for shapes a single rule draws exactly.',
-    tag: 'Page',
   },
 ]
