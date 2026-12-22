@@ -27,6 +27,7 @@ import { usePreferences } from './Preferences'
 import { useShortcuts } from './Keyboard'
 import { useToast } from './Toast'
 import { Kbd } from './Kbd'
+import { useFocusTrap } from '../hooks/useFocusTrap'
 
 // A site-wide command palette (Cmd/Ctrl+K). Fuzzy-search across pages,
 // projects, and quick actions, then jump with the keyboard. Accessible
@@ -195,6 +196,12 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [libraryItems, setLibraryItems] = useState<LibraryItem[]>([])
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  // Keep Tab inside the palette and hand focus back to the opener on close. The
+  // search field is the landing target; the open effect below also focuses it,
+  // so the trap mostly maintains the cycle and the restore.
+  useFocusTrap(open, panelRef, { initialFocus: inputRef })
 
   const go = useCallback(
     (to: string) => {
@@ -512,7 +519,9 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
           aria-label="Command palette"
         >
           <motion.div
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E0E]/95 shadow-2xl shadow-black/60"
+            ref={panelRef}
+            tabIndex={-1}
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E0E]/95 shadow-2xl shadow-black/60 outline-none"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
