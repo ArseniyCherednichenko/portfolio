@@ -6,6 +6,7 @@ import {
   useState,
 } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useFocusTrap } from '../hooks/useFocusTrap'
 
 // A scoped command-palette for the Playground. The page carries three dozen
 // experiments down one very long scroll; this makes any of them reachable by
@@ -66,6 +67,11 @@ export function PlaygroundFinder() {
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  // Keep Tab inside the finder and return focus to the opener on close; the
+  // search field is the landing target (the open effect focuses it too).
+  useFocusTrap(open, panelRef, { initialFocus: inputRef })
   // A jump is deferred until the overlay has fully closed — scrolling and the
   // flash reflow mid-exit thrash the layout and stall Framer's exit, so we run
   // them from onExitComplete instead of on a timer that lands inside it.
@@ -205,7 +211,9 @@ export function PlaygroundFinder() {
             aria-label="Find an experiment"
           >
             <motion.div
-              className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E0E]/95 shadow-2xl shadow-black/60"
+              ref={panelRef}
+              tabIndex={-1}
+              className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E0E]/95 shadow-2xl shadow-black/60 outline-none"
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
