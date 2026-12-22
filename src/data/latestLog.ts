@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A lamp that can only light what no wall hides',
+    summary:
+      'A new piece: a light casts hard shadows by raycasting to every corner. Move the cursor and the shadows swing.',
+    tag: 'Component',
+  },
+  {
     title: 'Three more of the calls behind this site',
     summary:
       'The decisions page gains three honest trade-offs: chosen libraries, seeded randomness, and labelled blanks.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A new generative piece: a continuous cellular automaton whose soft cells grow and divide. Drag to sow new ones.',
     tag: 'Component',
-  },
-  {
-    title: 'The anatomy page dissects two more components',
-    summary:
-      'Two more of its own pieces run live beside their source: the per-letter stagger and the scramble-from-noise reveal.',
-    tag: 'Page',
   },
 ]
