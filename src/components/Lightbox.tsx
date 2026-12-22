@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { useFocusTrap } from '../hooks/useFocusTrap'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -19,6 +20,11 @@ export function Lightbox({
   caption?: string
 }) {
   const reduce = useReducedMotion()
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  // Trap Tab within the viewer (the close control, plus any focusables in the
+  // content) and hand focus back to whatever opened it on close.
+  useFocusTrap(open, panelRef)
 
   useEffect(() => {
     if (!open) return
@@ -38,7 +44,9 @@ export function Lightbox({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[110] flex flex-col items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-10"
+          ref={panelRef}
+          tabIndex={-1}
+          className="fixed inset-0 z-[110] flex flex-col items-center justify-center bg-black/85 p-4 outline-none backdrop-blur-md sm:p-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
