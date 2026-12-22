@@ -336,6 +336,7 @@ import { Venation } from '../components/Venation'
 import { Lenia } from '../components/Lenia'
 import { Percolation } from '../components/Percolation'
 import { Quadtree } from '../components/Quadtree'
+import { Shadowcast } from '../components/Shadowcast'
 import { Superformula } from '../components/Superformula'
 import { TimesTable } from '../components/TimesTable'
 import { StickerPeel } from '../components/StickerPeel'
@@ -10038,6 +10039,47 @@ export default function Playground() {
                 bounds; the cloud is seeded from a fixed mulberry32 so a cast is the same every load, the capacity dial
                 sets how many points a box may hold before it splits, and Recast reseeds. Reduced motion seeds the cloud
                 once and draws the subdivision still &mdash; the structure itself is the thing to see.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH SHADOWCAST — 2D visibility: a lamp that can only see what no wall stands in front of */}
+        <Reveal>
+          <div id="shadowcast" data-experiment="Shadowcast" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-black/30 px-6 py-12 sm:px-10">
+              <div className="text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Light</span>
+                <p className="mx-auto mt-3 max-w-md text-lg font-medium text-white/85 sm:text-xl">
+                  A lamp in a room of walls can only light what no wall stands in front of. Everything else is, exactly, a
+                  shadow. Move the cursor and watch them swing.
+                </p>
+              </div>
+              <Shadowcast className="mt-10" />
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Shadowcast</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                Two-dimensional visibility, the one thing the shelf had drawn all around but never drawn. There is light
+                here as atmosphere &mdash; the aurora, the orb, the spotlight that chases a cursor &mdash; and there is
+                geometry you can poke, the packings and linkages and the quadtree beside this. Shadowcast is where the two
+                meet: it treats light as a geometric fact. A lamp in a room of walls can see exactly the region that no
+                wall stands in front of, and that visible region is a <em>polygon</em> &mdash; the visibility polygon
+                &mdash; computed honestly, every frame, from wherever the light is. The method is the classic one. A ray
+                aimed at the middle of a wall tells you nothing new; the only angles that matter are the ones that just
+                graze a corner, because a corner is the one place the visible edge can change. So the lamp casts a ray at
+                every corner in the room, plus one a hair to each side of it &mdash; and those side rays are the whole
+                trick, because they slip <em>past</em> the corner to land on whatever wall lies beyond, which is how the
+                far edge of a shadow gets found. Each ray keeps only its nearest hit, a parametric ray&ndash;segment solve
+                against every wall and the four borders; the hits are sorted by angle, and joining them in order is the lit
+                polygon. Fill it with a warm falloff under an additive composite and the open floor and the near faces of
+                the walls brighten while everything behind a wall stays dark &mdash; hard-edged, deterministic shadows, not
+                a soft blur standing in for one. Move the cursor and the shadows swing around their corners in real time;
+                leave it and the lamp drifts the room on its own, nosing around walls it can never pass through, pushed
+                back out whenever it wanders into one. The Occluders dial sets how cluttered the room is, Rays overlays the
+                cast lines so you can watch the corners being grazed, Drift lets the lamp wander, and the room is seeded
+                from a fixed mulberry32 so a cast is the same every load, with Recast laying out a fresh one. Reduced
+                motion pins the lamp at one spot and draws the single still frame once.
               </p>
             </div>
           </div>
