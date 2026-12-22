@@ -477,6 +477,16 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
       setActive((a) => (filtered.length ? (a - 1 + filtered.length) % filtered.length : 0))
+    } else if (e.key === 'Home' && filtered.length) {
+      // Jump to the first / last result, matching the listbox keyboard pattern
+      // the site's other comboboxes (Combobox, Select, TagInput) already honour.
+      // The results list is always shown here, so these drive the highlight
+      // rather than the text caret — preventDefault keeps the caret still.
+      e.preventDefault()
+      setActive(0)
+    } else if (e.key === 'End' && filtered.length) {
+      e.preventDefault()
+      setActive(filtered.length - 1)
     } else if (e.key === 'Enter') {
       e.preventDefault()
       const c = filtered[active]
