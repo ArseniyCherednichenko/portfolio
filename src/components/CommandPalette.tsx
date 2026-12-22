@@ -521,6 +521,14 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
                 role="combobox"
                 aria-expanded
                 aria-controls="command-list"
+                // Canonical ARIA combobox wiring: focus stays in the input while
+                // the arrow keys move a virtual selection, so a screen reader is
+                // only told which row is active if the input points at it. Without
+                // this, arrowing the list is silent to assistive tech. Cleared
+                // when there are no matches so it never dangles at a missing id.
+                aria-activedescendant={
+                  filtered.length && active < filtered.length ? `cmd-opt-${active}` : undefined
+                }
                 className="w-full bg-transparent py-4 text-[15px] text-white placeholder:text-white/30 focus:outline-none"
               />
               <Kbd size="sm" tone="muted" live="Escape" className="hidden sm:inline-flex">
@@ -546,6 +554,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
                     )}
                     <button
                       type="button"
+                      id={`cmd-opt-${i}`}
                       data-index={i}
                       role="option"
                       aria-selected={isActive}
