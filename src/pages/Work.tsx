@@ -144,11 +144,14 @@ function BodyOfWork() {
         </div>
       </Reveal>
       <Reveal delay={0.06}>
-        <p className="mt-4 max-w-2xl font-display text-xl font-medium leading-snug text-white/80 sm:text-2xl">
+        {/* This statement is the section's real heading, so it carries the <h2>:
+            the three pillar cards below use <h3>, and without a level-2 heading
+            here the document outline would jump h1 -> h3 straight out of the hero. */}
+        <h2 className="mt-4 max-w-2xl font-display text-xl font-medium leading-snug text-white/80 sm:text-2xl">
           Two products in the world, an open library of {COMPONENT_COUNT} hand-built pieces, and{' '}
           {DISCIPLINE_COUNT} disciplines underneath.{' '}
           <span className="text-white/55">Guided is one part of the picture, not the frame.</span>
-        </p>
+        </h2>
       </Reveal>
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {PILLARS.map((pillar, i) => (
