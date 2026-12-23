@@ -23,6 +23,12 @@ export interface ProfileCardProps {
   tags: readonly string[]
   /** Optional CTA rendered at the foot of the card. */
   action?: ReactNode
+  /**
+   * Heading level for the name. Defaults to `h3` (a card title). Pass `h2`
+   * where the card is the first identity block under a page `h1`, so the
+   * document outline does not skip a level (e.g. the About hero).
+   */
+  nameAs?: 'h2' | 'h3'
 }
 
 // A holographic identity card that tilts toward the cursor. Distinct from the
@@ -31,9 +37,10 @@ export interface ProfileCardProps {
 // a monogram, and structured identity content. The sheen is kept restrained
 // and lime-forward so it reads as a premium iridescent film, not a toy rainbow.
 // Reduced motion: the card sits still with a faint static sheen, fully legible.
-export function ProfileCard({ name, role, location, initials, status, tags, action }: ProfileCardProps) {
+export function ProfileCard({ name, role, location, initials, status, tags, action, nameAs = 'h3' }: ProfileCardProps) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
+  const NameTag = nameAs
 
   // Pointer position within the card, 0..1 on each axis (centre = 0.5).
   const px = useMotionValue(0.5)
@@ -124,7 +131,7 @@ export function ProfileCard({ name, role, location, initials, status, tags, acti
           </div>
 
           {/* Identity */}
-          <h3 className="mt-7 font-display text-3xl font-bold leading-[1.05] tracking-tight text-white">{name}</h3>
+          <NameTag className="mt-7 font-display text-3xl font-bold leading-[1.05] tracking-tight text-white">{name}</NameTag>
           <p className="mt-2 text-sm leading-relaxed text-white/55">{role}</p>
 
           {/* Location */}

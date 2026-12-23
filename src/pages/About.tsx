@@ -428,6 +428,7 @@ export default function About() {
           className="flex justify-center lg:justify-end"
         >
           <ProfileCard
+            nameAs="h2"
             name="Arseniy Cherednichenko"
             role="Builder - Co-founder of Guided. I work across web, native iOS, and applied AI."
             location="Berlin, Germany"
