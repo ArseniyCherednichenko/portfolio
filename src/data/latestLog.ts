@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Four pages that no longer scroll sideways on a phone',
+    summary:
+      'A 390px audit: the reel gained its missing h1, and Bio, Contact and Wander stopped drifting past the screen edge.',
+    tag: 'Polish',
+  },
+  {
     title: 'Three more of the questions people actually ask',
     summary:
       'The answers page grows to thirteen: is this a playground, can you really read the code, and what am I on now.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'A tree that cuts space to follow a moving crowd',
     summary:
       'A new piece: a quadtree rebuilds around drifting points every frame. Hover to range-query it, or herd the points.',
-    tag: 'Component',
-  },
-  {
-    title: 'The moment a grid suddenly connects edge to edge',
-    summary:
-      'A new generative piece: fill a grid at random, and one giant cluster snaps across at a single critical density.',
     tag: 'Component',
   },
 ]
