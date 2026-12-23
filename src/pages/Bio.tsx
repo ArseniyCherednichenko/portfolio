@@ -224,7 +224,7 @@ export default function Bio() {
       </section>
 
       {/* FAST FACTS + NAME NOTE */}
-      <section className="mx-auto grid w-full max-w-4xl gap-5 px-6 py-8 md:grid-cols-[1.3fr_1fr]">
+      <section className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-5 px-6 py-8 md:grid-cols-[1.3fr_1fr]">
         <Reveal>
           <SpotlightCard className="h-full">
             <div className="p-6 sm:p-7">
