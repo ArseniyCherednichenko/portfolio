@@ -197,7 +197,7 @@ export default function Wander() {
               >
                 <Link
                   to={current.to}
-                  className="group block overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition-colors hover:border-[#DCF87C]/30 hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60 sm:p-11"
+                  className="group relative block overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition-colors hover:border-[#DCF87C]/30 hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60 sm:p-11"
                 >
                   {/* Soft lime bloom that answers the cursor. */}
                   <span
