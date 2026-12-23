@@ -264,6 +264,12 @@ export default function Range() {
 
       {/* EXPLORER */}
       <section className="mx-auto w-full max-w-6xl px-6 pb-24">
+        {/* The explorer opens straight into a tablist + active-discipline panel
+            whose title is an <h3>; with no visible section title, a level-2
+            heading would be missing and the outline would skip h1 -> h3 out of
+            the hero. A screen-reader-only h2 names the section without changing
+            the layout. */}
+        <h2 className="sr-only">Explore the disciplines</h2>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_1fr]">
           {/* Discipline selector — a keyboard-navigable list with a springing
               lime marker on the active row. */}
