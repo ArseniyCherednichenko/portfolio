@@ -190,9 +190,13 @@ export function FocusRotator({
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#DCF87C]">
                 {item.label}
               </span>
-              <h3 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+              {/* Not a heading: this is an auto-rotating preview of focuses that
+                  each carry their own authoritative <h2> in the grid below, so a
+                  heading here would both duplicate those in the outline and skip
+                  h1 -> h3 out of the hero. Styled identically to read as a title. */}
+              <p className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
                 {item.title}
-              </h3>
+              </p>
               <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/60">{item.body}</p>
               {item.to && (
                 <Link
