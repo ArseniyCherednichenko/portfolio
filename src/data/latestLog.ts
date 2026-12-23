@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Three more of the questions people actually ask',
+    summary:
+      'The answers page grows to thirteen: is this a playground, can you really read the code, and what am I on now.',
+    tag: 'Page',
+  },
+  {
     title: 'Open dialogs now keep the keyboard, and hand it back',
     summary:
       'The command menu, finder, lightbox and mobile menu trap Tab while open and return focus to whatever opened them.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A new generative piece: fill a grid at random, and one giant cluster snaps across at a single critical density.',
     tag: 'Component',
-  },
-  {
-    title: 'The home build-log feed, tidied and truer',
-    summary:
-      'The landing feed is trimmed back to glanceable lines, and arrowing through it now steps from the row that has focus.',
-    tag: 'Polish',
   },
 ]
