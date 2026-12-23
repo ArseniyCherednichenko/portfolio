@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Five pages whose headings no longer skip a level',
+    summary:
+      'A11y: About, Work, Journey, Range and Now no longer jump from the page title straight to a card heading.',
+    tag: 'Polish',
+  },
+  {
     title: 'Four pages that no longer scroll sideways on a phone',
     summary:
       'A 390px audit: the reel gained its missing h1, and Bio, Contact and Wander stopped drifting past the screen edge.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Hunted a crash on the playground: a backward frame-time poisoned the Platonic solids. Clamped time, held the fade.',
     tag: 'Polish',
-  },
-  {
-    title: 'A tree that cuts space to follow a moving crowd',
-    summary:
-      'A new piece: a quadtree rebuilds around drifting points every frame. Hover to range-query it, or herd the points.',
-    tag: 'Component',
   },
 ]
