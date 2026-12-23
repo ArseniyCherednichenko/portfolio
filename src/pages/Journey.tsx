@@ -185,6 +185,11 @@ export default function Journey() {
 
       {/* THE PATH */}
       <section className="mx-auto w-full max-w-4xl px-6 py-20 sm:py-28">
+        {/* The path draws itself with no visible section title by design, but its
+            waypoint cards are <h3>, so without a level-2 heading here the outline
+            would jump h1 -> h3 straight out of the hero. A screen-reader-only h2
+            names the section for assistive tech without altering the visuals. */}
+        <h2 className="sr-only">The path, step by step</h2>
         <JourneyPath steps={STEPS} />
       </section>
 
