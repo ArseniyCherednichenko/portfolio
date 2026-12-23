@@ -80,6 +80,10 @@ function Scene({
   const reduce = useReducedMotion()
   const num = String(index + 1).padStart(2, '0')
   const totalStr = String(total).padStart(2, '0')
+  // The reel opens on its title scene, so that first statement is the page's one
+  // real <h1>; every scene after it is a peer section, so they stay <h2>. Without
+  // this the whole page had no h1 and its outline started at level 2.
+  const Statement = index === 0 ? motion.h1 : motion.h2
 
   return (
     <section
@@ -110,7 +114,7 @@ function Scene({
           {scene.eyebrow}
         </motion.p>
 
-        <motion.h2
+        <Statement
           initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.6 }}
@@ -118,7 +122,7 @@ function Scene({
           className="mx-auto mt-6 max-w-[16ch] font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl"
         >
           {scene.statement}
-        </motion.h2>
+        </Statement>
 
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 16 }}
