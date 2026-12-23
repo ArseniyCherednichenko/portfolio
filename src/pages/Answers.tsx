@@ -56,6 +56,16 @@ const BODIES: Record<string, ReactNode> = {
       the <A to="/playground">playground</A> are just as much me.
     </>
   ),
+  site: (
+    <>
+      Both, and the split is the point. The <A to="/work">work</A> is the
+      finished case — the projects stated plainly. The{' '}
+      <A to="/playground">playground</A> is where the pieces get built and
+      stress-tested first: nearly every animation and interaction here started
+      as an experiment over there. One is the result; the other is the workshop
+      you can walk through.
+    </>
+  ),
   student: (
     <>
       Yes, and I would not trade either. School keeps me learning things I would
@@ -82,6 +92,15 @@ const BODIES: Record<string, ReactNode> = {
       straight to the source, so you can check.
     </>
   ),
+  code: (
+    <>
+      Yes, genuinely. The <A to="/anatomy">anatomy</A> page pulls real component
+      files straight from the repository — the source you read there is the
+      exact code that runs, never a retyped copy — and the{' '}
+      <A to="/colophon">colophon</A> links the rest. Nothing here is a black
+      box.
+    </>
+  ),
   stack: (
     <>
       Really. Frontend is where most of my interface work lives, but I am just
@@ -96,6 +115,14 @@ const BODIES: Record<string, ReactNode> = {
       the pace I like to work at — more than the romantic ones. What I am
       focused on this week is always on the <A to="/now">now</A> page, kept
       current by hand.
+    </>
+  ),
+  focus: (
+    <>
+      Whatever is on the <A to="/now">now</A> page — I keep it current by hand,
+      so it is the honest answer at any given week rather than a frozen one. And
+      the site itself is a running log: the <A to="/changelog">changelog</A>{' '}
+      records what actually shipped, a little most days, out in the open.
     </>
   ),
   care: (
@@ -126,11 +153,14 @@ const KEYWORDS: Record<string, string> = {
   who: 'arseniy cherednichenko berlin founder co-founder student',
   what: 'design build react typescript swiftui ios supabase backend frontend toolkit layers end to end',
   guided: 'socratic ai tutor abitur ib gcse curriculum understanding',
+  site: 'portfolio playground work experiment workshop finished built craft process',
   student: 'school founder learning coursework focus shipping',
   motion: 'animation framer reduced motion timing weight decoration craft',
   template: 'template ui kit component library react tailwind colophon source hand built',
+  code: 'code source open repository anatomy colophon read black box transparent github',
   stack: 'frontend backend native swiftui auth supabase schema full stack',
   berlin: 'berlin timezone email pace now location germany',
+  focus: 'now focus current working changelog shipped weekly log open latest',
   care: 'honest craft timing transition heading spacing finished faked padded',
   reach: 'contact email hello collaborate work together shortcut',
 }
