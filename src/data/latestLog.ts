@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A new essay: the dice are loaded on purpose',
+    summary:
+      'Writing: why the generative art is drawn from a seed and reproducible, while the games keep real, unknowable chance.',
+    tag: 'Page',
+  },
+  {
     title: 'Every library component now has a copy-ready link',
     summary:
       'Open any component and Copy link hands you its shareable address; the index and library also fix a duplicate landmark.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A new generative piece: an even-but-random scatter grows outward, no two points ever closer than a set distance.',
     tag: 'Component',
-  },
-  {
-    title: 'The playground toys hold steady when a frame slips',
-    summary:
-      'Hardened nine canvas pieces against a backward frame-time: their motion eases now refuse to run in reverse under load.',
-    tag: 'Polish',
   },
 ]
