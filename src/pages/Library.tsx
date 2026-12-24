@@ -390,8 +390,10 @@ export default function Library() {
         </div>
       </header>
 
-      {/* SECTIONS */}
-      <main className="mx-auto w-full max-w-6xl px-6 pb-32">
+      {/* SECTIONS — a plain container, not a second <main>: the route-level
+          <main> in Layout already provides the page's one main landmark, so a
+          nested <main> here was invalid markup and a duplicate landmark. */}
+      <div className="mx-auto w-full max-w-6xl px-6 pb-32">
         {filtered.length === 0 ? (
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-16 text-center">
             <p className="font-display text-2xl font-semibold text-white/70">Nothing here.</p>
@@ -469,7 +471,7 @@ export default function Library() {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
 
       {/* QUICK-LOOK MODAL */}
       <Modal
