@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Keyboard focus is visible again on cards and answers',
+    summary:
+      'A11y: the contact cards and the answer accordions now show a clear lime ring the moment you Tab to them.',
+    tag: 'Polish',
+  },
+  {
     title: 'A new essay: the dice are loaded on purpose',
     summary:
       'Writing: why the generative art is drawn from a seed and reproducible, while the games keep real, unknowable chance.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The decisions page gains three honest trade-offs: chosen libraries, seeded randomness, and labelled blanks.',
     tag: 'Page',
-  },
-  {
-    title: 'Points scattered evenly, yet with no grid to see',
-    summary:
-      'A new generative piece: an even-but-random scatter grows outward, no two points ever closer than a set distance.',
-    tag: 'Component',
   },
 ]
