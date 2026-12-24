@@ -132,7 +132,12 @@ export function PinCard({ title, to, href, children, className = '' }: PinCardPr
     </>
   )
 
-  const wrapperClass = `group relative block text-left outline-none ${className}`
+  // The face is rounded-3xl, so the keyboard focus ring matches that radius.
+  // Without this the card removed the native outline (outline-none) and left
+  // only the hover glow — which fires on focus too, so a keyboard visitor
+  // could not tell a card apart from a hovered one. A real lime focus-visible
+  // ring (the house idiom) now marks the focused card unmistakably.
+  const wrapperClass = `group relative block rounded-3xl text-left outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/70 ${className}`
   const wrapperStyle = { perspective: 1000 } as const
 
   const bind = {
