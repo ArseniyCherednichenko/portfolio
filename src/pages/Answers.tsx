@@ -208,7 +208,7 @@ function QARow({
           onClick={onToggle}
           aria-expanded={isOpen}
           aria-controls={`${answer.id}-panel`}
-          className="flex min-w-0 flex-1 items-center gap-3 py-5 text-left outline-none"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-lg py-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DCF87C]/60"
         >
           <span
             aria-hidden
