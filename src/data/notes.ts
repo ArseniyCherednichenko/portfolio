@@ -120,6 +120,69 @@ export const NOTES: Note[] = [
     ],
   },
   {
+    slug: 'the-dice-are-loaded-on-purpose',
+    title: 'The dice are loaded on purpose',
+    summary:
+      'Almost every generative piece here is random, and almost none of it is. The art is drawn from a seed, so the same cast comes up every time; the one place real chance lives is a game, where not knowing is the point. Why the dice are loaded, and where they must not be.',
+    tag: 'Craft',
+    status: 'published',
+    date: '2026-12-24',
+    plan: [
+      'Why a seed, not real randomness, draws every generative picture here',
+      'What reproducibility buys: a still frame you chose, a bug you can summon back',
+      'The one place I want chance to be genuinely unknowable — and why',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: 'The generative poster on this site looks like it was dealt from a shuffled deck. A head of florets, or a field of drifting streamlines, or a scatter of beaded rings — each one feels like a one-off, a thing chance happened to arrange this particular way. It is not. The whole picture is a pure function of four values: a motif, a palette, a density, and a single integer seed. Hand it the same four numbers and it draws, pixel for pixel, the exact same poster it drew last time. The renderer never once calls on real randomness. Every scattered petal, every wandering line, comes out of a seeded generator that produces the same stream of "random" numbers every run. The dice are loaded, and they are loaded on purpose.',
+      },
+      {
+        type: 'p',
+        text: `That is not one tool's quirk; it is how the playground is built. More than fifty of the generative pieces in here run on the same small seeded function and never touch the language's own random at all. The slime mould grows the same branching mesh every load. The frost grows the same crystals. A field of meteors streaks the same way each time you arrive. There are over ${COMPONENT_COUNT} hand-built pieces on this site, and the ones that look most like pure chance are the ones holding chance on the tightest leash.`,
+      },
+      {
+        type: 'quote',
+        text: 'A seeded picture is not less random to look at. It is just random the same way twice — which turns out to be the difference between a toy and a thing you can trust.',
+      },
+      { type: 'h', text: 'Why a seed instead of the real thing' },
+      {
+        type: 'p',
+        text: 'The lazy version of generative art reaches for the language\'s built-in random and lets the picture fall out however it falls. It is one line shorter and it costs you three things you do not notice you have lost until you need them. The first is that you can never show anyone the piece you are looking at right now, because the next render is a stranger. The second is that you can never return to it yourself — the composition you spent ten minutes nudging toward "good" is gone the instant the component remounts. The third, and the one that bit me often enough to end the argument, is that you can never reproduce a bug: a glitch that only appears in one arrangement out of a thousand is unfixable if you cannot summon that arrangement back on command.',
+      },
+      {
+        type: 'p',
+        text: 'A seed fixes all three at once. Because the picture is a pure function of its seed, the seed is a complete, portable description of it — a number you can write down, put in a URL, hand to someone else. The workshop page where you tune the poster does exactly that: it shows you the seed, and every curated starting point on it is just a remembered seed that produced a composition worth keeping. "Randomize" is the one deliberate place chance is allowed to enter — and all it does is draw a fresh seed, which is to say it picks which fixed picture you will see, not what the picture is made of. Nothing downstream of that number is left to luck.',
+      },
+      {
+        type: 'quote',
+        text: 'Real randomness gives you a different picture every time. A seed gives you every picture, and lets you go back to the one that was right.',
+      },
+      { type: 'h', text: 'The still frame is a choice, not a freeze' },
+      {
+        type: 'p',
+        text: 'This is also quietly why the reduced-motion versions of these pieces hold up. When someone has asked their system to stop animation, a generative toy should not simply pause mid-tumble on whatever frame it happened to be on — that is a freeze, and it looks like one. Because the whole arrangement is determined by its seed, the still state can be a composition I actually chose: the generator is run forward to a settled, considered moment and drawn once, calm and complete, the same every visit. The reader who turned motion off does not get a broken snapshot of the animated version. They get a finished picture that was always going to be waiting for them there.',
+      },
+      {
+        type: 'p',
+        text: 'None of that is possible if the art is drawn from genuine chance. You cannot hand someone a considered still frame of a thing whose every frame is a coin-flip. Determinism is what lets the moving version and the motionless version be two honest renderings of the same decided object, rather than one real piece and one apology.',
+      },
+      { type: 'h', text: 'Where I want the dice honest' },
+      {
+        type: 'p',
+        text: 'And then there is exactly one place on this site where I throw all of that away, and reach for real, unseeded randomness on purpose. The games. When the code-breaking board deals its secret combination at the start of a round, that draw is a genuine random one — not a seed, not a reproducible stream, nothing I or anyone else could predict. It would be trivial to seed it and make the game deterministic too. It would also ruin it. The entire experience of that game is not knowing, and a secret that could be reconstructed from a number on the page is not a secret. So the code is a fair, real draw, made once, and never nudged afterward to keep you guessing — the board you are reading is the honest one from the first move.',
+      },
+      {
+        type: 'p',
+        text: 'That is the actual craft, and it is not "use a seed." It is knowing which kind of chance each thing wants. A picture wants chance you can return to, because the value is in the arrangement and you want to keep the good ones. A game wants chance you cannot return to, because the value is in the surprise and reproducibility would destroy it. Pick the wrong one and you get a gallery you can never curate, or a puzzle with the answer printed in the margin. The dice are loaded everywhere it helps, and left honest in the one place loading them would cheat.',
+      },
+      {
+        type: 'p',
+        text: 'You can check all of this, the way you can check everything here. Open the workshop, read off a seed, and reload — the same poster comes back. Open the game and start a round twice — the code is different both times. Same site, two opposite decisions about randomness, each made because it was the true one for the thing in front of me.',
+      },
+    ],
+  },
+  {
     slug: 'the-names-are-half-the-work',
     title: 'The names are half the work',
     summary:
