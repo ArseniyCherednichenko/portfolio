@@ -9,6 +9,7 @@ import { LetterGlitch } from '../components/LetterGlitch'
 import { AnimatedCounter } from '../components/AnimatedCounter'
 import { Modal } from '../components/Modal'
 import { FeaturedComponent } from '../components/FeaturedComponent'
+import { useToast } from '../components/Toast'
 import { Seo } from '../components/Seo'
 import { LIBRARY, ALL_LIBRARY_ITEMS, type LibraryItem } from '../data/library'
 import { COMPONENT_COUNT } from './Colophon'
@@ -107,6 +108,20 @@ function QuickLook({
 }) {
   const { item, kind } = entry
   const label = String(num).padStart(2, '0')
+  const { toast } = useToast()
+
+  // Every quick look is a real, shareable address (/library?c=Name). The URL
+  // already updates as you open and page through, but nothing told you so — this
+  // hands the exact deep-link to the component on screen straight to the
+  // clipboard. Distinct from the footer's Share, which copies the page URL.
+  const copyDeepLink = () => {
+    if (typeof window === 'undefined') return
+    const url = `${window.location.origin}/library?c=${encodeURIComponent(item.name)}`
+    navigator.clipboard
+      ?.writeText(url)
+      .then(() => toast(`Link to ${item.name} copied`, { tone: 'success' }))
+      .catch(() => toast('Could not copy the link', { tone: 'error' }))
+  }
 
   // Left/right arrows page through the filtered set while the modal is open.
   useEffect(() => {
@@ -153,16 +168,39 @@ function QuickLook({
         ))}
       </div>
 
-      {item.to && (
-        <Link
-          to={item.to}
-          onClick={onClose}
-          className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-[#DCF87C] px-4 py-2 text-sm font-semibold text-black transition hover:brightness-105"
+      <div className="mt-6 flex flex-wrap items-center gap-2.5">
+        {item.to && (
+          <Link
+            to={item.to}
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#DCF87C] px-4 py-2 text-sm font-semibold text-black transition hover:brightness-105"
+          >
+            See it live on {item.where}
+            <span aria-hidden>&rarr;</span>
+          </Link>
+        )}
+        <button
+          type="button"
+          onClick={copyDeepLink}
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:border-[#DCF87C]/40 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60"
         >
-          See it live on {item.where}
-          <span aria-hidden>&rarr;</span>
-        </Link>
-      )}
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
+            <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5" />
+            <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5" />
+          </svg>
+          Copy link
+        </button>
+      </div>
 
       {/* Pager — move through the filtered set without leaving the modal. */}
       <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
