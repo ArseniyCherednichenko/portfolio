@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Every library component now has a copy-ready link',
+    summary:
+      'Open any component and Copy link hands you its shareable address; the index and library also fix a duplicate landmark.',
+    tag: 'Polish',
+  },
+  {
     title: 'Five pages whose headings no longer skip a level',
     summary:
       'A11y: About, Work, Journey, Range and Now no longer jump from the page title straight to a card heading.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The playground toys hold steady when a frame slips',
     summary:
       'Hardened nine canvas pieces against a backward frame-time: their motion eases now refuse to run in reverse under load.',
-    tag: 'Polish',
-  },
-  {
-    title: 'The tumbling solids survive a stuttering frame',
-    summary:
-      'Hunted a crash on the playground: a backward frame-time poisoned the Platonic solids. Clamped time, held the fade.',
     tag: 'Polish',
   },
 ]
