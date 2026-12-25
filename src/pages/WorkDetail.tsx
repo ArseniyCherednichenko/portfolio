@@ -13,6 +13,7 @@ import { Seo } from '../components/Seo'
 import { SectionNav, type SectionLink } from '../components/SectionNav'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { DisciplineLinks } from '../components/DisciplineLinks'
+import { CaseStudyNarrative } from '../components/CaseStudyNarrative'
 import { CASE_STUDIES, getProject } from '../data/projects'
 import { DISCIPLINES } from '../data/disciplines'
 
@@ -267,20 +268,20 @@ export default function WorkDetail() {
         </Reveal>
       )}
 
-      {/* Narrative sections */}
+      {/* Narrative sections — a scroll-synced reading spine. Each heading
+          sticks beside its body as that section is read, and the spine fills to
+          the section in the reading band, so the long-form case study has a
+          sense of place rather than scrolling past as a flat column. Ids and
+          scroll-mt are carried through so the contents rail still jumps here. */}
       {project.sections && project.sections.length > 0 && (
-        <div className="mt-16 space-y-14">
-          {project.sections.map((section, i) => (
-            <Reveal key={section.heading} id={slugify(section.heading)} delay={reduce ? 0 : i * 0.04} className="scroll-mt-28">
-              <section className="grid gap-3 sm:grid-cols-[140px_1fr] sm:gap-8">
-                <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/40 sm:pt-1">
-                  {section.heading}
-                </h2>
-                <p className="text-lg leading-relaxed text-white/75">{section.body}</p>
-              </section>
-            </Reveal>
-          ))}
-        </div>
+        <CaseStudyNarrative
+          className="mt-16"
+          sections={project.sections.map((section) => ({
+            id: slugify(section.heading),
+            heading: section.heading,
+            body: section.body,
+          }))}
+        />
       )}
 
       {/* Next project */}
