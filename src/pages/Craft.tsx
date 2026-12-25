@@ -380,11 +380,14 @@ function StructureSurfaceDemo() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#DCF87C]">
                 Selected work
               </p>
-              <h4 className="font-display text-2xl font-bold leading-[1.05] tracking-tight text-white sm:text-3xl">
+              {/* This is mock UI inside the before/after demo, not a section
+                  heading — a <p> keeps the look but stops it skipping h2->h4
+                  in the page outline. */}
+              <p className="font-display text-2xl font-bold leading-[1.05] tracking-tight text-white sm:text-3xl">
                 A calm, fast
                 <br />
                 interface.
-              </h4>
+              </p>
               <p className="max-w-sm text-sm leading-relaxed text-white/55">
                 Type, colour, and a little motion resolve the same frame into
                 something you want to keep looking at.
