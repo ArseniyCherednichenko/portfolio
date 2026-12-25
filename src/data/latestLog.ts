@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Case studies now read along a lit spine',
+    summary:
+      'Motion: each section\u2019s heading pins beside its prose and a lime spine lights to the part you are reading.',
+    tag: 'Motion',
+  },
+  {
     title: 'Keyboard focus is visible again on cards and answers',
     summary:
       'A11y: the contact cards and the answer accordions now show a clear lime ring the moment you Tab to them.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A new piece: a light casts hard shadows by raycasting to every corner. Move the cursor and the shadows swing.',
     tag: 'Component',
-  },
-  {
-    title: 'Three more of the calls behind this site',
-    summary:
-      'The decisions page gains three honest trade-offs: chosen libraries, seeded randomness, and labelled blanks.',
-    tag: 'Page',
   },
 ]
