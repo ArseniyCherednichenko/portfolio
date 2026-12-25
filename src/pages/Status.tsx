@@ -169,6 +169,9 @@ export default function Status() {
         <Reveal>
           <Eyebrow id="board">Right now</Eyebrow>
         </Reveal>
+        {/* An sr-only h2 names the instrument panel so its stat tiles (h3) no
+            longer skip h1->h3 — the "Right now" eyebrow carries it visually. */}
+        <h2 className="sr-only">Right now</h2>
         <div className="mt-8 grid gap-4 lg:grid-cols-12">
           {/* The clock — the widest tile, the page's beating centre */}
           <Reveal className="lg:col-span-7" delay={0.04}>
