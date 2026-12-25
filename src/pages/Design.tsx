@@ -69,13 +69,16 @@ function LadderRow({ token, opacity, role }: { token: string; opacity: number; r
     <button
       type="button"
       onClick={() => fire(token)}
-      className="group/row flex w-full items-center gap-4 rounded-lg px-2 py-2 text-left transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DCF87C]"
+      className="group/row flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DCF87C] sm:gap-4"
       aria-label={`Copy ${token}`}
     >
-      <span className="h-6 w-24 shrink-0 overflow-hidden rounded-md border border-white/10">
+      {/* Swatch and token hold narrower fixed widths on mobile so the role
+          description keeps room to read (and truncate gracefully) on a phone-
+          width card, then widen from sm up. */}
+      <span className="h-6 w-16 shrink-0 overflow-hidden rounded-md border border-white/10 sm:w-24">
         <span className="block h-full w-full" style={{ background: `rgba(255,255,255,${opacity / 100})` }} />
       </span>
-      <span className="w-40 shrink-0 font-mono text-xs text-white/70">{token}</span>
+      <span className="w-28 shrink-0 font-mono text-xs text-white/70 sm:w-40">{token}</span>
       <span className="min-w-0 flex-1 truncate text-sm text-white/45">{role}</span>
       <span className={`shrink-0 text-[11px] font-semibold ${done ? 'text-[#DCF87C]' : 'text-white/25 group-hover/row:text-white/50'}`}>
         {done ? 'Copied' : `${opacity}%`}
@@ -284,7 +287,12 @@ export default function Design() {
           </Reveal>
 
           {/* The ladders do the real hierarchy work. */}
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          {/* grid-cols-1 on mobile, not an implicit auto track: Tailwind's
+              grid-cols-N is minmax(0,1fr), which clamps the column so a child
+              with truncate (white-space:nowrap, huge min-content) can't blow
+              the grid wider than the viewport. Without it the colour ladder
+              overflowed ~265px at 390px. */}
+          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
             <Reveal>
               <SpotlightCard className="h-full">
                 <div className="p-6">
@@ -327,7 +335,7 @@ export default function Design() {
               A variable serif for the display voice, a neutral sans for everything people read and touch.
             </p>
           </Reveal>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {TYPE.map((t, i) => (
               <Reveal key={t.family} delay={i * 0.05}>
                 <SpotlightCard className="h-full">
@@ -379,7 +387,7 @@ export default function Design() {
               that should feel physical.
             </p>
           </Reveal>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Reveal>
               <SpotlightCard className="h-full">
                 <div className="p-6">
