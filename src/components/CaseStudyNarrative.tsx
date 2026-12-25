@@ -20,30 +20,40 @@ const EASE = [0.16, 1, 0.3, 1] as const
  * the quietest, longest-reading surface on the site, given a spine that tracks
  * where the reader is.
  *
- * Each section is a row on a vertical spine: a numbered node sits on the line,
- * and the section's heading STICKS beside its body while that section is being
- * read, so the label the reader is under stays in view as the prose scrolls
- * past. An IntersectionObserver names the section currently in the reading band
- * (the one whose content crosses a narrow stripe near the top of the viewport),
- * and the spine fills to it: every section up to and including the active one
- * lights lime, the active node glows and its heading brightens, and the ones
- * still ahead stay a faint hairline. The fill is section-quantised and driven
- * by the observer, so it needs no pixel measurement of content height and stays
- * correct as the column reflows.
+ * On a wide screen each section is a row across a vertical spine: the heading
+ * and its numbered node live in a sticky left column, so the label the reader
+ * is under rides alongside the prose while the body scrolls past in the right
+ * column (the two columns never overlap, unlike a single stacked column where
+ * the body would scroll up behind a pinned heading). An IntersectionObserver
+ * names the section currently in the reading band — the one whose row crosses a
+ * narrow stripe near the top of the viewport — and the spine fills to it: every
+ * section up to and including the active one lights lime, the active node glows
+ * and its heading brightens, and the ones still ahead stay a faint hairline.
+ * The fill is section-quantised and driven by the observer, so it needs no pixel
+ * measurement of content height and stays correct as the column reflows. On a
+ * narrow screen the spine is dropped for a clean stacked column, but the active
+ * section is still named in colour.
  *
  * This is deliberately NOT the TracingBeam (a continuous scrubbed gutter beam
  * threaded through the Craft notes) nor the SectionNav (a floating fixed
  * dot-rail): it is an inline, section-segmented spine with sticky headings, the
  * editorial long-form pattern, applied to every project's case study.
  *
- * Under reduced motion the spine renders fully drawn and lit, nodes don't pulse
- * and the heading glow is instant; the observer still names the active section
- * (that is information, not decoration) but nothing animates. The spine is
- * entirely aria-hidden — the content keeps its normal flow, heading levels and
- * focus order.
+ * Under reduced motion the observer still names the active section (that is
+ * information, not decoration) and the spine still fills to it, but every colour
+ * and opacity change is instant rather than eased, nodes don't pulse and the
+ * body appears without a rise — nothing moves on its own. The reduced-motion
+ * source is framer's useReducedMotion, so this honours the site's Calm
+ * preference as well as the OS setting, which a CSS motion-reduce variant would
+ * miss. The spine is aria-hidden — the content keeps its normal flow, heading
+ * levels and focus order.
  */
 export function CaseStudyNarrative({ sections, className }: CaseStudyNarrativeProps) {
   const reduce = useReducedMotion()
+  // State changes ride a soft transition for motion users, and snap instantly
+  // under reduced motion (which includes the Calm preference, via framer).
+  const tColors = reduce ? '' : 'transition-colors duration-500'
+  const tOpacity = reduce ? '' : 'transition-opacity duration-500'
   const itemRefs = useRef<(HTMLLIElement | null)[]>([])
   const [active, setActive] = useState(0)
 
@@ -51,26 +61,22 @@ export function CaseStudyNarrative({ sections, className }: CaseStudyNarrativePr
     const items = itemRefs.current.filter((el): el is HTMLLIElement => el !== null)
     if (items.length === 0 || typeof IntersectionObserver === 'undefined') return
 
-    // A narrow reading stripe near the top third of the viewport. The section
-    // whose body crosses it is the one being read; the topmost such section
-    // wins when several overlap it at once.
-    const visible = new Map<number, number>()
+    // A narrow reading stripe near the top third of the viewport. The row whose
+    // content crosses it is the one being read; the topmost such row wins when
+    // several overlap it at once.
+    const visible = new Set<number>()
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           const idx = Number((entry.target as HTMLElement).dataset.index)
-          if (entry.isIntersecting) visible.set(idx, entry.intersectionRatio)
+          if (entry.isIntersecting) visible.add(idx)
           else visible.delete(idx)
         }
-        if (visible.size > 0) {
-          // Topmost section currently in the band.
-          const next = Math.min(...visible.keys())
-          setActive(next)
-        }
+        if (visible.size > 0) setActive(Math.min(...visible))
         // If the band is momentarily empty (mid a tall section, or scrolled to
         // the very end), keep the last active section rather than resetting.
       },
-      { rootMargin: '-28% 0px -62% 0px', threshold: [0, 1] },
+      { rootMargin: '-28% 0px -62% 0px', threshold: 0 },
     )
     items.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
@@ -91,18 +97,19 @@ export function CaseStudyNarrative({ sections, className }: CaseStudyNarrativePr
             ref={(el) => {
               itemRefs.current[i] = el
             }}
-            className="relative grid scroll-mt-28 grid-cols-[2.25rem_1fr] gap-x-4 pb-14 last:pb-0 sm:grid-cols-[2.75rem_1fr] sm:gap-x-6"
+            className="relative scroll-mt-28 pb-14 last:pb-0 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-x-10"
           >
-            {/* Rail — the spine segment for this section plus its sticky node. */}
-            <div className="relative" aria-hidden>
-              {/* Line segment, spanning the full row height (padding included),
-                  so consecutive segments touch into one continuous spine. The
-                  active segment fades toward its tip to read as the growing
-                  edge; read segments are solid lime, unread ones a hairline. */}
-              <div className="absolute bottom-0 left-[9px] top-0 w-px sm:left-[11px]">
+            {/* Left column — the spine segment plus the sticky heading cluster.
+                On a narrow screen this is just the heading row above the body. */}
+            <div className="relative mb-4 lg:mb-0">
+              {/* Spine segment (wide screens only), spanning the full row height
+                  so consecutive segments touch into one continuous line. Read
+                  segments are solid lime; the active one fades toward its tip as
+                  the growing edge; those still ahead stay a hairline. */}
+              <div aria-hidden className="pointer-events-none absolute bottom-0 left-[9px] top-0 hidden w-px lg:block">
                 <div className="absolute inset-0 bg-white/[0.08]" />
                 <div
-                  className={`absolute inset-0 origin-top transition-[opacity,background-color] duration-500 ${
+                  className={`absolute inset-0 ${tOpacity} ${
                     read
                       ? 'bg-[#DCF87C]/60 opacity-100'
                       : isActive
@@ -111,9 +118,14 @@ export function CaseStudyNarrative({ sections, className }: CaseStudyNarrativePr
                   }`}
                 />
               </div>
-              {/* The node — sticks beside the heading while this section reads. */}
-              <div className="sticky top-24 sm:top-28">
-                <span className="relative flex h-[19px] w-[19px] items-center justify-center sm:h-[23px] sm:w-[23px]">
+
+              {/* Sticky cluster — the node rides beside its heading as the
+                  section is read, like a reading head on the spine. */}
+              <div className="flex items-center gap-3 lg:sticky lg:top-28 lg:items-start">
+                <span
+                  aria-hidden
+                  className="relative flex h-[19px] w-[19px] shrink-0 items-center justify-center lg:mt-px"
+                >
                   {isActive && !reduce && (
                     <motion.span
                       className="absolute inset-0 rounded-full bg-[#DCF87C]/25"
@@ -122,44 +134,39 @@ export function CaseStudyNarrative({ sections, className }: CaseStudyNarrativePr
                     />
                   )}
                   <span
-                    className={`relative h-2.5 w-2.5 rounded-full border transition-colors duration-500 ${
-                      lit
-                        ? 'border-[#DCF87C] bg-[#DCF87C]'
-                        : 'border-white/25 bg-[#0A0A0A]'
+                    className={`relative h-2.5 w-2.5 rounded-full border ${tColors} ${
+                      lit ? 'border-[#DCF87C] bg-[#DCF87C]' : 'border-white/25 bg-[#0A0A0A]'
                     } ${isActive ? 'shadow-[0_0_12px_2px_rgba(220,248,124,0.5)]' : ''}`}
                   />
                 </span>
-              </div>
-            </div>
-
-            {/* Content — sticky heading over the body. */}
-            <div className="min-w-0">
-              <div className="sticky top-24 z-10 bg-[#0A0A0A]/80 pb-2 backdrop-blur-sm sm:top-28">
                 <h2
-                  className={`flex items-baseline gap-3 font-semibold uppercase tracking-[0.2em] transition-colors duration-500 ${
+                  className={`flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 font-semibold uppercase tracking-[0.18em] ${tColors} ${
                     isActive ? 'text-white' : read ? 'text-white/55' : 'text-white/35'
                   }`}
                 >
                   <span
-                    className={`font-display text-xs tabular-nums not-italic tracking-normal transition-colors duration-500 ${
+                    className={`font-display text-xs tabular-nums tracking-normal ${tColors} ${
                       lit ? 'text-[#DCF87C]' : 'text-white/25'
                     }`}
                   >
                     {num}
                   </span>
-                  <span className="text-sm">{section.heading}</span>
+                  <span className="text-sm leading-snug">{section.heading}</span>
                 </h2>
               </div>
-              <motion.p
-                initial={reduce ? false : { opacity: 0, y: 14 }}
-                whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, ease: EASE }}
-                className="mt-2 text-lg leading-relaxed text-white/75"
-              >
-                {section.body}
-              </motion.p>
             </div>
+
+            {/* Right column — the body prose, which scrolls freely past the
+                sticky heading beside it. */}
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 14 }}
+              whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.5, ease: EASE }}
+              className="text-lg leading-relaxed text-white/75"
+            >
+              {section.body}
+            </motion.p>
           </li>
         )
       })}
