@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useId, useMemo, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
 import { Eyebrow } from '../components/Eyebrow'
@@ -18,6 +18,7 @@ import {
   SHIPPED_COUNT,
   type Chapter,
   type EntryKind,
+  type LogItem,
 } from '../data/changelog'
 import { COMPONENT_COUNT, PAGE_COUNT } from './Colophon'
 
@@ -41,6 +42,86 @@ function KindChip({ kind }: { kind: EntryKind }) {
   )
 }
 
+// A page-level expand/collapse pulse. A new object is minted on every click of
+// the Expand all / Collapse all control, so each entry's effect re-fires and
+// snaps to `open`. Null means no pulse has happened — entries start collapsed.
+type Bulk = { open: boolean; nonce: number } | null
+
+// One build-log entry. The prose on this page runs long by design — each entry
+// is a full, honest account of a change — which made the page a wall of text
+// with no way to skim. So an entry now reads as a clamped four-line preview
+// with a quiet lime "Read the full entry" disclosure that expands it in place.
+// Collapsed by default; a page-level control (and this toggle) drive it. The
+// parent li animates by position only, so siblings glide into their new place
+// as an entry grows without the text ever distorting, and it all stands still
+// under reduced motion. Keyboard-complete: a real button, aria-expanded wired
+// to the prose it controls, with a visible focus ring.
+function LogEntry({ item, bulk }: { item: LogItem; bulk: Bulk }) {
+  const reduce = useReducedMotion()
+  const [open, setOpen] = useState(false)
+  const bodyId = useId()
+
+  // Snap to the page-level pulse whenever it changes (new object per click).
+  useEffect(() => {
+    if (bulk) setOpen(bulk.open)
+  }, [bulk])
+
+  return (
+    <motion.li
+      layout={reduce ? false : 'position'}
+      transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
+      className="group rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 transition-colors hover:border-white/15 hover:bg-white/[0.04]"
+    >
+      <div className="flex items-start gap-3">
+        <KindChip kind={item.kind} />
+        <div className="min-w-0 flex-1">
+          <div className="relative">
+            <p
+              id={bodyId}
+              className={`text-[14px] leading-relaxed text-white/70 ${open ? '' : 'line-clamp-4'}`}
+            >
+              {item.text}
+            </p>
+            {/* A soft fade off the bottom of the clamped preview, hinting that
+                there is more prose below the cut. */}
+            {!open && (
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-[#0b0b0b] to-transparent"
+              />
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls={bodyId}
+            className="mt-2.5 inline-flex items-center gap-1.5 rounded text-[11px] font-semibold uppercase tracking-[0.14em] text-white/40 transition-colors hover:text-[#DCF87C] focus-visible:text-[#DCF87C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
+          >
+            {open ? 'Show less' : 'Read the full entry'}
+            <motion.span
+              aria-hidden
+              animate={{ rotate: open ? 180 : 0 }}
+              transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
+              className="inline-block"
+            >
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path
+                  d="M2 3.75L5 6.75L8 3.75"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </motion.span>
+          </button>
+        </div>
+      </div>
+    </motion.li>
+  )
+}
+
 // One chapter block on the spine: a marker node, its heading and summary, and
 // the (filtered) list of things that shipped. When a filter hides every item
 // the whole chapter fades back so the eye skips it without the layout jumping.
@@ -48,10 +129,12 @@ function ChapterBlock({
   chapter,
   filter,
   index,
+  bulk,
 }: {
   chapter: Chapter
   filter: EntryKind | null
   index: number
+  bulk: Bulk
 }) {
   const items = filter
     ? chapter.items.filter((it) => it.kind === filter)
@@ -95,16 +178,7 @@ function ChapterBlock({
 
           <ul className="mt-6 space-y-2.5">
             {items.map((it) => (
-              <motion.li
-                key={it.text}
-                layout
-                className="group flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 transition-colors hover:border-white/15 hover:bg-white/[0.04]"
-              >
-                <KindChip kind={it.kind} />
-                <span className="text-[14px] leading-relaxed text-white/70">
-                  {it.text}
-                </span>
-              </motion.li>
+              <LogEntry key={it.text} item={it} bulk={bulk} />
             ))}
             {empty && (
               <li className="text-[13px] italic text-white/30">
@@ -126,6 +200,12 @@ function ChapterBlock({
 export default function Changelog() {
   const [tab, setTab] = useState(0)
   const filter = kindForTab(tab)
+  // The expand/collapse-all pulse shared by every entry. Each click mints a
+  // fresh object (incrementing nonce) so the entries re-sync even when the
+  // target state is unchanged from a user's own manual toggles.
+  const [bulk, setBulk] = useState<Bulk>(null)
+  const setAll = (open: boolean) =>
+    setBulk((b) => ({ open, nonce: (b?.nonce ?? 0) + 1 }))
 
   const matchCount = useMemo(() => {
     if (!filter) return SHIPPED_COUNT
@@ -228,11 +308,34 @@ export default function Changelog() {
           <div className="overflow-x-auto">
             <GooeyTabs tabs={TABS} value={tab} onChange={setTab} />
           </div>
-          <p className="text-sm text-white/35">
-            <span className="tabular-nums text-white/60">{matchCount}</span>{' '}
-            {filter ? KIND_META[filter].label.toLowerCase() : ''} entr
-            {matchCount === 1 ? 'y' : 'ies'}
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="text-sm text-white/35">
+              <span className="tabular-nums text-white/60">{matchCount}</span>{' '}
+              {filter ? KIND_META[filter].label.toLowerCase() : ''} entr
+              {matchCount === 1 ? 'y' : 'ies'}
+            </p>
+            {/* Expand / collapse every entry at once — the long prose reads one
+                at a time by default, but the whole log is one click from open. */}
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/40">
+              <button
+                type="button"
+                onClick={() => setAll(true)}
+                className="rounded transition-colors hover:text-[#DCF87C] focus-visible:text-[#DCF87C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
+              >
+                Expand all
+              </button>
+              <span aria-hidden className="text-white/15">
+                /
+              </span>
+              <button
+                type="button"
+                onClick={() => setAll(false)}
+                className="rounded transition-colors hover:text-[#DCF87C] focus-visible:text-[#DCF87C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
+              >
+                Collapse
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -250,6 +353,7 @@ export default function Changelog() {
               chapter={chapter}
               filter={filter}
               index={i}
+              bulk={bulk}
             />
           ))}
         </ol>
