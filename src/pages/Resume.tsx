@@ -127,9 +127,13 @@ export default function Resume() {
           {/* Identity */}
           <div className="flex flex-col gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between print:border-black/15">
             <div>
-              <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl print:text-black">
+              {/* The sheet's name is an h2, not a second page h1: the hero
+                  "The short version." already carries the one h1, so the
+                  document outline stays single-rooted (sizing is class-driven,
+                  so this is visually identical on screen and in print). */}
+              <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl print:text-black">
                 {RESUME_NAME}
-              </h1>
+              </h2>
               <p className="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#DCF87C] print:text-black/70">
                 {RESUME_ROLE}
               </p>
