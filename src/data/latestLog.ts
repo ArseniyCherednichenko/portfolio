@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The build log is skimmable: entries expand in place',
+    summary:
+      'Motion: 492 long entries now read as clamped previews with a Read the full entry toggle, and a one-click Expand all.',
+    tag: 'Motion',
+  },
+  {
     title: 'A mobile overflow and four heading skips, fixed',
     summary:
       'A11y: the design page no longer overflows on a phone, and Stack, Status, Craft and Resume fixed their headings.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'Open dialogs now keep the keyboard, and hand it back',
     summary:
       'The command menu, finder, lightbox and mobile menu trap Tab while open and return focus to whatever opened them.',
-    tag: 'Polish',
-  },
-  {
-    title: 'The command menu now reads right to a screen reader',
-    summary:
-      'Cmd+K announces which result is active, and Home and End jump to the first or last match, matching the site\u2019s other menus.',
     tag: 'Polish',
   },
 ]
