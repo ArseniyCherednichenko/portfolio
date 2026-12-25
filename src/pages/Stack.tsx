@@ -236,6 +236,10 @@ export default function Stack() {
 
       {/* THE CROSS-SECTION */}
       <section className="mx-auto w-full max-w-4xl px-6 pb-8">
+        {/* An sr-only h2 names the cross-section so the five layer cards (h3)
+            no longer skip straight from the page h1 to h3 — the hero prose
+            introduces it visually, so no visible heading is needed. */}
+        <h2 className="sr-only">The cross-section, layer by layer</h2>
         <Reveal>
           <div className="relative">
             {/* The spine the layers hang from — a quiet vertical rail with a
