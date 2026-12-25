@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A mobile overflow and four heading skips, fixed',
+    summary:
+      'A11y: the design page no longer overflows on a phone, and Stack, Status, Craft and Resume fixed their headings.',
+    tag: 'Polish',
+  },
+  {
     title: 'Case studies now read along a lit spine',
     summary:
       'Motion: each section\u2019s heading pins beside its prose and a lime spine lights to the part you are reading.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Cmd+K announces which result is active, and Home and End jump to the first or last match, matching the site\u2019s other menus.',
     tag: 'Polish',
-  },
-  {
-    title: 'A lamp that can only light what no wall hides',
-    summary:
-      'A new piece: a light casts hard shadows by raycasting to every corner. Move the cursor and the shadows swing.',
-    tag: 'Component',
   },
 ]
