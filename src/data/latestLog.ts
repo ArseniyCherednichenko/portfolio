@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The type specimen\u2019s glyphs open for inspection',
+    summary:
+      'Motion: click a glyph to see it huge in Fraunces with its real Unicode facts, and arrow through the whole set.',
+    tag: 'Motion',
+  },
+  {
     title: 'The build log is skimmable: entries expand in place',
     summary:
       'Motion: 492 long entries now read as clamped previews with a Read the full entry toggle, and a one-click Expand all.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'The answers page grows to thirteen: is this a playground, can you really read the code, and what am I on now.',
     tag: 'Page',
-  },
-  {
-    title: 'Open dialogs now keep the keyboard, and hand it back',
-    summary:
-      'The command menu, finder, lightbox and mobile menu trap Tab while open and return focus to whatever opened them.',
-    tag: 'Polish',
   },
 ]
