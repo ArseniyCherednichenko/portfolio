@@ -72,6 +72,11 @@ export function FeaturedComponent({ onOpen }: { onOpen?: (name: string) => void 
 
   return (
     <SpotlightCard className="p-6 sm:p-8">
+      {/* Names the spotlight for assistive tech: the pick's name below is an
+          <h3>, and without a heading above it the page outline would skip
+          straight from the <h1> to that <h3>. sr-only, so no visual change;
+          it sits as a peer of the category <h2>s in the grid below. */}
+      <h2 className="sr-only">Featured component</h2>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
           <span className="relative flex h-2 w-2">
