@@ -58,12 +58,12 @@ function EntryCard({ entry, num, q }: { entry: ContentEntry; num: number; q: str
     >
       <SpotlightCard className="flex h-full flex-col gap-3 p-6">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold tabular-nums tracking-[0.2em] text-white/25">
+          <span className="text-xs font-semibold tabular-nums tracking-[0.2em] text-white/45">
             {label}
           </span>
           {entry.chord && (
             <span
-              className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/30"
+              className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/55"
               title={`Press g then ${entry.chord} to jump here`}
             >
               g&nbsp;{entry.chord}
@@ -85,7 +85,7 @@ function EntryCard({ entry, num, q }: { entry: ContentEntry; num: number; q: str
 
         <p className="text-sm leading-relaxed text-white/55">{markMatches(entry.blurb, q)}</p>
 
-        <span className="mt-auto pt-2 font-mono text-xs text-white/25 transition-colors group-hover:text-white/45">
+        <span className="mt-auto pt-2 font-mono text-xs text-white/50 transition-colors group-hover:text-white/70">
           {markMatches(entry.to, q)}
         </span>
       </SpotlightCard>
