@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Reveal } from '../components/Reveal'
@@ -13,10 +13,43 @@ import { COMPONENT_COUNT } from './Colophon'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
+// Wrap every case-insensitive occurrence of the active query inside a piece of
+// text with a quiet lime <mark>, so a filtered card shows WHY it matched — the
+// title and blurb and route are all searched, but only the header hinted at a
+// hit before. Returns the plain string untouched when nothing is being searched
+// (q empty), so an unfiltered index renders exactly as it always did. Case is
+// preserved in the output; only the comparison is lowered.
+function markMatches(text: string, q: string): ReactNode {
+  if (!q) return text
+  const haystack = text.toLowerCase()
+  const parts: ReactNode[] = []
+  let cursor = 0
+  let key = 0
+  for (;;) {
+    const hit = haystack.indexOf(q, cursor)
+    if (hit === -1) {
+      parts.push(text.slice(cursor))
+      break
+    }
+    if (hit > cursor) parts.push(text.slice(cursor, hit))
+    parts.push(
+      <mark
+        key={key++}
+        className="rounded-[2px] bg-[#DCF87C]/20 text-[#DCF87C] [text-decoration:none]"
+      >
+        {text.slice(hit, hit + q.length)}
+      </mark>,
+    )
+    cursor = hit + q.length
+  }
+  return parts
+}
+
 // A single entry card. It links to a real route, shows its go-chord if it has
 // one, and slides its arrow on hover. SpotlightCard supplies the cursor glow
-// and already respects prefers-reduced-motion.
-function EntryCard({ entry, num }: { entry: ContentEntry; num: number }) {
+// and already respects prefers-reduced-motion. `q` is the live filter query, so
+// a match can be highlighted in place within the title, blurb and route.
+function EntryCard({ entry, num, q }: { entry: ContentEntry; num: number; q: string }) {
   const label = String(num).padStart(2, '0')
   return (
     <Link
@@ -40,7 +73,7 @@ function EntryCard({ entry, num }: { entry: ContentEntry; num: number }) {
 
         <div className="flex items-baseline gap-2">
           <h3 className="font-display text-2xl font-bold tracking-tight text-white">
-            {entry.title}
+            {markMatches(entry.title, q)}
           </h3>
           <span
             aria-hidden
@@ -50,10 +83,10 @@ function EntryCard({ entry, num }: { entry: ContentEntry; num: number }) {
           </span>
         </div>
 
-        <p className="text-sm leading-relaxed text-white/55">{entry.blurb}</p>
+        <p className="text-sm leading-relaxed text-white/55">{markMatches(entry.blurb, q)}</p>
 
         <span className="mt-auto pt-2 font-mono text-xs text-white/25 transition-colors group-hover:text-white/45">
-          {entry.to}
+          {markMatches(entry.to, q)}
         </span>
       </SpotlightCard>
     </Link>
@@ -207,7 +240,7 @@ export default function Contents() {
                       viewport={{ once: true, margin: '-40px' }}
                       transition={{ duration: 0.4, ease: EASE, delay: reduce ? 0 : i * 0.05 }}
                     >
-                      <EntryCard entry={entry} num={numberOf.get(entry.to) ?? 0} />
+                      <EntryCard entry={entry} num={numberOf.get(entry.to) ?? 0} q={q} />
                     </motion.div>
                   ))}
                 </div>
