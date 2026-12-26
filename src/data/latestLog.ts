@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The site index shows what your filter matched',
+    summary:
+      'Polish: filtered results mark the matched text in lime, and every label on the index now clears WCAG AA contrast.',
+    tag: 'Polish',
+  },
+  {
     title: 'Source listings stop scrolling the phone sideways',
     summary:
       'A11y: the anatomy page holds at the screen edge on mobile, and Library and a Range page fixed their heading order.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'Five pages whose headings no longer skip a level',
     summary:
       'A11y: About, Work, Journey, Range and Now no longer jump from the page title straight to a card heading.',
-    tag: 'Polish',
-  },
-  {
-    title: 'Four pages that no longer scroll sideways on a phone',
-    summary:
-      'A 390px audit: the reel gained its missing h1, and Bio, Contact and Wander stopped drifting past the screen edge.',
     tag: 'Polish',
   },
 ]
