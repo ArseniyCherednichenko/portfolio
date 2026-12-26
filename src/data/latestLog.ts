@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Source listings stop scrolling the phone sideways',
+    summary:
+      'A11y: the anatomy page holds at the screen edge on mobile, and Library and a Range page fixed their heading order.',
+    tag: 'Polish',
+  },
+  {
     title: 'The type specimen\u2019s glyphs open for inspection',
     summary:
       'Motion: click a glyph to see it huge in Fraunces with its real Unicode facts, and arrow through the whole set.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A 390px audit: the reel gained its missing h1, and Bio, Contact and Wander stopped drifting past the screen edge.',
     tag: 'Polish',
-  },
-  {
-    title: 'Three more of the questions people actually ask',
-    summary:
-      'The answers page grows to thirteen: is this a playground, can you really read the code, and what am I on now.',
-    tag: 'Page',
   },
 ]
