@@ -137,7 +137,7 @@ function Panel({ spec, reduce }: { spec: Specimen; reduce: boolean | null }): Re
       role="tabpanel"
       id={`panel-${spec.id}`}
       aria-labelledby={`tab-${spec.id}`}
-      className="grid gap-5 lg:grid-cols-2 lg:items-start"
+      className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start"
     >
       {/* LEFT — the living thing */}
       <div className="flex flex-col gap-5">
@@ -174,8 +174,10 @@ function Panel({ spec, reduce }: { spec: Specimen; reduce: boolean | null }): Re
         <TagChips tags={spec.tags} />
       </div>
 
-      {/* RIGHT — the exact source */}
-      <div className="lg:sticky lg:top-24">
+      {/* RIGHT — the exact source. min-w-0 lets the CodeBlock's own
+          overflow-x-auto scroller take long lines instead of the source's
+          max-content widening the grid track and scrolling the whole page. */}
+      <div className="min-w-0 lg:sticky lg:top-24">
         <CodeBlock
           code={spec.source}
           filename={`src/components/${spec.filename}`}
