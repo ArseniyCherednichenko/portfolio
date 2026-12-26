@@ -210,7 +210,7 @@ export default function Contents() {
         {filtered.length === 0 ? (
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-16 text-center">
             <p className="font-display text-2xl font-semibold text-white/70">Nothing here.</p>
-            <p className="mt-2 text-sm text-white/40">
+            <p className="mt-2 text-sm text-white/55">
               No page matches &ldquo;{query}&rdquo;. Try a shorter word, or clear the filter.
             </p>
             <button
@@ -229,7 +229,7 @@ export default function Contents() {
                   <h2 className="font-display text-2xl font-bold tracking-tight text-white">
                     {section.label}
                   </h2>
-                  <p className="text-sm text-white/40">{section.intro}</p>
+                  <p className="text-sm text-white/55">{section.intro}</p>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {section.entries.map((entry, i) => (
