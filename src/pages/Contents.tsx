@@ -157,19 +157,19 @@ export default function Contents() {
         <Reveal delay={0.15}>
           <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">Pages</dt>
+              <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">Pages</dt>
               <dd className="mt-1 font-display text-3xl font-bold tabular-nums text-white">
                 <AnimatedCounter value={ALL_CONTENT_ENTRIES.length} />
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">Sections</dt>
+              <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">Sections</dt>
               <dd className="mt-1 font-display text-3xl font-bold tabular-nums text-white">
                 <AnimatedCounter value={CONTENTS.length} />
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">Components</dt>
+              <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">Components</dt>
               <dd className="mt-1 font-display text-3xl font-bold tabular-nums text-white">
                 <AnimatedCounter value={COMPONENT_COUNT} suffix="+" />
               </dd>
@@ -191,9 +191,9 @@ export default function Contents() {
               placeholder="Filter — try 'motion' or 'contact'"
               autoComplete="off"
               spellCheck={false}
-              className="w-full rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm text-white placeholder:text-white/30 transition-colors focus:border-[#DCF87C]/40 focus:outline-none"
+              className="w-full rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm text-white placeholder:text-white/45 transition-colors focus:border-[#DCF87C]/40 focus:outline-none"
             />
-            <p aria-live="polite" className="mt-2 px-1 text-xs text-white/30">
+            <p aria-live="polite" className="mt-2 px-1 text-xs text-white/55">
               {q
                 ? `${hitCount} ${hitCount === 1 ? 'page' : 'pages'} match`
                 : `${ALL_CONTENT_ENTRIES.length} pages across ${CONTENTS.length} sections`}
