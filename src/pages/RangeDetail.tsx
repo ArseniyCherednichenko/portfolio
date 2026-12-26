@@ -132,7 +132,7 @@ export default function RangeDetail() {
           discipline's own accent and honest about what it is. */}
       <section className="mx-auto w-full max-w-4xl px-6 pb-20">
         <Reveal>
-          <DisciplineDemo id={d.id} accent={d.accent} />
+          <DisciplineDemo id={d.id} accent={d.accent} titleAs="h2" />
         </Reveal>
       </section>
 

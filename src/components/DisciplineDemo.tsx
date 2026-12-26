@@ -416,16 +416,29 @@ const DEMOS: Record<string, DemoDef> = {
  * A live, discipline-specific demonstration for a /range detail page. Returns
  * null for an unknown id so the page simply omits the section.
  */
-export function DisciplineDemo({ id, accent }: { id: string; accent: string }) {
+export function DisciplineDemo({
+  id,
+  accent,
+  // The demo's title is an <h3> by default — correct on /range and the home
+  // showcase, where it sits under a section <h2>. On a /range/:id detail page
+  // it is the first content after the page <h1> with no <h2> between, so that
+  // page passes titleAs="h2" to keep the outline from skipping a level.
+  titleAs = 'h3',
+}: {
+  id: string
+  accent: string
+  titleAs?: 'h2' | 'h3'
+}) {
   const def = DEMOS[id]
   if (!def) return null
+  const TitleTag = titleAs
   return (
     <div
       className="rounded-3xl border bg-white/[0.02] p-6 sm:p-8"
       style={{ borderColor: `${accent}26` }}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="font-display text-lg font-semibold tracking-tight text-white/90">{def.title}</h3>
+        <TitleTag className="font-display text-lg font-semibold tracking-tight text-white/90">{def.title}</TitleTag>
         <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em]" style={{ color: accent }}>
           Live
         </span>
