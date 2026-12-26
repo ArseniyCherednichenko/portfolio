@@ -1,9 +1,10 @@
-import { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
 import { Eyebrow } from '../components/Eyebrow'
 import { GradientText } from '../components/GradientText'
+import { Modal } from '../components/Modal'
 import { SectionNav, type SectionLink } from '../components/SectionNav'
 import { Seo } from '../components/Seo'
 import { TYPE_SCALE } from '../data/design'
@@ -207,29 +208,212 @@ const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 const LOWER = 'abcdefghijklmnopqrstuvwxyz'.split('')
 const FIGURES = '0123456789&.,;:!?“”—'.split('')
 
-function GlyphRow({ glyphs, label }: { glyphs: string[]; label: string }) {
+// One flat, ordered set behind the three rows, so the inspector can step
+// through every glyph with a single index — uppercase, then lowercase, then
+// figures and marks. The rows below keep their own labels but index into this.
+const ALL_GLYPHS = [...UPPER, ...LOWER, ...FIGURES]
+const LOWER_OFFSET = UPPER.length
+const FIGURES_OFFSET = UPPER.length + LOWER.length
+
+// Everything true about a single glyph, computed from the character itself —
+// nothing invented: its Unicode code point (U+XXXX), the decimal code, and the
+// HTML hex entity you would type to write it.
+function glyphFacts(ch: string) {
+  const cp = ch.codePointAt(0) ?? 0
+  const hex = cp.toString(16).toUpperCase().padStart(4, '0')
+  return { codepoint: `U+${hex}`, decimal: String(cp), entity: `&#x${hex};` }
+}
+
+// A row of the character set. Each glyph is a real button — keyboard-focusable,
+// with a visible focus ring — that opens the inspector on its index. The hover
+// lift from the old static specimen is kept.
+function GlyphRow({
+  glyphs,
+  label,
+  offset,
+  onSelect,
+}: {
+  glyphs: string[]
+  label: string
+  offset: number
+  onSelect: (index: number) => void
+}) {
   const reduce = useReducedMotion()
   return (
     <div>
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/35">{label}</p>
-      <div className="flex flex-wrap gap-x-4 gap-y-2">
+      <div className="flex flex-wrap gap-x-3 gap-y-2">
         {glyphs.map((g, i) => (
-          <motion.span
+          <motion.button
             key={`${g}-${i}`}
+            type="button"
+            onClick={() => onSelect(offset + i)}
+            aria-label={`Inspect the glyph ${g}`}
             whileHover={reduce ? undefined : { y: -4, color: '#DCF87C' }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="font-display text-4xl leading-none text-white/85 sm:text-5xl"
+            className="cursor-pointer rounded-md px-1 font-display text-4xl leading-none text-white/85 outline-none transition-colors hover:text-[#DCF87C] focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60 sm:text-5xl"
           >
             {g}
-          </motion.span>
+          </motion.button>
         ))}
       </div>
     </div>
   )
 }
 
+// Clicking a glyph opens it here: set huge in Fraunces at a weight you drive by
+// hand, with its real Unicode facts, and the whole set a left/right arrow away.
+// A focused, keyboard-complete companion to the axis tester above — the
+// specimen, one letter at a time. Built on the site's shared accessible Modal
+// (focus trap, scroll lock, Escape, reduced-motion fade all inherited).
+function GlyphInspector({
+  glyphs,
+  index,
+  onIndex,
+  onClose,
+}: {
+  glyphs: readonly string[]
+  index: number | null
+  onIndex: (i: number) => void
+  onClose: () => void
+}) {
+  const reduce = useReducedMotion()
+  const [wght, setWght] = useState<number>(WGHT.def)
+  const [copied, fire] = useCopied()
+  const total = glyphs.length
+
+  // Left/Right arrows step through the whole set while the inspector is open,
+  // wrapping at both ends. Registered only while open; Escape and Tab stay with
+  // the Modal's own handlers.
+  useEffect(() => {
+    if (index === null) return
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        onIndex((index! + 1) % total)
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        onIndex((index! - 1 + total) % total)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [index, total, onIndex])
+
+  const ch = index === null ? '' : glyphs[index]
+  const facts = ch ? glyphFacts(ch) : null
+  const pos = index === null ? 0 : index
+
+  return (
+    <Modal open={index !== null} onClose={onClose} labelledBy="glyph-inspector-title">
+      {facts && (
+        <div>
+          <p
+            id="glyph-inspector-title"
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DCF87C]/70"
+          >
+            <span className="sr-only">Glyph </span>
+            {facts.codepoint}
+          </p>
+
+          {/* The big stage — a soft crossfade as you move through the set. */}
+          <div className="mt-4 flex min-h-[200px] items-center justify-center rounded-2xl border border-white/10 bg-black/30 px-6 py-10 sm:min-h-[240px]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={pos}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 8 }}
+                animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.04, y: -8 }}
+                transition={{ duration: reduce ? 0.12 : 0.28, ease: EASE }}
+                className="block leading-none text-white"
+                style={{
+                  fontFamily: '"Fraunces", ui-serif, Georgia, serif',
+                  fontOpticalSizing: 'none',
+                  fontVariationSettings: `"opsz" ${OPSZ.max}, "wght" ${wght}`,
+                  fontSize: 'clamp(6rem, 22vw, 11rem)',
+                }}
+              >
+                {ch}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+
+          {/* Real facts, computed from the character. */}
+          <dl className="mt-5 grid grid-cols-3 gap-3 text-center">
+            {[
+              ['Code point', facts.codepoint],
+              ['Decimal', facts.decimal],
+              ['HTML', facts.entity],
+            ].map(([k, v]) => (
+              <div key={k} className="rounded-xl border border-white/10 bg-white/[0.02] px-2 py-3">
+                <dt className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-white/35">
+                  {k}
+                </dt>
+                <dd className="mt-1 break-all font-mono text-xs text-white/80 sm:text-sm">{v}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* Drive the same weight axis the tester above uses. */}
+          <div className="mt-6">
+            <AxisSlider
+              id="glyph-wght"
+              label="Weight"
+              unit=""
+              min={WGHT.min}
+              max={WGHT.max}
+              value={wght}
+              onChange={setWght}
+            />
+          </div>
+
+          {/* Copy the glyph, and step through the set. */}
+          <div className="mt-6 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => fire(ch)}
+              className="rounded-full border border-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/55 transition-colors hover:border-white/25 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60"
+            >
+              {copied ? 'Copied' : 'Copy glyph'}
+            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onIndex((pos - 1 + total) % total)}
+                aria-label="Previous glyph"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/60 transition-colors hover:border-white/25 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60"
+              >
+                <span aria-hidden className="text-lg leading-none">&#8249;</span>
+              </button>
+              <span className="min-w-[4.5ch] text-center font-mono text-xs tabular-nums text-white/40">
+                {pos + 1} / {total}
+              </span>
+              <button
+                type="button"
+                onClick={() => onIndex((pos + 1) % total)}
+                aria-label="Next glyph"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/60 transition-colors hover:border-white/25 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/60"
+              >
+                <span aria-hidden className="text-lg leading-none">&#8250;</span>
+              </button>
+            </div>
+          </div>
+
+          <p className="mt-4 text-center text-[0.7rem] text-white/30">
+            Press <span className="font-mono text-white/45">&larr;</span> and{' '}
+            <span className="font-mono text-white/45">&rarr;</span> to move through the set.
+          </p>
+        </div>
+      )}
+    </Modal>
+  )
+}
+
 export default function Specimen() {
   const reduce = useReducedMotion()
+  // Which glyph the inspector is showing; null = closed. Indexes into the flat
+  // ALL_GLYPHS set so the inspector can step across the row boundaries.
+  const [glyphIndex, setGlyphIndex] = useState<number | null>(null)
 
   return (
     <div className="mx-auto w-full max-w-4xl px-6 pb-28 pt-32">
@@ -311,14 +495,24 @@ export default function Specimen() {
       <Reveal id="characters" className="mt-20 scroll-mt-28">
         <Eyebrow id="characters">The character set</Eyebrow>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/50">
-          Fraunces at display contrast. Hover a glyph to lift it.
+          Fraunces at display contrast. Hover a glyph to lift it; click one to
+          inspect it up close — its code point, its weight, and the whole set an
+          arrow key away.
         </p>
         <div className="mt-8 space-y-8 rounded-3xl border border-white/10 bg-white/[0.02] px-6 py-8 sm:px-8">
-          <GlyphRow glyphs={UPPER} label="Uppercase" />
-          <GlyphRow glyphs={LOWER} label="Lowercase" />
-          <GlyphRow glyphs={FIGURES} label="Figures & marks" />
+          <GlyphRow glyphs={UPPER} label="Uppercase" offset={0} onSelect={setGlyphIndex} />
+          <GlyphRow glyphs={LOWER} label="Lowercase" offset={LOWER_OFFSET} onSelect={setGlyphIndex} />
+          <GlyphRow glyphs={FIGURES} label="Figures & marks" offset={FIGURES_OFFSET} onSelect={setGlyphIndex} />
         </div>
       </Reveal>
+
+      {/* The glyph inspector — opens on a click in the set above. */}
+      <GlyphInspector
+        glyphs={ALL_GLYPHS}
+        index={glyphIndex}
+        onIndex={setGlyphIndex}
+        onClose={() => setGlyphIndex(null)}
+      />
 
       {/* The pairing */}
       <Reveal id="pairing" className="mt-20 scroll-mt-28">
