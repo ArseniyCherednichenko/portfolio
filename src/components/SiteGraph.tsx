@@ -101,6 +101,11 @@ export function SiteGraph({
   const alphaRef = useRef(1)
   const dragRef = useRef<{ i: number; moved: boolean; px: number; py: number } | null>(null)
   const movedRecentlyRef = useRef(false)
+  // The index of the node currently hovered or keyboard-focused, mirrored into a
+  // ref so the physics loop (which never reads React state) can calm it: the star
+  // you are reading stops its ambient drift and settles, so its label holds still
+  // and the focus ring does not jitter. -1 when nothing is active.
+  const activeIdxRef = useRef(-1)
   const [size, setSize] = useState({ w: 0, h: 0 })
   const [active, setActive] = useState<string | null>(null)
 
@@ -205,6 +210,12 @@ export function SiteGraph({
 
   const activeNode = active ? nodes.find((n) => n.id === active) ?? null : null
 
+  // Mirror the active node's index into the ref the physics loop reads, so a
+  // hovered or keyboard-focused star can be calmed to a stop (see `step`).
+  useEffect(() => {
+    activeIdxRef.current = active ? nodes.findIndex((n) => n.id === active) : -1
+  }, [active, nodes])
+
   // Seed the opening layout for a given size: root centred, hubs on a ring,
   // leaves scattered near their hub. Deterministic.
   const seedLayout = useCallback(
@@ -266,6 +277,7 @@ export function SiteGraph({
       const cx = w / 2
       const cy = h / 2
       const drag = dragRef.current
+      const activeIdx = activeIdxRef.current
       const fx = new Float32Array(n)
       const fy = new Float32Array(n)
 
@@ -310,7 +322,7 @@ export function SiteGraph({
       for (let i = 0; i < n; i++) {
         fx[i] += (cx - ns[i].x) * GRAV
         fy[i] += (cy - ns[i].y) * GRAV
-        if (AMB && ns[i].kind !== 'root') {
+        if (AMB && ns[i].kind !== 'root' && i !== activeIdx) {
           fx[i] += Math.sin(t * 0.0006 + ns[i].phase) * AMB
           fy[i] += Math.cos(t * 0.0005 + ns[i].phase * 1.3) * AMB
         }
@@ -326,8 +338,12 @@ export function SiteGraph({
           continue
         }
         if (drag && drag.i === i) continue // dragged node is driven by the pointer
-        node.vx = (node.vx + fx[i] * 0.02) * DAMP
-        node.vy = (node.vy + fy[i] * 0.02) * DAMP
+        // The active (hovered or focused) node settles: heavier damping bleeds its
+        // velocity off fast so it eases to rest under you, rather than drifting on
+        // its ambient path while you try to read its label or see its focus ring.
+        const damp = i === activeIdx ? 0.6 : DAMP
+        node.vx = (node.vx + fx[i] * 0.02) * damp
+        node.vy = (node.vy + fy[i] * 0.02) * damp
         node.x += node.vx * (0.35 + alpha)
         node.y += node.vy * (0.35 + alpha)
         if (node.x < pad) {
@@ -532,22 +548,35 @@ export function SiteGraph({
             (st === 'dim' ? 'opacity-40 ' : 'opacity-100 ') +
             'transition-opacity duration-300'
           if (n.kind === 'root') {
+            // The centre is a real focusable control, not a bare div: its whole
+            // reason to exist is to say "one centre, every section radiates from
+            // here", and that read-out and cluster-light were previously only
+            // reachable by hovering a pointer. It navigates nowhere (it has no
+            // page), so it is a plain button that only lights the map and reads
+            // itself out — now to the keyboard and a screen reader too.
             return (
-              <div
+              <button
                 key={n.id}
                 ref={(el) => {
                   nodeElRefs.current[i] = el
                 }}
-                className={common + ' z-20'}
+                type="button"
+                className={
+                  common +
+                  ' z-20 cursor-default rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0d]'
+                }
                 onMouseEnter={() => setActive(n.id)}
                 onMouseLeave={() => setActive((a) => (a === n.id ? null : a))}
+                onFocus={() => setActive(n.id)}
+                onBlur={() => setActive((a) => (a === n.id ? null : a))}
+                aria-label={`${n.label} — the centre. ${n.blurb ?? ''}`}
               >
-                <div className="flex flex-col items-center">
+                <span className="flex flex-col items-center">
                   <span className="grid h-14 w-14 place-items-center rounded-full bg-[#DCF87C] font-display text-lg font-bold tracking-tight text-[#0A0A0A] shadow-[0_0_28px_rgba(220,248,124,0.4)]">
                     {n.label}
                   </span>
-                </div>
-              </div>
+                </span>
+              </button>
             )
           }
           if (n.kind === 'hub') {
@@ -558,7 +587,10 @@ export function SiteGraph({
                   nodeElRefs.current[i] = el
                 }}
                 type="button"
-                className={common + ' z-10 cursor-grab active:cursor-grabbing'}
+                className={
+                  common +
+                  ' z-10 cursor-grab rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0d] active:cursor-grabbing'
+                }
                 onPointerDown={(e) => onPointerDown(e, i)}
                 onPointerUp={onPointerUp}
                 onMouseEnter={() => setActive(n.id)}
@@ -592,7 +624,10 @@ export function SiteGraph({
               ref={(el) => {
                 nodeElRefs.current[i] = el as unknown as HTMLElement
               }}
-              className={common + ' z-10 flex items-center gap-2 cursor-grab active:cursor-grabbing'}
+              className={
+                common +
+                ' z-10 flex items-center gap-2 cursor-grab rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0d] active:cursor-grabbing'
+              }
               onPointerDown={(e) => onPointerDown(e, i)}
               onPointerUp={onPointerUp}
               onClick={guardClick}
@@ -624,7 +659,7 @@ export function SiteGraph({
 
         {/* legend / hint */}
         <p className="pointer-events-none absolute bottom-3 left-4 text-[11px] uppercase tracking-[0.22em] text-white/30">
-          {reduce ? 'Hover a star to read it' : 'Hover to read · drag to rearrange'}
+          {reduce ? 'Hover or Tab to read a star' : 'Hover or Tab to read · drag to rearrange'}
         </p>
       </div>
 
@@ -647,8 +682,8 @@ export function SiteGraph({
           </div>
         ) : (
           <p className="text-sm text-white/45">
-            A map of every page, clustered by section around one centre. Hover a star to read what
-            it is; follow one to open it.
+            A map of every page, clustered by section around one centre. Hover or Tab to a star to
+            read what it is; follow one to open it.
           </p>
         )}
       </div>
