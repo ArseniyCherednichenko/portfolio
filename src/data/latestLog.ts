@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The backdrop now keeps Berlin time',
+    summary:
+      'Motion: the site-wide aurora shifts hue with the Berlin hour \u2014 dim indigo at night, warm at dawn, bright at midday, amber at dusk.',
+    tag: 'Motion',
+  },
+  {
     title: 'The site-map constellation now answers the keyboard',
     summary:
       'A11y: every star shows a lime focus ring when you Tab to it, the centre is reachable, and the focused star settles.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Writing: why the generative art is drawn from a seed and reproducible, while the games keep real, unknowable chance.',
     tag: 'Page',
-  },
-  {
-    title: 'Every library component now has a copy-ready link',
-    summary:
-      'Open any component and Copy link hands you its shareable address; the index and library also fix a duplicate landmark.',
-    tag: 'Polish',
   },
 ]
