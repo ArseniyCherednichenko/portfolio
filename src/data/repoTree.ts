@@ -21,7 +21,7 @@ export const REPO_TREE: FileNode[] = [
         count: COMPONENT_COUNT,
         note: 'Hand-built, one per file',
         children: [
-          { name: 'Aurora.tsx', kind: 'file', note: 'The living backdrop' },
+          { name: 'Aurora.tsx', kind: 'file', note: 'The living backdrop \u2014 keeps Berlin time' },
           { name: 'Modal.tsx', kind: 'file', note: 'The shared overlay primitive' },
           { name: 'FileTree.tsx', kind: 'file', note: 'This very tree' },
           { name: 'MagneticButton.tsx', kind: 'file', note: 'Buttons that lean in' },
