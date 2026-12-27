@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The site-map constellation now answers the keyboard',
+    summary:
+      'A11y: every star shows a lime focus ring when you Tab to it, the centre is reachable, and the focused star settles.',
+    tag: 'Polish',
+  },
+  {
     title: 'The site index shows what your filter matched',
     summary:
       'Polish: filtered results mark the matched text in lime, and every label on the index now clears WCAG AA contrast.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'Every library component now has a copy-ready link',
     summary:
       'Open any component and Copy link hands you its shareable address; the index and library also fix a duplicate landmark.',
-    tag: 'Polish',
-  },
-  {
-    title: 'Five pages whose headings no longer skip a level',
-    summary:
-      'A11y: About, Work, Journey, Range and Now no longer jump from the page title straight to a card heading.',
     tag: 'Polish',
   },
 ]
