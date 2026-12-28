@@ -7,6 +7,7 @@ import { GradientText } from '../components/GradientText'
 import { MagneticButton } from '../components/MagneticButton'
 import { Seo } from '../components/Seo'
 import { Starfield } from '../components/Starfield'
+import { SectionNav, type SectionLink } from '../components/SectionNav'
 import {
   RESUME_NAME,
   RESUME_ROLE,
@@ -19,6 +20,15 @@ import {
 } from '../data/resume'
 
 const EASE = [0.16, 1, 0.3, 1] as const
+
+// Jump targets for the orientation rail — the four blocks of the CV sheet a
+// reader actually navigates between. Each id matches a Reveal wrapper below.
+const SECTIONS: SectionLink[] = [
+  { id: 'summary', label: 'Summary' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'toolkit', label: 'Toolkit' },
+]
 
 // A quiet section heading inside the CV sheet.
 function SheetHeading({ children }: { children: string }) {
@@ -121,10 +131,20 @@ export default function Resume() {
         </motion.div>
       </header>
 
-      {/* THE SHEET — the printable document */}
-      <Reveal>
-        <article className="resume-print mx-auto mb-28 w-full max-w-3xl rounded-3xl border border-white/10 bg-white/[0.02] px-8 py-10 sm:px-12 sm:py-14 print:mb-0 print:max-w-none print:rounded-none print:border-0 print:bg-transparent print:px-0 print:py-0">
+      {/* Orientation rail — scroll-spy jump links for the one-page document.
+          Reuses the site-wide SectionNav (screen only; it is print-guarded), so
+          the résumé reads like every other long page here: the marker tracks the
+          section in view and clicking one glides there. */}
+      <SectionNav sections={SECTIONS} />
+
+      {/* THE SHEET — the printable document. Each block now lifts in on scroll
+          as its own reveal, so the sheet builds section by section instead of
+          popping in as one slab; the global `@media print` rule flattens every
+          reveal to opacity:1 / no-transform, so a save-to-PDF before scrolling
+          still carries the whole document. */}
+      <article className="resume-print mx-auto mb-28 w-full max-w-3xl rounded-3xl border border-white/10 bg-white/[0.02] px-8 py-10 sm:px-12 sm:py-14 print:mb-0 print:max-w-none print:rounded-none print:border-0 print:bg-transparent print:px-0 print:py-0">
           {/* Identity */}
+          <Reveal>
           <div className="flex flex-col gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between print:border-black/15">
             <div>
               {/* The sheet's name is an h2, not a second page h1: the hero
@@ -157,15 +177,19 @@ export default function Resume() {
               ))}
             </ul>
           </div>
+          </Reveal>
 
           {/* Summary */}
+          <Reveal id="summary">
           <section className="py-8">
             <p className="max-w-2xl text-[15px] leading-relaxed text-white/70 print:text-black/80">
               {RESUME_SUMMARY}
             </p>
           </section>
+          </Reveal>
 
           {/* Experience */}
+          <Reveal id="experience">
           <section className="border-t border-white/10 py-8 print:border-black/15">
             <SheetHeading>Experience</SheetHeading>
             <div className="space-y-8">
@@ -209,8 +233,10 @@ export default function Resume() {
               ))}
             </div>
           </section>
+          </Reveal>
 
           {/* Two-up: education + what I'm looking for */}
+          <Reveal id="education">
           <section className="grid gap-8 border-t border-white/10 py-8 sm:grid-cols-2 print:border-black/15">
             <div className="print:break-inside-avoid">
               <SheetHeading>Education</SheetHeading>
@@ -232,8 +258,10 @@ export default function Resume() {
               <p className="text-[15px] leading-relaxed text-white/60 print:text-black/80">{RESUME_LOOKING}</p>
             </div>
           </section>
+          </Reveal>
 
           {/* Skills */}
+          <Reveal id="toolkit">
           <section className="border-t border-white/10 py-8 print:border-black/15">
             <SheetHeading>Toolkit</SheetHeading>
             <div className="grid gap-6 sm:grid-cols-2">
@@ -256,15 +284,17 @@ export default function Resume() {
               ))}
             </div>
           </section>
+          </Reveal>
 
           {/* Closing line — appears in print as a footer note */}
+          <Reveal>
           <footer className="border-t border-white/10 pt-6 text-sm text-white/40 print:border-black/15 print:text-black/60">
             The full story, with case studies and live motion, lives on the site this was printed from — hand-built
             and open source at{' '}
             <span className="text-white/60 print:text-black/80">github.com/ArseniyCherednichenko</span>.
           </footer>
+          </Reveal>
         </article>
-      </Reveal>
     </>
   )
 }
