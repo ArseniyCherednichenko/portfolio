@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The reading page now clears AA contrast',
+    summary:
+      'Polish: every faint label and value on the shelf page was lifted over the near-black to meet WCAG AA, hierarchy intact.',
+    tag: 'Polish',
+  },
+  {
     title: 'The showreel can now play itself',
     summary:
       'Motion: a play/pause control dwells on each scene then advances, with a progress line that fills as it goes.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Motion: each section\u2019s heading pins beside its prose and a lime spine lights to the part you are reading.',
     tag: 'Motion',
-  },
-  {
-    title: 'Keyboard focus is visible again on cards and answers',
-    summary:
-      'A11y: the contact cards and the answer accordions now show a clear lime ring the moment you Tab to them.',
-    tag: 'Polish',
   },
 ]
