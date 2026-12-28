@@ -56,11 +56,11 @@ function ShelfCard({
     <SpotlightCard className="group h-full">
       <div className="flex h-full flex-col p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/35">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">
             {area}
           </span>
           {placeholder && (
-            <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/35">
+            <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/55">
               To fill in
             </span>
           )}
@@ -83,7 +83,7 @@ function ShelfCard({
         )}
         <p
           className={`mt-3 text-[14.5px] leading-relaxed ${
-            placeholder ? 'text-white/40' : 'text-white/60'
+            placeholder ? 'text-white/50' : 'text-white/60'
           }`}
         >
           {note}
