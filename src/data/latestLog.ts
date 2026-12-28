@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The r\u00e9sum\u00e9 builds section by section on scroll',
+    summary:
+      'Motion: the one-page CV lifts in block by block as you reach it, with an orientation rail that tracks where you are.',
+    tag: 'Motion',
+  },
+  {
     title: 'The reading page now clears AA contrast',
     summary:
       'Polish: every faint label and value on the shelf page was lifted over the near-black to meet WCAG AA, hierarchy intact.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A11y: the design page no longer overflows on a phone, and Stack, Status, Craft and Resume fixed their headings.',
     tag: 'Polish',
-  },
-  {
-    title: 'Case studies now read along a lit spine',
-    summary:
-      'Motion: each section\u2019s heading pins beside its prose and a lime spine lights to the part you are reading.',
-    tag: 'Motion',
   },
 ]
