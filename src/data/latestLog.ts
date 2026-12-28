@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The showreel can now play itself',
+    summary:
+      'Motion: a play/pause control dwells on each scene then advances, with a progress line that fills as it goes.',
+    tag: 'Motion',
+  },
+  {
     title: 'The backdrop now keeps Berlin time',
     summary:
       'Motion: the site-wide aurora shifts hue with the Berlin hour \u2014 dim indigo at night, warm at dawn, bright at midday, amber at dusk.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A11y: the contact cards and the answer accordions now show a clear lime ring the moment you Tab to them.',
     tag: 'Polish',
-  },
-  {
-    title: 'A new essay: the dice are loaded on purpose',
-    summary:
-      'Writing: why the generative art is drawn from a seed and reproducible, while the games keep real, unknowable chance.',
-    tag: 'Page',
   },
 ]
