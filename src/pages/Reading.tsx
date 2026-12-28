@@ -156,7 +156,7 @@ export default function Reading() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
-          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/40"
+          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/55"
         >
           <span className="inline-flex items-center gap-2">
             <span className="relative flex h-2 w-2">
@@ -170,21 +170,21 @@ export default function Reading() {
             <ShinyText tone="lime" speed={6} className="font-semibold uppercase tracking-[0.18em]">
               {LOCATION}
             </ShinyText>
-            <span className="tabular-nums text-white/55">{time}</span>
+            <span className="tabular-nums text-white/70">{time}</span>
           </span>
-          <span className="text-white/30">
-            Last revised <span className="text-white/55">{updated}</span>
+          <span className="text-white/55">
+            Last revised <span className="text-white/70">{updated}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 text-white/30">
-            <AnimatedCounter value={CURRENTS_COUNT} className="tabular-nums text-white/55" />
+          <span className="inline-flex items-center gap-1.5 text-white/55">
+            <AnimatedCounter value={CURRENTS_COUNT} className="tabular-nums text-white/70" />
             real currents
           </span>
-          <span className="inline-flex items-center gap-1.5 text-white/30">
-            <AnimatedCounter value={SHELF_FILLED_COUNT} className="tabular-nums text-white/55" />
+          <span className="inline-flex items-center gap-1.5 text-white/55">
+            <AnimatedCounter value={SHELF_FILLED_COUNT} className="tabular-nums text-white/70" />
             of{' '}
             <AnimatedCounter
               value={SHELF_FILLED_COUNT + SHELF_OPEN_COUNT}
-              className="tabular-nums text-white/55"
+              className="tabular-nums text-white/70"
             />{' '}
             shelf slots filled
           </span>
