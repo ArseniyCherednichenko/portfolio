@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Seo } from '../components/Seo'
 import { Aurora } from '../components/Aurora'
 import { Beams } from '../components/Beams'
@@ -19,6 +19,40 @@ import { MagneticButton } from '../components/MagneticButton'
 import { REEL, type ReelBackdrop, type ReelScene } from '../data/reel'
 
 const EASE = [0.16, 1, 0.3, 1] as const
+
+// How long the reel dwells on each scene when it is playing itself, before it
+// advances. Six seconds is long enough to read the line and watch the backdrop
+// breathe, short enough that the reel keeps moving.
+const DWELL = 6000
+
+// Spell a small count as a word for prose — so the one place that states the
+// scene count reads from REEL.length and can never drift behind the data again.
+const WORDS = [
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',
+  'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
+  'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
+] as const
+function numberToWord(n: number): string {
+  return WORDS[n] ?? String(n)
+}
+
+// Play / pause glyphs for the autoplay control — tiny, so they read cleanly
+// inside the lime chip at any size.
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" className="translate-x-[1px]">
+      <path d="M3 2.5v11l10-5.5z" fill="currentColor" />
+    </svg>
+  )
+}
+function PauseIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">
+      <rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+      <rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor" />
+    </svg>
+  )
+}
 
 // Each backdrop is a real hand-built component, mounted full-bleed for its scene
 // and only while that scene is on or next to the screen (see `live` below), so
@@ -159,6 +193,9 @@ export default function Reel() {
   const navigate = useNavigate()
   const total = REEL.length
   const [active, setActive] = useState(0)
+  // Is the reel playing itself? Only ever true when motion is allowed — the
+  // control that sets it is not rendered under reduced motion.
+  const [playing, setPlaying] = useState(false)
   const sceneRefs = useRef<(HTMLElement | null)[]>([])
 
   // Track the scene whose middle is nearest the viewport centre — exactly one is
@@ -201,6 +238,27 @@ export default function Reel() {
     if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
   }, [reduce])
 
+  // Start or stop the reel playing itself. Pressing play from the final scene
+  // rewinds to the top so "play" always means "watch the whole thing".
+  const togglePlay = useCallback(() => {
+    if (!playing && active >= total - 1) goTo(0)
+    setPlaying((p) => !p)
+  }, [playing, active, total, goTo])
+
+  // Autoplay: while playing, dwell on the active scene for one beat, then
+  // advance. Manual scrolling only moves `active`, which resets this timer, so
+  // play quietly follows wherever you are rather than fighting you. The last
+  // scene fills its beat and then the reel stops on its own.
+  useEffect(() => {
+    if (!playing) return
+    const last = active >= total - 1
+    const id = window.setTimeout(() => {
+      if (last) setPlaying(false)
+      else goTo(active + 1)
+    }, DWELL)
+    return () => window.clearTimeout(id)
+  }, [playing, active, total, goTo])
+
   // Keyboard: step through scenes without touching the wheel. Ignored while the
   // focus is in a field so the site's other shortcuts still behave.
   useEffect(() => {
@@ -229,20 +287,75 @@ export default function Reel() {
           e.preventDefault()
           goTo(REEL.length - 1)
           break
+        case ' ':
+        case 'Spacebar':
+          // Space is the universal play/pause. Only when motion is allowed —
+          // otherwise leave it to scroll the page as normal.
+          if (reduce) break
+          e.preventDefault()
+          togglePlay()
+          break
         default:
           break
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [active, goTo])
+  }, [active, goTo, reduce, togglePlay])
 
   return (
     <>
       <Seo
         title="The reel"
-        description="A hand-built showreel — nine full-screen scenes, each a live motion component paired with how Arseniy Cherednichenko thinks about craft. Not a client pitch: a point of view."
+        description={`A hand-built showreel — ${numberToWord(total)} full-screen scenes, each a live motion component paired with how Arseniy Cherednichenko thinks about craft. Press play and it runs itself. Not a client pitch: a point of view.`}
       />
+
+      {/* Autoplay progress: a thin lime line across the top that fills over the
+          dwell of the active scene while the reel is playing itself, then resets
+          as the next scene lands. Motion-only — never shown under reduced motion. */}
+      {!reduce && (
+        <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-40 h-0.5">
+          <AnimatePresence>
+            {playing && (
+              <motion.div
+                key={active}
+                className="h-full w-full origin-left bg-[#DCF87C]"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  scaleX: { duration: DWELL / 1000, ease: 'linear' },
+                  opacity: { duration: 0.3 },
+                }}
+              />
+            )}
+          </AnimatePresence>
+        </div>
+      )}
+
+      {/* The play / pause control — what makes the reel an actual reel. It drives
+          the same scroll a visitor would, dwelling on each scene then advancing,
+          and stops itself at the end. Hidden under reduced motion, where the page
+          stays a calm, scroll-at-your-own-pace sequence. */}
+      {!reduce && (
+        <div className="fixed inset-x-0 bottom-6 z-40 flex justify-center px-6">
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-pressed={playing}
+            aria-label={playing ? 'Pause the reel' : 'Play the reel from here'}
+            className="group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/60 py-2 pl-2 pr-4 text-sm font-medium text-white/80 backdrop-blur transition-colors hover:border-white/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#DCF87C] text-black transition-transform group-hover:scale-105">
+              {playing ? <PauseIcon /> : <PlayIcon />}
+            </span>
+            <span>{playing ? 'Pause' : 'Play reel'}</span>
+            <kbd className="hidden rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-white/40 sm:inline">
+              space
+            </kbd>
+          </button>
+        </div>
+      )}
 
       {/* Fixed progress rail (pointer + keyboard). Hidden on small screens where
           the corner counter carries the same information. */}
