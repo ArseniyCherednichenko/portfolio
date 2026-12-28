@@ -44,7 +44,7 @@ export const REEL: ReelScene[] = [
     backdrop: 'aurora',
     eyebrow: 'The reel',
     statement: 'Every frame here is hand-built.',
-    note: 'No template, no drag-and-drop. Eleven scenes, each one a component I wrote from scratch, running live.',
+    note: 'No template, no drag-and-drop. Every scene is a component I wrote from scratch, running live.',
     made: 'Backdrop: Aurora',
   },
   {
