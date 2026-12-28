@@ -221,7 +221,7 @@ export default function Reading() {
                     <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DCF87C]">
                       {current.label}
                     </span>
-                    <span className="font-display text-sm tabular-nums text-white/20">
+                    <span className="font-display text-sm tabular-nums text-white/45">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                   </div>
@@ -231,7 +231,7 @@ export default function Reading() {
                   <p className="mt-3 text-[15px] leading-relaxed text-white/60">{current.body}</p>
                   <Link
                     to={current.to}
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-white/40 transition-colors hover:text-[#DCF87C]"
+                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-white/55 transition-colors hover:text-[#DCF87C]"
                   >
                     {current.toLabel}
                     <span
