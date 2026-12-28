@@ -66,7 +66,7 @@ export function SectionNav({ sections }: { sections: SectionLink[] }) {
   return (
     <nav
       aria-label="On this page"
-      className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 lg:block"
+      className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 lg:block print:!hidden"
     >
       <ul className="flex flex-col items-end gap-4">
         {sections.map((s) => {
