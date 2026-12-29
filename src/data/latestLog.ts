@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A tenth component, laid open: the seamless ticker',
+    summary:
+      'Page: the Marquee joins the read-the-source set \u2014 a looping row that hides its seam by rendering the track twice.',
+    tag: 'Page',
+  },
+  {
     title: 'Magnetic buttons gain depth and keep the transition',
     summary:
       'Motion: the pull tips the label deeper than its button, and internal CTAs route in-app instead of reloading the page.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The type specimen\u2019s glyphs open for inspection',
     summary:
       'Motion: click a glyph to see it huge in Fraunces with its real Unicode facts, and arrow through the whole set.',
-    tag: 'Motion',
-  },
-  {
-    title: 'The build log is skimmable: entries expand in place',
-    summary:
-      'Motion: 492 long entries now read as clamped previews with a Read the full entry toggle, and a one-click Expand all.',
     tag: 'Motion',
   },
 ]
