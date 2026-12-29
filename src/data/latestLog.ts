@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Magnetic buttons gain depth and keep the transition',
+    summary:
+      'Motion: the pull tips the label deeper than its button, and internal CTAs route in-app instead of reloading the page.',
+    tag: 'Motion',
+  },
+  {
     title: 'The r\u00e9sum\u00e9 builds section by section on scroll',
     summary:
       'Motion: the one-page CV lifts in block by block as you reach it, with an orientation rail that tracks where you are.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Motion: 492 long entries now read as clamped previews with a Read the full entry toggle, and a one-click Expand all.',
     tag: 'Motion',
-  },
-  {
-    title: 'A mobile overflow and four heading skips, fixed',
-    summary:
-      'A11y: the design page no longer overflows on a phone, and Stack, Status, Craft and Resume fixed their headings.',
-    tag: 'Polish',
   },
 ]
