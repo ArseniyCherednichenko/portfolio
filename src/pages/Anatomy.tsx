@@ -19,6 +19,7 @@ import { Reveal as RevealDemo } from '../components/Reveal'
 import { AnimatedCounter } from '../components/AnimatedCounter'
 import { MagneticButton } from '../components/MagneticButton'
 import { TiltCard } from '../components/TiltCard'
+import { Marquee } from '../components/Marquee'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -104,6 +105,19 @@ function Demo({ id, nonce }: { id: string; nonce: number }) {
           <p className="mt-3 font-display text-2xl font-semibold text-white/90">Lean in</p>
           <p className="mt-2 text-sm text-white/50">Move the cursor across me. The glare follows; the content lifts off the card.</p>
         </TiltCard>
+      )
+    case 'marquee':
+      return (
+        <Marquee className="w-full [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+          {['Craft', 'Motion', 'Typography', 'Detail', 'Reduced motion', 'By hand'].map((label) => (
+            <span
+              key={label}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-2.5 text-base font-medium text-white/75"
+            >
+              {label}
+            </span>
+          ))}
+        </Marquee>
       )
     default:
       return null
