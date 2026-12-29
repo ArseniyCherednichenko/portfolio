@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The expanded project art opens for a closer look',
+    summary:
+      'Motion: click the fullscreen poster to magnify toward that point and pan its fine detail by cursor.',
+    tag: 'Motion',
+  },
+  {
     title: 'A tenth component, laid open: the seamless ticker',
     summary:
       'Page: the Marquee joins the read-the-source set \u2014 a looping row that hides its seam by rendering the track twice.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'A11y: the anatomy page holds at the screen edge on mobile, and Library and a Range page fixed their heading order.',
     tag: 'Polish',
-  },
-  {
-    title: 'The type specimen\u2019s glyphs open for inspection',
-    summary:
-      'Motion: click a glyph to see it huge in Fraunces with its real Unicode facts, and arrow through the whole set.',
-    tag: 'Motion',
   },
 ]
