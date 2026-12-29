@@ -166,7 +166,7 @@ export default function WorkDetail() {
         </motion.button>
       </Reveal>
 
-      <Lightbox open={zoom} onClose={() => setZoom(false)} caption={`${project.title} — generative brand art`}>
+      <Lightbox open={zoom} onClose={() => setZoom(false)} zoomable caption={`${project.title} — generative brand art`}>
         <ProjectPoster project={project} className="aspect-[16/10] w-full" />
       </Lightbox>
 
