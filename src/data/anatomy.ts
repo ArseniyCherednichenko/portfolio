@@ -20,6 +20,7 @@ import revealSrc from '../components/Reveal.tsx?raw'
 import animatedCounterSrc from '../components/AnimatedCounter.tsx?raw'
 import magneticButtonSrc from '../components/MagneticButton.tsx?raw'
 import tiltCardSrc from '../components/TiltCard.tsx?raw'
+import marqueeSrc from '../components/Marquee.tsx?raw'
 
 export interface Specimen {
   /** Hash-friendly id; also the deep link, e.g. /anatomy#magnetic. */
@@ -141,6 +142,17 @@ export const SPECIMENS: Specimen[] = [
     tags: ['useTransform', '3D transform', 'reduced-motion'],
     source: tiltCardSrc,
     highlightLines: [8, 9, 10, 11],
+  },
+  {
+    id: 'marquee',
+    name: 'Marquee',
+    filename: 'Marquee.tsx',
+    tagline: 'A row that scrolls forever, with no visible seam.',
+    idea: 'Render the track twice, so the loop point disappears.',
+    note: 'The seam in a looping ticker is the jump when it restarts. This removes it by rendering its children twice, as two identical tracks laid side by side, both running the same thirty-second linear loop in step. Each track slides left by exactly its own width and repeats; because the copy trails precisely one track-width behind, it always occupies the space the first has just left, so the loop restarts on an identical frame and the eye never catches the reset. The duplicate carries aria-hidden, so assistive tech reads the content once rather than twice, and because both tracks share one hover-paused animation-play-state, the pointer stops them together. No JavaScript, no measuring — two divs and a single keyframe. Under reduced motion the site-wide guard collapses the animation to one instant frame, so the row comes to rest fully legible and never travels.',
+    tags: ['duplicate track', 'pure CSS', 'pause on hover'],
+    source: marqueeSrc,
+    highlightLines: [7, 11, 12, 14],
   },
 ]
 
