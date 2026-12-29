@@ -6,7 +6,9 @@ const EASE = [0.16, 1, 0.3, 1] as const
 
 // A focused fullscreen viewer for visual content. Darkens everything else,
 // springs the content up to fill the frame, and closes on Escape, backdrop
-// click, or the close control. Locks body scroll while open and respects
+// click, or the close control. Locks body scroll while open — padding back the
+// vanished scrollbar's width so the page underneath never jumps sideways as it
+// opens, the same no-shift lock the shared Modal does — and respects
 // reduced-motion (it cross-fades instead of scaling).
 export function Lightbox({
   open,
@@ -32,11 +34,20 @@ export function Lightbox({
       if (e.key === 'Escape') onClose()
     }
     document.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    // Lock body scroll, but compensate for the scrollbar that vanishes with it:
+    // without padding its width back, removing the scrollbar widens the viewport
+    // and shoves every fixed/centred thing sideways as the viewer opens. This
+    // matches the shared Modal's no-shift lock.
+    const { body, documentElement } = document
+    const prevOverflow = body.style.overflow
+    const prevPad = body.style.paddingRight
+    const barWidth = window.innerWidth - documentElement.clientWidth
+    body.style.overflow = 'hidden'
+    if (barWidth > 0) body.style.paddingRight = `${barWidth}px`
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prev
+      body.style.overflow = prevOverflow
+      body.style.paddingRight = prevPad
     }
   }, [open, onClose])
 
