@@ -7,6 +7,7 @@ import { GradientText } from '../components/GradientText'
 import { SpotlightCard } from '../components/SpotlightCard'
 import { MagneticButton } from '../components/MagneticButton'
 import { ProjectPoster } from '../components/ProjectPoster'
+import { AnimatedCounter } from '../components/AnimatedCounter'
 import { GlareHover } from '../components/GlareHover'
 import { Lightbox } from '../components/Lightbox'
 import { Seo } from '../components/Seo'
@@ -183,6 +184,34 @@ export default function WorkDetail() {
                 </div>
               ))}
             </dl>
+          </div>
+        </Reveal>
+      )}
+
+      {/* By the repo — the project's scale as live, derived figures that count
+          up as they arrive. Only rendered for a project that carries real,
+          checkable counts (the site's own case study does; Guided does not), so
+          nothing here is ever an invented metric. */}
+      {project.stats && project.stats.length > 0 && (
+        <Reveal className="mt-12">
+          <Eyebrow>By the repo, today</Eyebrow>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {project.stats.map((s) => (
+              <div
+                key={s.label}
+                className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 transition-colors hover:border-white/20"
+              >
+                <AnimatedCounter
+                  value={s.value}
+                  suffix={s.suffix}
+                  className="font-display text-4xl font-bold leading-none tracking-tight text-[#DCF87C] tabular-nums sm:text-5xl"
+                />
+                <h3 className="mt-3 text-sm font-semibold text-white/85">{s.label}</h3>
+                {s.detail && (
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/45">{s.detail}</p>
+                )}
+              </div>
+            ))}
           </div>
         </Reveal>
       )}
