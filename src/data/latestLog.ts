@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The playable keyboard and clock fit any phone',
+    summary:
+      'Polish: the on-screen keyboard and the status clock were clipped off a phone\u2019s edge; both now stay in view, swipeable.',
+    tag: 'Polish',
+  },
+  {
     title: 'The site case study counts its own scale, live',
     summary:
       'Polish: the case study said thirty pages; it now shows the live 42 and 430+ components, counting up as they arrive.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The site-map constellation now answers the keyboard',
     summary:
       'A11y: every star shows a lime focus ring when you Tab to it, the centre is reachable, and the focused star settles.',
-    tag: 'Polish',
-  },
-  {
-    title: 'The site index shows what your filter matched',
-    summary:
-      'Polish: filtered results mark the matched text in lime, and every label on the index now clears WCAG AA contrast.',
     tag: 'Polish',
   },
 ]
