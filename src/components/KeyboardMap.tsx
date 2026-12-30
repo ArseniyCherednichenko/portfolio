@@ -105,38 +105,50 @@ export function KeyboardMap({ onArmedChange }: KeyboardMapProps) {
       role="group"
       aria-label="On-screen keyboard — the mapped keys link to their pages"
     >
-      <div className="flex flex-col gap-1.5 sm:gap-2">
-        {ROWS.map((row, ri) => (
-          <div
-            key={ri}
-            className="flex justify-center gap-1.5 sm:gap-2"
-            style={{ paddingLeft: `${row.offset * 1.5}rem` }}
-          >
-            {row.keys.map((k) => (
-              <Cap
-                key={k}
-                cap={k}
-                dest={destinations.get(k)}
-                leader={k === 'g'}
-                held={pressed === k}
-                armed={armed}
-                reduce={!!reduce}
-                onGo={(to) => navigate(to)}
-              />
-            ))}
-          </div>
-        ))}
-        {/* The bottom rail: the leader story in one line, plus the two caps that
-            aren't part of the go-chords but are part of the same system. */}
-        <div className="mt-1.5 flex items-center justify-center gap-1.5 sm:mt-2 sm:gap-2">
-          <StaticCap label="esc" wide title="Close any dialog" />
-          <StaticCap label="⌘ K" wide title="Command palette" />
-          <StaticCap label="?" title="Shortcuts help" />
-          <div
-            className="flex h-11 flex-1 items-center justify-center rounded-lg border border-white/10 bg-white/[0.02] text-[0.7rem] uppercase tracking-[0.2em] text-white/25 sm:h-12"
-            aria-hidden
-          >
-            space
+      {/* The board is a fixed, realistic layout: ten full-size caps across the
+          top row are wider than a phone, so a horizontal scroller holds it. The
+          keyboard itself stays big, legible and tappable and you swipe it on a
+          narrow screen, while the PAGE never scrolls sideways — the min-width
+          floor keeps the widest row from being squeezed (and, with justify-
+          center, keeps its leftmost caps reachable rather than clipped off the
+          scroll's start). It lifts the moment the board fits (sm+), where it
+          simply fills and centres exactly as before. The real accessible path
+          is unchanged: every mapped cap is a link, and the full chord directory
+          sits below. Scrollbar hidden for a clean rail. */}
+      <div className="overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mx-auto flex min-w-[34rem] flex-col gap-1.5 sm:min-w-0 sm:gap-2">
+          {ROWS.map((row, ri) => (
+            <div
+              key={ri}
+              className="flex justify-center gap-1.5 sm:gap-2"
+              style={{ paddingLeft: `${row.offset * 1.5}rem` }}
+            >
+              {row.keys.map((k) => (
+                <Cap
+                  key={k}
+                  cap={k}
+                  dest={destinations.get(k)}
+                  leader={k === 'g'}
+                  held={pressed === k}
+                  armed={armed}
+                  reduce={!!reduce}
+                  onGo={(to) => navigate(to)}
+                />
+              ))}
+            </div>
+          ))}
+          {/* The bottom rail: the leader story in one line, plus the two caps that
+              aren't part of the go-chords but are part of the same system. */}
+          <div className="mt-1.5 flex items-center justify-center gap-1.5 sm:mt-2 sm:gap-2">
+            <StaticCap label="esc" wide title="Close any dialog" />
+            <StaticCap label="⌘ K" wide title="Command palette" />
+            <StaticCap label="?" title="Shortcuts help" />
+            <div
+              className="flex h-11 flex-1 items-center justify-center rounded-lg border border-white/10 bg-white/[0.02] text-[0.7rem] uppercase tracking-[0.2em] text-white/25 sm:h-12"
+              aria-hidden
+            >
+              space
+            </div>
           </div>
         </div>
       </div>
