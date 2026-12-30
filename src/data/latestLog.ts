@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The site case study counts its own scale, live',
+    summary:
+      'Polish: the case study said thirty pages; it now shows the live 42 and 430+ components, counting up as they arrive.',
+    tag: 'Polish',
+  },
+  {
     title: 'The expanded project art opens for a closer look',
     summary:
       'Motion: click the fullscreen poster to magnify toward that point and pan its fine detail by cursor.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The site index shows what your filter matched',
     summary:
       'Polish: filtered results mark the matched text in lime, and every label on the index now clears WCAG AA contrast.',
-    tag: 'Polish',
-  },
-  {
-    title: 'Source listings stop scrolling the phone sideways',
-    summary:
-      'A11y: the anatomy page holds at the screen edge on mobile, and Library and a Range page fixed their heading order.',
     tag: 'Polish',
   },
 ]
