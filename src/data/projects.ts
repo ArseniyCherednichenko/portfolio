@@ -36,6 +36,11 @@ export interface Project {
   sections?: CaseStudySection[]
   /** Short, factual highlights shown as a list on the detail page. */
   highlights?: string[]
+  /** Live, derived figures that back this project's scale, shown as an animated
+   * strip on the detail page. Only set where every figure is a real, checkable
+   * count read from the single source of truth (never a typed-in vanity
+   * metric), so the numbers count up honestly and can never drift. */
+  stats?: { value: number; suffix?: string; label: string; detail?: string }[]
   /** The disciplines (by id, from data/disciplines.ts) this project genuinely
    * exercises — the honest thread between the Work and the Range. Only
    * disciplines the project actually demonstrates; no aspirational tags. */
@@ -164,6 +169,22 @@ export const PROJECTS: Project[] = [
       `Code-split routing across ${PAGE_COUNT} pages`,
       'Self-hosted Fraunces variable serif for display type',
       'Open source and updated continuously, in public',
+    ],
+    // The scale of the thing, in two honest counts read live from the same
+    // source of truth the rest of the site uses — not typed in here, so the
+    // figures on this page can never drift from what actually ships.
+    stats: [
+      {
+        value: COMPONENT_COUNT,
+        suffix: '+',
+        label: 'Hand-built components',
+        detail: 'Written here, catalogued one by one. Nothing off a shelf.',
+      },
+      {
+        value: PAGE_COUNT,
+        label: 'Routed pages',
+        detail: 'Each its own custom layout, every one deep-linkable.',
+      },
     ],
     // This site is the open workbench for the frontend and motion disciplines:
     // the React surface and the hand-built animation system are the whole of it.
