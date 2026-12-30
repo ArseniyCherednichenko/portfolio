@@ -81,6 +81,7 @@ export default function RangeDetail() {
         <AccentField accent={d.accent} />
         <div className="mx-auto w-full max-w-4xl px-6">
           <Breadcrumbs
+            structured
             items={[{ label: 'Range', to: '/range' }, { label: d.tag }]}
             accent={d.accent}
           />
