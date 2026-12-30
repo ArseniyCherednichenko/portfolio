@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The breadcrumb trail now reads to crawlers too',
+    summary:
+      'Infra: each project, note and discipline page now ships its breadcrumb trail as schema.org data for search engines.',
+    tag: 'Infra',
+  },
+  {
     title: 'The playable keyboard and clock fit any phone',
     summary:
       'Polish: the on-screen keyboard and the status clock were clipped off a phone\u2019s edge; both now stay in view, swipeable.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Motion: the site-wide aurora shifts hue with the Berlin hour \u2014 dim indigo at night, warm at dawn, bright at midday, amber at dusk.',
     tag: 'Motion',
-  },
-  {
-    title: 'The site-map constellation now answers the keyboard',
-    summary:
-      'A11y: every star shows a lime focus ring when you Tab to it, the centre is reachable, and the focused star settles.',
-    tag: 'Polish',
   },
 ]
