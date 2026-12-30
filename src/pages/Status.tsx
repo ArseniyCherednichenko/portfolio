@@ -172,7 +172,11 @@ export default function Status() {
         {/* An sr-only h2 names the instrument panel so its stat tiles (h3) no
             longer skip h1->h3 — the "Right now" eyebrow carries it visually. */}
         <h2 className="sr-only">Right now</h2>
-        <div className="mt-8 grid gap-4 lg:grid-cols-12">
+        {/* min-w-0 on every tile lets the single implicit mobile column shrink to
+            the viewport instead of being stretched to the widest instrument's
+            intrinsic width — without it the Nixie clock's natural width forced
+            the whole board a few px past a phone's edge, scrolling the page. */}
+        <div className="mt-8 grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">
           {/* The clock — the widest tile, the page's beating centre */}
           <Reveal className="lg:col-span-7" delay={0.04}>
             <SpotlightCard className="h-full">
@@ -184,7 +188,10 @@ export default function Status() {
                     </span>
                     <span className="text-xs tabular-nums text-white/35">UTC+1/+2</span>
                   </div>
-                  <div className="flex grow items-center justify-center py-8">
+                  {/* The tube clock keeps its full size; on the narrowest phones
+                      the board can nudge a few px inside this scroller rather
+                      than pushing the page. Scrollbar hidden for a clean face. */}
+                  <div className="flex grow items-center justify-center overflow-x-auto py-8 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     <NixieClock />
                   </div>
                   <p className="text-center text-sm text-white/45">
