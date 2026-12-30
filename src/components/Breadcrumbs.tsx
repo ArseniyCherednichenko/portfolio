@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 
@@ -55,6 +55,7 @@ export function Breadcrumbs({
   items,
   accent = '#DCF87C',
   includeHome = true,
+  structured = false,
   className = '',
 }: {
   /** The trail after the root, nearest-the-root first; the last is the current page. */
@@ -63,10 +64,61 @@ export function Breadcrumbs({
   accent?: string
   /** Prepend a "Home" crumb linking to "/" (default true). */
   includeHome?: boolean
+  /**
+   * Emit a schema.org `BreadcrumbList` <script> mirroring this exact trail.
+   * Opt-in, and off by default: set it ONLY on a trail that reflects the page's
+   * real location (a detail route like /work/:slug), never on the Playground
+   * demo or any decorative/example trail — a wrong trail in the head is worse
+   * than none.
+   */
+  structured?: boolean
   className?: string
 }) {
   const reduce = useReducedMotion()
   const trail: Crumb[] = includeHome ? [{ label: 'Home', to: '/' }, ...items] : items
+
+  // Machine-readable counterpart to the visible trail. The site already renders
+  // a human wayfinding path on its deep routes; this hands crawlers the same
+  // path in schema.org's vocabulary, so a breadcrumb rich result can stand in
+  // for the raw URL in search — the structured-data complement to the human
+  // <ol>, the same way StructuredData is the counterpart to the Open Graph tags.
+  // Built from the SAME `trail` the list renders, so the two can never drift;
+  // the current (last) crumb carries no URL, which is honest — it is the page
+  // you are on. Origin is resolved live, matching StructuredData's host-agnostic
+  // approach rather than pinning a domain the site deliberately never fixes. The
+  // script is removed on unmount (unlike the always-present identity graph),
+  // because a breadcrumb is true only of the page that mounted it.
+  const signature = trail.map((c) => `${c.label}\u0000${c.to ?? ''}`).join('\u0001')
+  useEffect(() => {
+    if (!structured || typeof window === 'undefined' || trail.length < 2) return
+    const origin = window.location.origin
+    const id = 'ld-json-breadcrumb'
+    const graph = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map((c, i) => {
+        const el: Record<string, unknown> = {
+          '@type': 'ListItem',
+          position: i + 1,
+          name: c.label,
+        }
+        if (c.to) el.item = c.to === '/' ? `${origin}/` : origin + c.to
+        return el
+      }),
+    }
+    let el = document.getElementById(id) as HTMLScriptElement | null
+    if (!el) {
+      el = document.createElement('script')
+      el.type = 'application/ld+json'
+      el.id = id
+      document.head.appendChild(el)
+    }
+    el.textContent = JSON.stringify(graph)
+    return () => document.getElementById(id)?.remove()
+    // `trail` is captured by its stable `signature`, recomputed each render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [structured, signature])
+
   if (trail.length === 0) return null
 
   const container: Variants = {
