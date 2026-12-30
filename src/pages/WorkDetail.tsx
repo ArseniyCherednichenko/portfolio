@@ -90,7 +90,7 @@ export default function WorkDetail() {
     <article className="mx-auto w-full max-w-3xl px-6 pb-28 pt-32">
       {showNav && <SectionNav sections={navSections} />}
       <Seo title={project.title} description={project.blurb} />
-      <Breadcrumbs items={[{ label: 'Work', to: '/work' }, { label: project.title }]} />
+      <Breadcrumbs structured items={[{ label: 'Work', to: '/work' }, { label: project.title }]} />
 
       {/* Title block */}
       <header id="overview" className="mt-8 scroll-mt-28 border-b border-white/10 pb-12">
