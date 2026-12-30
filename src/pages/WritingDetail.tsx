@@ -184,7 +184,7 @@ export default function WritingDetail() {
       <Seo title={note.title} description={note.summary} />
 
       {/* Trail */}
-      <Breadcrumbs items={[{ label: 'Writing', to: '/writing' }, { label: note.title }]} />
+      <Breadcrumbs structured items={[{ label: 'Writing', to: '/writing' }, { label: note.title }]} />
 
       {/* HEADER */}
       <header className="mt-10">
