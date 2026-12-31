@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The go-to chord now shows every key on a pause',
+    summary:
+      'Motion: tap g and hesitate, and a sheet of all 26 page keys unfolds in place \u2014 the chord system, discoverable on any page.',
+    tag: 'Motion',
+  },
+  {
     title: 'The breadcrumb trail now reads to crawlers too',
     summary:
       'Infra: each project, note and discipline page now ships its breadcrumb trail as schema.org data for search engines.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The showreel can now play itself',
     summary:
       'Motion: a play/pause control dwells on each scene then advances, with a progress line that fills as it goes.',
-    tag: 'Motion',
-  },
-  {
-    title: 'The backdrop now keeps Berlin time',
-    summary:
-      'Motion: the site-wide aurora shifts hue with the Berlin hour \u2014 dim indigo at night, warm at dawn, bright at midday, amber at dusk.',
     tag: 'Motion',
   },
 ]
