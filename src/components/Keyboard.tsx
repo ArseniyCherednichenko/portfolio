@@ -61,6 +61,14 @@ export const GO_TARGETS: GoTarget[] = [
 
 const CHORD_WINDOW_MS = 1400
 
+// How long an armed chord waits, untouched, before the compact badge expands
+// into the full destination sheet. Short enough that a reader who pauses gets
+// help with time to spare inside the 1400ms chord window, long enough that a
+// fast, muscle-memory chord resolves before the sheet ever appears — so the
+// cheat-sheet rewards hesitation without ever slowing down the people who
+// already know the keys. Progressive disclosure on the leader key.
+const CHORD_REVEAL_MS = 420
+
 type Ctx = { openShortcuts: () => void }
 const KeyboardContext = createContext<Ctx | null>(null)
 
@@ -150,24 +158,83 @@ export function KeyboardProvider({ children }: { children: ReactNode }) {
   )
 }
 
-// A small badge that confirms the "go to" chord is armed and waiting for a
-// destination key — disappears the moment it resolves or times out.
+// The armed-chord indicator. It opens as a compact badge confirming the chord
+// is live, and — if the reader pauses rather than striking a second key — it
+// expands in place into the full "go to" sheet: every destination laid out with
+// its key, read straight from GO_TARGETS so the cheat-sheet can never drift from
+// the chords it documents. This turns an opaque leader key into something
+// self-documenting on every page, not only on /keyboard, while a fast chord
+// still resolves before the sheet is ever drawn. Purely presentational and
+// pointer-events-none: it only ever tells you what you can press.
 function ChordHint({ armed }: { armed: boolean }) {
   const reduce = useReducedMotion()
+  const [expanded, setExpanded] = useState(false)
+
+  // Start collapsed each time the chord arms, then reveal the sheet after a
+  // short dwell with no second keystroke. Under reduced motion the dwell is
+  // dropped so the sheet is simply present, with no timed movement.
+  useEffect(() => {
+    if (!armed) {
+      setExpanded(false)
+      return
+    }
+    if (reduce) {
+      setExpanded(true)
+      return
+    }
+    setExpanded(false)
+    const t = window.setTimeout(() => setExpanded(true), CHORD_REVEAL_MS)
+    return () => window.clearTimeout(t)
+  }, [armed, reduce])
+
   return (
     <AnimatePresence>
       {armed && (
         <motion.div
-          className="pointer-events-none fixed bottom-6 left-1/2 z-[130] flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-[#0E0E0E]/90 px-3.5 py-2 text-xs text-white/60 shadow-2xl shadow-black/50 backdrop-blur-sm"
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 }}
+          className="pointer-events-none fixed bottom-6 left-1/2 z-[130] w-[min(92vw,34rem)] max-w-[34rem] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/12 bg-[#141416]/95 shadow-2xl shadow-black/60 ring-1 ring-black/40 backdrop-blur-md"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.96 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.97 }}
           transition={{ duration: reduce ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
         >
-          <Key>g</Key>
-          <span className="text-white/35">then</span>
-          <span className="text-white/55">a page key</span>
-          <span aria-hidden className="ml-0.5 h-1.5 w-1.5 rounded-full bg-[#DCF87C]" />
+          {/* Header — always shown the instant the chord arms. */}
+          <div className="flex items-center gap-2 px-4 py-2.5 text-xs text-white/60">
+            <Key>g</Key>
+            <span className="text-white/35">then</span>
+            <span className="text-white/55">a page key</span>
+            <span aria-hidden className="ml-0.5 h-1.5 w-1.5 rounded-full bg-[#DCF87C]" />
+            <span className="ml-auto hidden text-[10px] uppercase tracking-[0.18em] text-white/25 sm:inline">
+              {GO_TARGETS.length} pages
+            </span>
+          </div>
+
+          {/* The full destination sheet, revealed on a pause. */}
+          <AnimatePresence>
+            {expanded && (
+              <motion.div
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduce ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="border-t border-white/8 px-3 pb-3 pt-2.5"
+              >
+                <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 sm:grid-cols-3">
+                  {GO_TARGETS.map((g, i) => (
+                    <motion.div
+                      key={g.key}
+                      initial={reduce ? false : { opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: reduce ? 0 : 0.2, delay: reduce ? 0 : i * 0.012, ease: [0.16, 1, 0.3, 1] }}
+                      className="flex items-center justify-between gap-3 rounded-md px-2 py-1"
+                    >
+                      <span className="truncate text-[12.5px] leading-none text-white/65">{g.label}</span>
+                      <Key>{g.key === '0' ? '0' : g.key.toUpperCase()}</Key>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>
