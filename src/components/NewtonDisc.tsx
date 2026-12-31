@@ -362,7 +362,7 @@ export function NewtonDisc({ size = 240, className = '' }: NewtonDiscProps) {
               <path key={i} d={s.d} fill={s.color} />
             ))}
             {/* Thin spoke lines on the seams, so slow turning is legible. */}
-            {slices.map((s, i) => {
+            {slices.map((_s, i) => {
               const R = 93
               const step = (Math.PI * 2) / slices.length
               const a = i * step - Math.PI / 2
