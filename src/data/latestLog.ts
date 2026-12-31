@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A Newton\u2019s disc joins the Playground toys',
+    summary:
+      'Component: a colour-mixing top \u2014 spin it and seven spectral wedges blend to the single grey they average to.',
+    tag: 'Component',
+  },
+  {
     title: 'Cmd+K now jumps to any essay, not just the index',
     summary:
       'Polish: every published essay is now a command-palette result \u2014 the same deep jump projects and disciplines already had.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Motion: the one-page CV lifts in block by block as you reach it, with an orientation rail that tracks where you are.',
     tag: 'Motion',
-  },
-  {
-    title: 'The reading page now clears AA contrast',
-    summary:
-      'Polish: every faint label and value on the shelf page was lifted over the near-black to meet WCAG AA, hierarchy intact.',
-    tag: 'Polish',
   },
 ]
