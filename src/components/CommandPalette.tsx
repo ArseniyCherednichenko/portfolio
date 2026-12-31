@@ -12,6 +12,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { PROJECTS } from '../data/projects'
 import { DISCIPLINES } from '../data/disciplines'
+import { NOTES } from '../data/notes'
 import { ALL_CONTENT_ENTRIES } from '../data/contents'
 // The component catalogue (data/library.ts) is a few hundred rows and the
 // single largest data file on the site. It is needed only once the palette is
@@ -50,6 +51,7 @@ type CommandGroup =
   | 'Playground'
   | 'Projects'
   | 'Disciplines'
+  | 'Writing'
   | 'Components'
   | 'Actions'
 
@@ -276,6 +278,21 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
       run: () => go(`/range/${d.id}`),
     }))
 
+    // Published essays jump straight to their detail page — the same deep-link
+    // treatment projects and disciplines get. Derived live from NOTES (the one
+    // source of truth), filtered to `published` so the palette can never point
+    // at a draft that has no page yet; drafts and the index stay reachable via
+    // the "Writing" page command above. This is what kept the site's deepest
+    // content layer — the writing itself — out of reach of Cmd+K until now.
+    const writing: Command[] = NOTES.filter((n) => n.status === 'published').map((n) => ({
+      id: `note-${n.slug}`,
+      label: n.title,
+      group: 'Writing',
+      hint: 'essay',
+      keywords: `writing essay note article ${n.tag} ${n.summary}`,
+      run: () => go(`/writing/${n.slug}`),
+    }))
+
     const actions: Command[] = [
       {
         id: 'contact',
@@ -362,7 +379,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
       },
     ]
 
-    return [...pages, ...sections, ...projects, ...disciplines, ...actions]
+    return [...pages, ...sections, ...projects, ...disciplines, ...writing, ...actions]
   }, [go, onClose, openContact, openPrefs, openShortcuts, toast])
 
   // The component library, as commands — one per catalogued component that is
