@@ -310,6 +310,7 @@ import { Whitworth } from '../components/Whitworth'
 import { Reuleaux } from '../components/Reuleaux'
 import { SnowGlobe } from '../components/SnowGlobe'
 import { PinScreen } from '../components/PinScreen'
+import { NewtonDisc } from '../components/NewtonDisc'
 import { Confetti, type ConfettiHandle } from '../components/Confetti'
 import { Chladni } from '../components/Chladni'
 import { Galton } from '../components/Galton'
@@ -14826,6 +14827,42 @@ export default function Playground() {
                 nothing. The bed is a focusable region: arrow keys walk a presser across it and Delete clears. Under
                 reduced motion there is no spring &mdash; a press sets its pins to full height at once and Clear
                 flattens them, so the same relief arrives without the ease.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FULL-WIDTH NEWTON'S DISC */}
+        <Reveal>
+          <div id="newton-disc" data-experiment="Newton's disc" className="mt-12 scroll-mt-32">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#040404] py-14">
+              <NewtonDisc className="mx-auto" size={300} />
+              <div className="pointer-events-none absolute inset-x-0 top-8 z-10 text-center">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DCF87C]">Persistence</span>
+                <p className="mx-auto mt-3 max-w-md px-6 text-lg font-medium text-white/90 sm:text-xl">
+                  Spin it. The seven colours chase each other, then vanish into the one grey they average to.
+                </p>
+              </div>
+            </div>
+            <div className="mt-4 px-1">
+              <h3 className="text-base font-semibold">Newton&rsquo;s disc</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/45">
+                The colour-mixing top from a physics classroom. A disc painted in seven spectral wedges: turn it slowly
+                and the wedges chase each other round, turn it fast and they disappear, because the eye can no longer
+                hold any one colour in place &mdash; at every radius it integrates the light of all seven arriving in
+                turn, so the whole face settles to their single average. That average is the point, and it is the honest
+                one: these are pigments, not pure spectral light, so the blend is never white but a pale, faintly warm
+                grey &mdash; exactly the let-down the trick delivers in a real classroom. The swatch beside the readout
+                is computed from the seven wedge colours in linear light, so it is whatever those pigments genuinely
+                average to, not a colour typed in, and the blend percentage climbs as the face greys out. It sets itself
+                apart from the spinners beside it by running backwards: the Fidget spinner is about an rpm you watch
+                decay and the Turntable is a platter held steady, but here the faster it turns the *less* there is to
+                see, which is the whole reason the illusion works. Pure inline SVG with the rotation and the blend
+                opacity written straight to the DOM each frame off a single loop that idles the instant it stops, so a
+                disc at rest costs nothing; the spin is real, a flick or a wrist-throw winding down under a viscous drag
+                term plus a dry-friction shave. Under reduced motion nothing turns on its own &mdash; the disc holds
+                still, the blended swatch sits permanently beside it, and the control snaps the face between the painted
+                wedges and that flat grey, so the lesson arrives with no moving pixel.
               </p>
             </div>
           </div>
