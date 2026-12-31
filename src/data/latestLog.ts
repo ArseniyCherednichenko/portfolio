@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Cmd+K now jumps to any essay, not just the index',
+    summary:
+      'Polish: every published essay is now a command-palette result \u2014 the same deep jump projects and disciplines already had.',
+    tag: 'Polish',
+  },
+  {
     title: 'The go-to chord now shows every key on a pause',
     summary:
       'Motion: tap g and hesitate, and a sheet of all 26 page keys unfolds in place \u2014 the chord system, discoverable on any page.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Polish: every faint label and value on the shelf page was lifted over the near-black to meet WCAG AA, hierarchy intact.',
     tag: 'Polish',
-  },
-  {
-    title: 'The showreel can now play itself',
-    summary:
-      'Motion: a play/pause control dwells on each scene then advances, with a progress line that fills as it goes.',
-    tag: 'Motion',
   },
 ]
