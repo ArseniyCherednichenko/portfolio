@@ -180,7 +180,7 @@ export default function Resume() {
           </Reveal>
 
           {/* Summary */}
-          <Reveal id="summary">
+          <Reveal id="summary" className="scroll-mt-28">
           <section className="py-8">
             <p className="max-w-2xl text-[15px] leading-relaxed text-white/70 print:text-black/80">
               {RESUME_SUMMARY}
@@ -189,7 +189,7 @@ export default function Resume() {
           </Reveal>
 
           {/* Experience */}
-          <Reveal id="experience">
+          <Reveal id="experience" className="scroll-mt-28">
           <section className="border-t border-white/10 py-8 print:border-black/15">
             <SheetHeading>Experience</SheetHeading>
             <div className="space-y-8">
@@ -236,7 +236,7 @@ export default function Resume() {
           </Reveal>
 
           {/* Two-up: education + what I'm looking for */}
-          <Reveal id="education">
+          <Reveal id="education" className="scroll-mt-28">
           <section className="grid gap-8 border-t border-white/10 py-8 sm:grid-cols-2 print:border-black/15">
             <div className="print:break-inside-avoid">
               <SheetHeading>Education</SheetHeading>
@@ -261,7 +261,7 @@ export default function Resume() {
           </Reveal>
 
           {/* Skills */}
-          <Reveal id="toolkit">
+          <Reveal id="toolkit" className="scroll-mt-28">
           <section className="border-t border-white/10 py-8 print:border-black/15">
             <SheetHeading>Toolkit</SheetHeading>
             <div className="grid gap-6 sm:grid-cols-2">
