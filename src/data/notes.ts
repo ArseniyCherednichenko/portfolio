@@ -61,6 +61,61 @@ export const NOTE_TAGS: NoteTag[] = ['Craft', 'Building in the open', 'AI', 'iOS
 
 export const NOTES: Note[] = [
   {
+    slug: 'the-motion-you-can-turn-off',
+    title: 'The motion you can turn off',
+    summary:
+      'Somewhere in their settings, a lot of people have quietly asked every interface to hold still. Most never hear the answer. On this site the answer is a real design, not a switch that guts the page — and building the stillness first turned out to be the best test of whether the motion was ever saying anything.',
+    tag: 'Craft',
+    status: 'published',
+    date: '2027-01-01',
+    plan: [
+      'The OS asked a real question — "reduce motion" — and most interfaces never answer it honestly',
+      'Designing the still frame, not just disabling the animation',
+      'If the meaning lived only in the movement, the movement was lying',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: 'There is a setting on every phone and most computers called, roughly, "reduce motion." People turn it on for reasons that have nothing to do with taste: inner-ear conditions that make a sliding screen genuinely nauseating, migraines that a parallax background can trigger, a kind of attention that a restless interface quietly shreds. It is not a niche. And for the person who has it switched on, it is a standing request made once and meant for every screen they will ever open: please, hold still. The web gave us a way to hear that request years ago. Most sites still act as if it was never asked.',
+      },
+      {
+        type: 'p',
+        text: 'This one is dense with motion — aurora that keeps Berlin time behind the hero, a few hundred things in the playground that spin, settle, flock, and tick. So the request matters here more than most places, not less. Every animated piece on this site checks whether the person asked for stillness before it moves a single pixel. That was not a late pass for compliance. It is built into the components from the first line, the same way a button is built to be focusable from the first line, because retrofitting calm onto something designed to thrash is a worse job than just designing the calm in.',
+      },
+      {
+        type: 'quote',
+        text: 'Reduce motion is not a request to break the page. It is a request to show the same thing without making the person seasick to see it.',
+      },
+      { type: 'h', text: 'The lazy answer, and why I will not ship it' },
+      {
+        type: 'p',
+        text: 'The easy way to honour the setting is to treat it as an off switch: detect it, kill every animation, and leave whatever is underneath. Sometimes what is underneath is fine. Often it is a ruin — a carousel frozen on slide one with no way to see the rest, a counter stuck at zero because the count only ever happened during the count-up, a chart that was drawn by a stroke animation and therefore simply is not drawn. The person who asked for less motion did not ask for less content. They asked for the same thing, standing still. Handing them a broken stub is a different, ruder answer to a reasonable question, and it is the answer most "we support reduced motion" badges are quietly hiding.',
+      },
+      {
+        type: 'p',
+        text: 'So the rule I hold myself to is that the reduced-motion state has to be a real state — something I actually designed, not the wreckage left when the motion is subtracted. The carousel shows its slides as a plain, scrollable row. The counter renders its final number immediately, because the number was the point and the climbing was decoration. The chart paints its final shape in one go instead of drawing itself. Nothing that carried meaning disappears; only the travel does. It is more work, because it is two designs instead of one. It is the work the setting is asking for.',
+      },
+      { type: 'h', text: 'Designing the still frame' },
+      {
+        type: 'p',
+        text: 'The useful discipline, once I stopped treating it as a chore, was to design the still frame as if it were the only one. If this piece never moved, would a person understand what it is and what it is saying? For a lot of components the honest answer forced a better composition: a layout that reads at rest, a label that does not depend on a thing sweeping past to make sense, a state that is legible the instant it lands instead of only after it performs. The motion then gets layered on top of something that already works, rather than being the thing that makes it work. That ordering is quietly the whole trick. A piece that is incoherent until it animates is a piece that has outsourced its meaning to the animation, and animation is the one part of it some of your audience has explicitly switched off.',
+      },
+      {
+        type: 'p',
+        text: 'It also kept the behaviour honest in a way I did not expect. Building the stationary version first is a cheap, brutal test of whether a given motion is earning its place or just covering for a weak idea. If the still frame is dull and the moving one is exciting, the exciting part was doing work the design should have been doing on its own. More than once that test sent me back to fix the thing itself instead of dressing it in movement. The reduced-motion state stopped being the degraded version and became the proof: if it holds up at rest, the motion is a gift on top; if it falls apart, the motion was a crutch.',
+      },
+      { type: 'h', text: 'One place it lives, so it cannot drift' },
+      {
+        type: 'p',
+        text: 'None of this survives if each component decides on its own whether the person wants stillness, because then one of a few hundred pieces will forget, and the one that forgets is the one that makes someone feel ill. So the preference is read in one place and handed down, the same way the single accent colour and the type scale are — a component asks a shared source whether to move, it does not go sniffing the media query itself. That is partly tidiness and mostly safety: a rule enforced in one spot is a rule you can actually keep, and "every animated piece respects this" is only true if there is a single thing they all have to pass through to animate at all.',
+      },
+      {
+        type: 'p',
+        text: 'The whole stance comes down to a small idea I believe about interfaces in general: the person using the thing gets to set the terms, and a setting they took the trouble to turn on is not a suggestion I get to override because my version looks better in a demo. Motion is something I love building and it is most of what this site is for. But the motion you can turn off, and that leaves something whole behind when you do, is the only kind I think is honest to ship.',
+      },
+    ],
+  },
+  {
     slug: 'why-i-build-toys',
     title: 'Why I build toys',
     summary:
