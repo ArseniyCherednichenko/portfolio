@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The r\u00e9sum\u00e9 rail lands below the nav, not behind it',
+    summary:
+      'Polish: jumping to a r\u00e9sum\u00e9 section tucked its heading under the nav; now it lands clear, like every other rail.',
+    tag: 'Polish',
+  },
+  {
     title: 'A new essay: the motion you can turn off',
     summary:
       'Polish: reduced motion as a designed state \u2014 the still frame built first, not the wreckage left when motion is off.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Motion: click the fullscreen poster to magnify toward that point and pan its fine detail by cursor.',
     tag: 'Motion',
-  },
-  {
-    title: 'A tenth component, laid open: the seamless ticker',
-    summary:
-      'Page: the Marquee joins the read-the-source set \u2014 a looping row that hides its seam by rendering the track twice.',
-    tag: 'Page',
   },
 ]
