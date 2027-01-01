@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'A new essay: the motion you can turn off',
+    summary:
+      'Polish: reduced motion as a designed state \u2014 the still frame built first, not the wreckage left when motion is off.',
+    tag: 'Polish',
+  },
+  {
     title: 'The terminal can reach every page by name',
     summary:
       'Polish: typing open now opens any of the site\u2019s pages \u2014 the list reads the index, so it can\u2019t drift from the router.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Page: the Marquee joins the read-the-source set \u2014 a looping row that hides its seam by rendering the track twice.',
     tag: 'Page',
-  },
-  {
-    title: 'Magnetic buttons gain depth and keep the transition',
-    summary:
-      'Motion: the pull tips the label deeper than its button, and internal CTAs route in-app instead of reloading the page.',
-    tag: 'Motion',
   },
 ]
