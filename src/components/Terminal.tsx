@@ -15,6 +15,7 @@ import { TOOLKIT } from '../data/toolkit'
 import { EMAIL, GITHUB_URL } from '../data/contact'
 import { COMPONENT_COUNT, PAGE_COUNT } from '../data/stats'
 import { LOCATION, NOW_ITEMS } from '../data/now'
+import { ALL_CONTENT_ENTRIES } from '../data/contents'
 
 // An interactive, keyboard-driven terminal — a playful, alternate way to move
 // through the site that also doubles as a small showcase of interactive craft.
@@ -27,34 +28,21 @@ import { LOCATION, NOW_ITEMS } from '../data/now'
 // field, and the whole thing is reachable and operable from the keyboard. Under
 // prefers-reduced-motion the boot sequence and caret settle instead of blink.
 
-// The pages a visitor can jump to. Slugs double as `open`/`cd` targets and as
-// the `ls` listing, so this list stays the single source of truth here.
-const PAGES: { slug: string; to: string; blurb: string }[] = [
-  { slug: 'home', to: '/', blurb: 'the landing page' },
-  { slug: 'start', to: '/start', blurb: 'where to begin, by what brought you' },
-  { slug: 'about', to: '/about', blurb: 'who I am, how I work' },
-  { slug: 'work', to: '/work', blurb: 'what I have shipped' },
-  { slug: 'playground', to: '/playground', blurb: 'live motion experiments' },
-  { slug: 'reel', to: '/reel', blurb: 'a full-screen showreel' },
-  { slug: 'craft', to: '/craft', blurb: 'notes on motion' },
-  { slug: 'taste', to: '/taste', blurb: 'plain vs considered' },
-  { slug: 'design', to: '/design', blurb: 'the style guide' },
-  { slug: 'toolkit', to: '/toolkit', blurb: 'the tools I reach for' },
-  { slug: 'writing', to: '/writing', blurb: 'thinking in the open' },
-  { slug: 'now', to: '/now', blurb: 'what I am on right now' },
-  { slug: 'berlin', to: '/berlin', blurb: 'the place the work is made from' },
-  { slug: 'journey', to: '/journey', blurb: 'the way here, as a path' },
-  { slug: 'uses', to: '/uses', blurb: 'the setup behind the work' },
-  { slug: 'principles', to: '/principles', blurb: 'the manifesto, eight beliefs' },
-  { slug: 'answers', to: '/answers', blurb: 'questions people ask' },
-  { slug: 'resume', to: '/resume', blurb: 'a one-page CV' },
-  { slug: 'colophon', to: '/colophon', blurb: 'how this site is built' },
-  { slug: 'changelog', to: '/changelog', blurb: 'the build log' },
-  { slug: 'contact', to: '/contact', blurb: 'say hello' },
-  { slug: 'contents', to: '/contents', blurb: 'the index of everything' },
-  { slug: 'atlas', to: '/atlas', blurb: 'the site as a constellation' },
-  { slug: 'library', to: '/library', blurb: 'every component, catalogued' },
-]
+// The pages a visitor can jump to. Derived from the site's own table of
+// contents (data/contents.ts) — the single canonical page registry — so the
+// terminal reaches EVERY page and can never drift from the router, exactly the
+// way the command palette navigates. (Hand-maintaining this list let it fall 17
+// pages behind; deriving it closes that gap for good.) The slug doubles as the
+// `open`/`cd` target and the `ls` listing, taken from the route segment
+// ('/' → 'home'); the blurb is the contents line verbatim. The terminal itself
+// is dropped — you are already in it.
+const PAGES: { slug: string; to: string; blurb: string }[] = ALL_CONTENT_ENTRIES
+  .filter((e) => e.to !== '/terminal')
+  .map((e) => ({
+    slug: e.to === '/' ? 'home' : e.to.slice(1),
+    to: e.to,
+    blurb: e.blurb,
+  }))
 
 type Line = { id: number; kind: 'in' | 'out' | 'err'; node: ReactNode }
 
