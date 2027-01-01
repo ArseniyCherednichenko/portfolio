@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The terminal can reach every page by name',
+    summary:
+      'Polish: typing open now opens any of the site\u2019s pages \u2014 the list reads the index, so it can\u2019t drift from the router.',
+    tag: 'Polish',
+  },
+  {
     title: 'A Newton\u2019s disc joins the Playground toys',
     summary:
       'Component: a colour-mixing top \u2014 spin it and seven spectral wedges blend to the single grey they average to.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'Magnetic buttons gain depth and keep the transition',
     summary:
       'Motion: the pull tips the label deeper than its button, and internal CTAs route in-app instead of reloading the page.',
-    tag: 'Motion',
-  },
-  {
-    title: 'The r\u00e9sum\u00e9 builds section by section on scroll',
-    summary:
-      'Motion: the one-page CV lifts in block by block as you reach it, with an orientation rail that tracks where you are.',
     tag: 'Motion',
   },
 ]
