@@ -16,19 +16,6 @@ import { COMPONENT_COUNT } from '../data/stats'
 const EASE = [0.16, 1, 0.3, 1] as const
 const LIME = '#DCF87C'
 
-// The five beliefs, in order, as a right-side orientation rail. Each id is the
-// stable DOM anchor a Demo carries, so the rail jumps to a demo and the address
-// bar earns a shareable deep link to it — the page becomes navigable the way the
-// long inner pages already are, de-centering nothing in particular.
-const SECTIONS: SectionLink[] = [
-  { id: 'easing', label: 'Easing' },
-  { id: 'scrub', label: 'Scrub' },
-  { id: 'springs', label: 'Spring' },
-  { id: 'stagger', label: 'Stagger' },
-  { id: 'reduced-motion', label: 'Reduced' },
-  { id: 'structure', label: 'Structure' },
-]
-
 // A small segmented toggle used across the demos so every control on the page
 // reads the same. Purely presentational — the parent owns the state.
 function Segmented<T extends string>({
@@ -408,6 +395,78 @@ function StructureSurfaceDemo() {
   )
 }
 
+// The notes on motion, in order — the SINGLE source for this page. The
+// orientation rail, each note's number, and the count the copy states all
+// derive from this one array, so adding or removing a note updates the rail,
+// the numbering and the prose together and none of them can drift apart (this
+// page in fact read "five" long after it had quietly grown to six).
+interface CraftNote {
+  id: string
+  /** Short label for the right-side orientation rail. */
+  label: string
+  /** The note's heading. */
+  title: string
+  /** One line on what to notice. */
+  claim: string
+  /** The playable demonstration. */
+  Component: React.ComponentType
+}
+
+const NOTES: readonly CraftNote[] = [
+  {
+    id: 'easing',
+    label: 'Easing',
+    title: 'Easing has a voice',
+    claim:
+      'Linear motion is a machine moving a thing from A to B. A good curve makes the same travel feel intentional — quick to commit, slow to settle. Watch the dot, then read the curve it followed.',
+    Component: EasingDemo,
+  },
+  {
+    id: 'scrub',
+    label: 'Scrub',
+    title: 'The curve, held still',
+    claim:
+      'The demo above plays the curve at speed; this one stops it. Take the play head anywhere in the move and read the gap between the clock and the output — the lesson felt a moment ago, now a number. Time runs even; the eased distance does not. The curve is the real one this whole site is built on.',
+    Component: EasingScrub,
+  },
+  {
+    id: 'springs',
+    label: 'Spring',
+    title: 'Spring, not snap',
+    claim:
+      'Real things have weight. When an element returns to rest, a spring carries a little of that physics — it overshoots and settles — where a fixed tween just arrives. Drag the tile and feel both.',
+    Component: SpringDemo,
+  },
+  {
+    id: 'stagger',
+    label: 'Stagger',
+    title: 'Stagger guides the eye',
+    claim:
+      'When a group of things appears all at once, the eye has nowhere to land. Offset each one by a beat and you hand the viewer an order to read them in. The group stops feeling dumped and starts feeling composed.',
+    Component: StaggerDemo,
+  },
+  {
+    id: 'reduced-motion',
+    label: 'Reduced',
+    title: 'Respect the still',
+    claim:
+      'Motion is a choice, and not everyone wants it. Every effect on this site has a calm path for anyone who asks their system to reduce motion — nothing essential lives in the animation. You can stand in both here.',
+    Component: ReducedMotionDemo,
+  },
+  {
+    id: 'structure',
+    label: 'Structure',
+    title: 'Structure, then surface',
+    claim:
+      'Nothing here is styled into existence. The layout is right first — the frame, the order, the spacing — and only then does the finish go on: type, colour, a little motion. Slide the seam and trade one for the other; the bones underneath are the same.',
+    Component: StructureSurfaceDemo,
+  },
+]
+
+// The orientation rail derives from the notes — one id + label per note, so it
+// can never fall out of step with the demos it jumps between.
+const SECTIONS: SectionLink[] = NOTES.map((note) => ({ id: note.id, label: note.label }))
+
 export default function Craft() {
   return (
     <>
@@ -458,65 +517,18 @@ export default function Craft() {
             the five notes scroll past, so the eye has a line to follow. */}
         <TracingBeam className="mt-16">
         <div className="space-y-8">
-          <Demo
-            id="easing"
-            n="01"
-            title="Easing has a voice"
-            claim="Linear motion is a machine moving a thing from A to B. A good curve makes the same travel feel intentional — quick to commit, slow to settle. Watch the dot, then read the curve it followed."
-            controls={null}
-          >
-            <EasingDemo />
-          </Demo>
-
-          <Demo
-            id="scrub"
-            n="02"
-            title="The curve, held still"
-            claim="The demo above plays the curve at speed; this one stops it. Take the play head anywhere in the move and read the gap between the clock and the output — the lesson felt a moment ago, now a number. Time runs even; the eased distance does not. The curve is the real one this whole site is built on."
-            controls={null}
-          >
-            <EasingScrub />
-          </Demo>
-
-          <Demo
-            id="springs"
-            n="03"
-            title="Spring, not snap"
-            claim="Real things have weight. When an element returns to rest, a spring carries a little of that physics — it overshoots and settles — where a fixed tween just arrives. Drag the tile and feel both."
-            controls={null}
-          >
-            <SpringDemo />
-          </Demo>
-
-          <Demo
-            id="stagger"
-            n="04"
-            title="Stagger guides the eye"
-            claim="When a group of things appears all at once, the eye has nowhere to land. Offset each one by a beat and you hand the viewer an order to read them in. The group stops feeling dumped and starts feeling composed."
-            controls={null}
-          >
-            <StaggerDemo />
-          </Demo>
-
-          <Demo
-            id="reduced-motion"
-            n="05"
-            title="Respect the still"
-            claim="Motion is a choice, and not everyone wants it. Every effect on this site has a calm path for anyone who asks their system to reduce motion — nothing essential lives in the animation. You can stand in both here."
-            controls={null}
-          >
-            <ReducedMotionDemo />
-          </Demo>
-
-          <Demo
-            id="structure"
-            n="06"
-            title="Structure, then surface"
-            claim="Nothing here is styled into existence. The layout is right first — the frame, the order, the spacing — and only then does the finish go on: type, colour, a little motion. Slide the seam and trade one for the other; the bones underneath are the same."
-            controls={null}
-          >
-            <StructureSurfaceDemo />
-          </Demo>
+          {NOTES.map((note, i) => (
+            <Demo
+              key={note.id}
+              id={note.id}
+              n={String(i + 1).padStart(2, '0')}
+              title={note.title}
+              claim={note.claim}
+              controls={null}
+            >
+              <note.Component />
+            </Demo>
+          ))}
         </div>
         </TracingBeam>
 
