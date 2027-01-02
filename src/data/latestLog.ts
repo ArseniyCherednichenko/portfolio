@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'Long essays now open with a contents index',
+    summary:
+      'Page: a published piece lists its own sections up front \u2014 see the shape, and jump straight to any part.',
+    tag: 'Page',
+  },
+  {
     title: 'The r\u00e9sum\u00e9 rail lands below the nav, not behind it',
     summary:
       'Polish: jumping to a r\u00e9sum\u00e9 section tucked its heading under the nav; now it lands clear, like every other rail.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Polish: the case study said thirty pages; it now shows the live 42 and 430+ components, counting up as they arrive.',
     tag: 'Polish',
-  },
-  {
-    title: 'The expanded project art opens for a closer look',
-    summary:
-      'Motion: click the fullscreen poster to magnify toward that point and pan its fine detail by cursor.',
-    tag: 'Motion',
   },
 ]
