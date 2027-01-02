@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The Explore menu now names your current page',
+    summary:
+      'Polish: the menu lit the page you are on in lime but told assistive tech nothing; now it carries aria-current too.',
+    tag: 'Polish',
+  },
+  {
     title: 'The craft notes now state their real count',
     summary:
       'Polish: the On motion page said five notes but shows six; the count now derives from the notes, so it cannot drift.',
@@ -86,11 +92,5 @@ export const LATEST_LOG: LogHeadline[] = [
     summary:
       'Infra: each project, note and discipline page now ships its breadcrumb trail as schema.org data for search engines.',
     tag: 'Infra',
-  },
-  {
-    title: 'The playable keyboard and clock fit any phone',
-    summary:
-      'Polish: the on-screen keyboard and the status clock were clipped off a phone\u2019s edge; both now stay in view, swipeable.',
-    tag: 'Polish',
   },
 ]
