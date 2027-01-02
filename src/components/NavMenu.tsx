@@ -154,6 +154,9 @@ export function NavMenu() {
                   <p className="mt-1.5 text-xs leading-relaxed text-white/40">{section.intro}</p>
                   <ul className="mt-3 space-y-0.5">
                     {section.entries.map((entry) => {
+                      // One source of truth: the current entry is tinted lime
+                      // *and* marked aria-current="page" below, so sighted and
+                      // assistive-tech users are told where they are together.
                       const isActive = pathname === entry.to
                       const isHot = hovered === entry.to
                       return (
@@ -169,6 +172,7 @@ export function NavMenu() {
                             to={entry.to}
                             onMouseEnter={() => setHovered(entry.to)}
                             onFocus={() => setHovered(entry.to)}
+                            aria-current={isActive ? 'page' : undefined}
                             className="group flex items-center gap-2 rounded-xl px-2.5 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#DCF87C]/40"
                           >
                             <span
