@@ -34,6 +34,12 @@ export interface LogHeadline {
 
 export const LATEST_LOG: LogHeadline[] = [
   {
+    title: 'The craft notes now state their real count',
+    summary:
+      'Polish: the On motion page said five notes but shows six; the count now derives from the notes, so it cannot drift.',
+    tag: 'Polish',
+  },
+  {
     title: 'Long essays now open with a contents index',
     summary:
       'Page: a published piece lists its own sections up front \u2014 see the shape, and jump straight to any part.',
@@ -85,12 +91,6 @@ export const LATEST_LOG: LogHeadline[] = [
     title: 'The playable keyboard and clock fit any phone',
     summary:
       'Polish: the on-screen keyboard and the status clock were clipped off a phone\u2019s edge; both now stay in view, swipeable.',
-    tag: 'Polish',
-  },
-  {
-    title: 'The site case study counts its own scale, live',
-    summary:
-      'Polish: the case study said thirty pages; it now shows the live 42 and 430+ components, counting up as they arrive.',
     tag: 'Polish',
   },
 ]
