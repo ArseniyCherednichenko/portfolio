@@ -467,7 +467,24 @@ const NOTES: readonly CraftNote[] = [
 // can never fall out of step with the demos it jumps between.
 const SECTIONS: SectionLink[] = NOTES.map((note) => ({ id: note.id, label: note.label }))
 
+// A tiny number-word helper so the copy can state the real count of notes from
+// the array above instead of baking in a figure — the kind of figure that goes
+// stale the moment a note is added, which is exactly how this page came to say
+// "five" while showing six.
+const NUMBER_WORDS = [
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six',
+  'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+] as const
+function numberWord(n: number): string {
+  return NUMBER_WORDS[n] ?? String(n)
+}
+
 export default function Craft() {
+  // Stated counts derive from the one NOTES array, so the prose always matches
+  // what the page actually shows. `countWordCap` opens a sentence; `countWord`
+  // sits mid-sentence.
+  const countWord = numberWord(NOTES.length)
+  const countWordCap = countWord.charAt(0).toUpperCase() + countWord.slice(1)
   return (
     <>
       <Seo
@@ -506,15 +523,16 @@ export default function Craft() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-7 text-lg leading-relaxed text-white/60">
-              The About page tells you how I work. This one shows it. Five beliefs I hold about
-              interface motion, each one a small thing you can play with rather than a claim you
-              have to take on trust. Move the controls. The difference is meant to be felt, not read.
+              The About page tells you how I work. This one shows it. {countWordCap} beliefs I hold
+              about interface motion, each one a small thing you can play with rather than a claim
+              you have to take on trust. Move the controls. The difference is meant to be felt, not
+              read.
             </p>
           </Reveal>
         </header>
 
         {/* DEMOS — threaded on a reading beam that draws down the margin as
-            the five notes scroll past, so the eye has a line to follow. */}
+            the notes scroll past, so the eye has a line to follow. */}
         <TracingBeam className="mt-16">
         <div className="space-y-8">
           {NOTES.map((note, i) => (
@@ -536,7 +554,7 @@ export default function Craft() {
         <Reveal>
           <div className="mt-16 rounded-3xl border border-white/10 bg-white/[0.02] p-8 sm:p-10">
             <p className="max-w-xl font-display text-2xl font-semibold leading-snug text-white/85 sm:text-3xl">
-              These five ideas run under every animation on the site.
+              These {countWord} ideas run under every animation on the site.
             </p>
             <p className="mt-4 max-w-xl leading-relaxed text-white/55">
               The Playground is where they are put to work across {COMPONENT_COUNT} hand-built components.
