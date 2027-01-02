@@ -161,9 +161,10 @@ export default function Numbers() {
       </section>
 
       {/* EVERY COMPONENT, ONE SQUARE — the count made literal before it is
-          abstracted. The headline says 171; this tiles 171 actual squares, one
-          per component, grouped and tinted by family, so the number reads as a
-          pile of real things you could sit and count, not an estimate. It is the
+          abstracted. This tiles COMPONENT_COUNT actual squares (the same live
+          figure the headline reads, never a typed-in number), one per
+          component, grouped and tinted by family, so the number reads as a pile
+          of real things you could sit and count, not an estimate. It is the
           bridge from the raw figure to the charts that abstract it. */}
       <section id="counted-out" className="mx-auto mt-28 w-full max-w-4xl px-6">
         <Reveal>
