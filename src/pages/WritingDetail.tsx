@@ -8,6 +8,7 @@ import { Seo } from '../components/Seo'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { TracingBeam } from '../components/TracingBeam'
 import { ReadingDial } from '../components/ReadingDial'
+import { EssayContents, type EssaySection } from '../components/EssayContents'
 import { getNote, nextNote, relatedNotes, readingMinutes, type NoteBlock } from '../data/notes'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -178,6 +179,16 @@ export default function WritingDetail() {
   const minutes = readingMinutes(note)
   const next = nextNote(note.slug)
   const related = relatedNotes(note).slice(0, 2)
+  // The piece's own sub-headings, as deep-linkable contents. Derived from the
+  // body's heading blocks with the exact slug rule SectionHeading uses, so the
+  // ids line up and the titles can never fall out of step with the prose. The
+  // contents card renders only when there are enough sections to be worth it.
+  const sections: EssaySection[] =
+    !draft && note.body
+      ? note.body
+          .filter((b): b is Extract<NoteBlock, { type: 'h' }> => b.type === 'h')
+          .map((b) => ({ id: slugifyHeading(b.text), text: b.text }))
+      : []
 
   return (
     <article ref={articleRef} className="mx-auto w-full max-w-3xl px-6 pb-28 pt-32">
@@ -231,6 +242,12 @@ export default function WritingDetail() {
           {note.summary}
         </motion.p>
       </header>
+
+      {/* CONTENTS — a journal-style index of the piece's own sections, so a long
+          read shows its shape up front and a reader can jump straight in. Only
+          on a published piece with enough sections; derived from the real
+          heading blocks, reusing their anchor ids. */}
+      <EssayContents sections={sections} />
 
       {/* DRAFT STATE — the honesty is the feature. No fabricated body. */}
       {draft && (
